@@ -4,46 +4,60 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-16) var(--space-6);
-  background-color: var(--color-white);
+  background: linear-gradient(180deg, #d6ecff 0%, #ffffff 70%);
 }
 
 .content {
   text-align: center;
-  max-width: 600px;
+  max-width: 640px;
+  background: #ffffff;
+  border: 1px solid #d8e0ea;
+  border-top: 3px solid #0b1120;
+  border-radius: 4px;
+  padding: var(--space-10);
+  box-shadow: var(--shadow-md);
+}
+
+.codeTag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: var(--font-semibold);
+  color: #0284c7;
+  letter-spacing: 0.08em;
 }
 
 .title {
-  font-size: 8rem;
-  font-weight: var(--font-bold);
-  color: var(--color-black);
-  margin: 0 0 var(--space-4) 0;
+  font-family: var(--font-serif);
+  font-size: 5.5rem;
+  font-weight: 400;
+  color: #0b1120;
+  margin: var(--space-2) 0;
   line-height: 1;
 }
 
 .subtitle {
-  font-size: var(--text-3xl);
-  font-weight: var(--font-semibold);
-  color: var(--color-black);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #0b1120;
   margin: 0 0 var(--space-4) 0;
 }
 
 .description {
-  font-size: var(--text-lg);
-  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  color: #475569;
   margin: 0 0 var(--space-8) 0;
   line-height: var(--leading-relaxed);
 }
 
-@media (max-width: 768px) {
-  .title {
-    font-size: 6rem;
-  }
+.description code {
+  font-family: var(--font-mono);
+  color: #0284c7;
+}
 
-  .subtitle {
-    font-size: var(--text-2xl);
-  }
-
-  .description {
-    font-size: var(--text-base);
-  }
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }

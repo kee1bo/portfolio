@@ -1,55 +1,45 @@
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import ProjectCard from '../sections/Projects/ProjectCard';
-import Button from '../common/Button/Button';
 import projectsData from '../../data/projects.json';
 import styles from './AllProjectsPage.module.css';
 
 const AllProjectsPage = () => {
-  const navigate = useNavigate();
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
 
-  // Show all projects (featured + all)
-  const allProjects = [
-    ...projectsData.featured,
-    ...(projectsData.all || []),
+  const groups = [
+    { title: 'Main projects', projects: projectsData.featured || [] },
+    { title: 'Smaller builds', projects: projectsData.tier2Builds || [] },
   ];
 
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className={styles.header}>
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => navigate('/')}
-              className={styles.backButton}
-            >
-              ← Back to Home
-            </Button>
-            <h1 className={styles.title}>All Projects</h1>
-            <p className={styles.subtitle}>
-              A comprehensive collection of my work in machine learning,
-              research, and software development.
-            </p>
-          </div>
+        <Link to="/" className={styles.back}>
+          ← Home
+        </Link>
 
-          <div className={styles.grid}>
-            {allProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
+        <header className={styles.header}>
+          <h1 className={styles.title}>Projects</h1>
+          <p className={styles.intro}>
+            Things I&apos;ve built for clients and on my own. Client work is
+            described at the level of how it works; the code and data stay
+            private.
+          </p>
+        </header>
 
-          {allProjects.length === 0 && (
-            <div className={styles.empty}>
-              <p>No projects to display yet. Check back soon!</p>
+        {groups.map(group => (
+          <section key={group.title} className={styles.group}>
+            <h2 className={styles.label}>{group.title}</h2>
+            <div className={styles.grid}>
+              {group.projects.map(project => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
             </div>
-          )}
-        </motion.div>
+          </section>
+        ))}
       </div>
     </div>
   );

@@ -1,27 +1,29 @@
 import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import styles from './Navigation.module.css';
 
 const Navigation = ({ sections }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
+      setScrolled(window.scrollY > 24);
+      if (location.pathname !== '/') return;
 
-      // If at the very top, always show Home as active
-      if (window.scrollY < 50) {
+      const scrollPosition = window.scrollY + 120;
+      if (window.scrollY < 60) {
         setActiveSection('home');
         return;
       }
 
-      // Check sections in reverse order (bottom to top)
       const reversedSections = [...sections].reverse();
-      
       for (const section of reversedSections) {
         if (section.id === 'home') continue;
-        
         const element = document.getElementById(section.id);
         if (element) {
           const { offsetTop } = element;
@@ -31,56 +33,52 @@ const Navigation = ({ sections }) => {
           }
         }
       }
-      
-      // Default to home if no section matches
       setActiveSection('home');
     };
 
-    handleScroll(); // Run on mount
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [sections]);
+  }, [sections, location.pathname]);
 
-  const handleNavClick = (e, sectionId) => {
-    e.preventDefault();
-    setIsOpen(false);
-
-    // If not on home page, navigate to home first
-    if (window.location.pathname !== '/') {
-      window.location.href = `/#${sectionId}`;
-      return;
-    }
-
+  const scrollToElement = sectionId => {
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-
     const element = document.getElementById(sectionId);
     if (element) {
-      const offset = 80;
+      const offset = 84;
       const elementPosition = element.offsetTop - offset;
       window.scrollTo({ top: elementPosition, behavior: 'smooth' });
     }
   };
 
-  return (
-    <nav className={styles.nav}>
-      <div className={styles.container}>
-        <a href="/" className={styles.logo}>
-          SV
-        </a>
+  const handleNavClick = (e, sectionId) => {
+    e.preventDefault();
+    setIsOpen(false);
 
-        <button
-          className={styles.hamburger}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        scrollToElement(sectionId);
+      }, 100);
+      return;
+    }
+
+    scrollToElement(sectionId);
+  };
+
+  return (
+    <header className={`${styles.nav} ${scrolled ? styles.navScrolled : ''}`}>
+      <div className={styles.container}>
+        <a
+          href="/"
+          className={styles.brand}
+          onClick={e => handleNavClick(e, 'home')}
         >
-          <span className={isOpen ? styles.open : ''}></span>
-          <span className={isOpen ? styles.open : ''}></span>
-          <span className={isOpen ? styles.open : ''}></span>
-        </button>
+          <span className={styles.brandName}>Neerudi Sai Vikas</span>
+        </a>
 
         <ul className={`${styles.menu} ${isOpen ? styles.menuOpen : ''}`}>
           {sections.map(section => (
@@ -88,7 +86,9 @@ const Navigation = ({ sections }) => {
               <a
                 href={section.path}
                 className={
-                  activeSection === section.id ? styles.active : ''
+                  location.pathname === '/' && activeSection === section.id
+                    ? styles.active
+                    : ''
                 }
                 onClick={e => handleNavClick(e, section.id)}
               >
@@ -97,8 +97,30 @@ const Navigation = ({ sections }) => {
             </li>
           ))}
         </ul>
+
+        <div className={styles.actions}>
+          <a
+            href="/assets/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.resumeLink}
+          >
+            Resume ↗
+          </a>
+
+          <button
+            className={styles.hamburger}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+          >
+            <span className={isOpen ? styles.open : ''}></span>
+            <span className={isOpen ? styles.open : ''}></span>
+            <span className={isOpen ? styles.open : ''}></span>
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

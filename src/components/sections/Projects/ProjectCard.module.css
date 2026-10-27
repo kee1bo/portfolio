@@ -1,0 +1,49 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+
+.figure {
+  min-height: 200px;
+  margin-bottom: var(--space-5);
+}
+
+.card:hover .figure {
+  border-color: var(--color-gray-400);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-fast);
+}
+
+.card:hover .title {
+  color: var(--color-accent-cyan);
+}
+
+.summary {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.link {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-primary);
+}

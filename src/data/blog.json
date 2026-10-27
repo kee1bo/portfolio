@@ -1,25 +1,55 @@
 {
   "posts": [
     {
-      "id": "post-1",
-      "slug": "understanding-xai",
-      "title": "Understanding Explainable AI: Why It Matters",
-      "abstract": "Explainable AI is crucial for building trust in machine learning systems. This post explores the key concepts, techniques, and real-world applications of XAI in modern ML systems.",
-      "date": "2024-01-15",
-      "categories": ["ML", "XAI"],
-      "readTime": 8,
-      "content": "<h2>Introduction</h2><p>Explainable AI (XAI) has become increasingly important as machine learning models are deployed in critical decision-making systems. While these models can achieve impressive accuracy, their 'black box' nature often makes it difficult to understand how they arrive at their predictions.</p><h2>Why XAI Matters</h2><p>There are several key reasons why explainability is crucial:</p><ul><li><strong>Trust:</strong> Users need to understand why a model made a particular decision</li><li><strong>Debugging:</strong> Developers need to identify and fix model errors</li><li><strong>Compliance:</strong> Many industries require transparent decision-making processes</li><li><strong>Fairness:</strong> We need to ensure models aren't making biased decisions</li></ul><h2>Key Techniques</h2><p>Several techniques have emerged for making ML models more interpretable, including LIME, SHAP, and attention mechanisms. Each has its strengths and use cases.</p><h2>Conclusion</h2><p>As AI systems become more prevalent, the need for explainability will only grow. Building interpretable models isn't just good practice—it's essential for responsible AI deployment.</p>"
+      "id": "post-slm-csa2",
+      "slug": "shannon-entropy-patching-and-csa2-kv-compression",
+      "title": "Two ways to make small language models cheaper",
+      "abstract": "Spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.",
+      "date": "2026-09-28",
+      "categories": [
+        "SLM Compression",
+        "PyTorch",
+        "Systems R&D"
+      ],
+      "readTime": 11,
+      "content": "<h2>1. The Dual Bottleneck in Agentic Small Language Models</h2><p>Deploying small language models (21M to 150M parameters) for multi-turn tool and code execution exposes two orthogonal bottlenecks: <strong>compute inefficiency during prefill</strong> caused by static subword tokenization, and <strong>HBM memory bandwidth saturation during decoding</strong> caused by linear KV-cache growth across long agent trajectories.</p><h2>2. Axis 1: From Tuple-Hashed BPE to Shannon Conditional-Entropy Patching</h2><p>In our shipped 21M PyTorch baseline, we implemented a custom Byte-Pair Encoding (BPE) tokenizer from scratch using O(1) tuple-hashed pair counting paired with Rotary Position Embeddings (RoPE). While static BPE compresses frequent substrings, it allocates identical transformer layer FLOPs to highly predictable tokens (e.g., boilerplate JSON keys) and high-surprise decision tokens.</p><p>Following the Byte Latent Transformer formulation (Pagnoni et al., arXiv:2412.09871), our active Axis-1 R&D models local conditional entropy <code>H(X_t | X_{&lt;t})</code> over raw bytes/characters and triggers patch boundaries only when information surprise exceeds a threshold <code>τ_entropy</code>. Compute scales dynamically with semantic uncertainty rather than corpus frequency.</p><h2>3. Axis 2: Cross-Layer KV & Sparse Index Reuse (CSA2)</h2><p>To compress inference memory without degrading long-horizon retrieval, we evaluate downscaled variants of Compressed Sparse Attention 2 (CSA2, arXiv:2609.19969) across three layer execution modes:</p><ul><li><strong>Full Mode:</strong> Computes latent compressed KV projections and selects top-k sparse attention indices.</li><li><strong>Reindex Mode:</strong> Reuses the parent layer's KV cache directly from HBM while recomputing layer-specific sparse routing indices.</li><li><strong>Reuse Mode:</strong> Reuses both the parent KV cache and sparse attention indices, incurring zero additional KV HBM footprint.</li></ul><h2>4. Empirical Takeaways</h2><p>Pairing dynamic entropy patching with periodic Full/Reindex/Reuse layer blocks cuts HBM KV allocation by over 60% across 12-layer decoders while preserving structural JSON and tool-calling fidelity under teacher-student distillation.</p>"
     },
     {
-      "id": "post-2",
-      "slug": "ml-trading-models",
-      "title": "Building Robust ML Models for Financial Trading",
-      "abstract": "A comprehensive guide to developing machine learning models for financial markets, covering data preprocessing, feature engineering, and model validation strategies.",
-      "date": "2024-02-20",
-      "categories": ["ML", "Trading Models"],
-      "readTime": 12,
-      "content": "<h2>The Challenge of Financial ML</h2><p>Building machine learning models for financial trading presents unique challenges. Markets are non-stationary, noisy, and influenced by countless factors. Traditional ML approaches often fail in this domain.</p><h2>Data Preprocessing</h2><p>Quality data is the foundation of any successful trading model. Key considerations include:</p><ul><li>Handling missing data and outliers</li><li>Dealing with look-ahead bias</li><li>Proper train/test splitting for time series</li><li>Feature scaling and normalization</li></ul><h2>Feature Engineering</h2><p>The right features can make or break a trading model. Technical indicators, market microstructure features, and sentiment analysis all play important roles.</p><h2>Model Validation</h2><p>Standard cross-validation doesn't work for time series. We need specialized techniques like walk-forward analysis and proper backtesting frameworks.</p><h2>Risk Management</h2><p>Even the best model needs proper risk management. Position sizing, stop losses, and portfolio diversification are crucial for long-term success.</p>"
+      "id": "post-bitemporal-financial-agents",
+      "slug": "bitemporal-financial-reconciliation-neuro-symbolic-agents",
+      "title": "Let the model read. Let code do the math.",
+      "abstract": "Why an AI system for fund operations should never do arithmetic itself, and how Reservoir keeps reading evidence separate from computing numbers.",
+      "date": "2026-10-04",
+      "categories": [
+        "Institutional FinTech",
+        "Agentic Systems",
+        "Reliability"
+      ],
+      "readTime": 9,
+      "content": "<h2>1. The Failure Mode of End-to-End LLM Financial Math</h2><p>In institutional fund operations—such as quarterly tender offers for interval funds and non-traded BDCs—a single rounding discrepancy or post-cutoff data leak invalidates an entire board pack. Allowing an LLM to emit final dollar schedules or leverage ratios directly in prose guarantees silent errors.</p><h2>2. The Neuro-Symbolic Split in Reservoir</h2><p>In <strong>Reservoir</strong>, the model-backed agent (<code>analyze_repurchase_funding</code>) never performs arithmetic. Instead, it discovers multi-channel deliveries, resolves exact cell/bounding-box locators (e.g., <code>sheet:'SOAL'/cell:B6</code>), records supersession decisions, and populates a typed <code>AnalysisRequest</code> contract. A deterministic Python engine then executes all cash/equity bridges (<code>1 + investments_factor + receivables_factor - liabilities_factor - equity_factor = 0</code>), borrowing-base headroom checks, and <code>0.001</code>-share proration in 28-digit <code>Decimal</code> arithmetic, rejecting binary floating-point inputs at the API boundary.</p><h2>3. Bitemporal Knowledge Cutoffs & Evidence-Gap Protocols</h2><p>Every financial case freezes an offset-aware <code>as_known_at</code> cutoff. If a credit facility borrowing base is ambiguous or missing at that timestamp, the agent cannot gloss over the gap in prose notes—it must invoke <code>record_evidence_gap</code>, transition the case to <code>waiting_input</code>, and await an authenticated clarification linked by ID before completion guards allow finalization.</p>"
+    },
+    {
+      "id": "post-sub350ms-voice-rag",
+      "slug": "sub-350ms-cascaded-telephony-rag-zero-trust-authz",
+      "title": "From 2.5 seconds of silence to replies in under 350 ms",
+      "abstract": "How we made a phone agent fast enough for natural conversation, and kept each caller locked to their own data.",
+      "date": "2026-08-19",
+      "categories": [
+        "Voice AI",
+        "Hybrid RAG",
+        "Zero-Trust Security"
+      ],
+      "readTime": 8,
+      "content": "<h2>1. Cascaded Streaming vs. Speech-to-Speech Black Boxes</h2><p>While end-to-end speech-to-speech models offer expressive prosody, enterprise logistics deployments require deterministic tool execution guards and strict database multi-tenancy. However, naive sequential pipelines (Twilio PSTN → STT → RAG → LLM → TTS) routinely exceed 2.5 seconds of silence per turn.</p><h2>2. Sub-350ms TTFT via Clause-Boundary Piping & Redis Pruning</h2><p>By orchestrating Deepgram streaming ASR events into an asynchronous FastAPI pipeline with pre-warmed connection pools, we execute collection-level Qdrant HNSW lookups in under 50ms. Simultaneously, Redis active session memory prunes stale multi-turn passages, cutting median prompt token volume by 40% and bringing LLM Time-to-First-Token (TTFT) below 350ms. Token streams are segmented at clause boundaries and piped immediately into streaming TTS.</p><h2>3. Zero-Trust Retrieval Outside the Prompt</h2><p>Prompt instructions like <em>'Only answer questions for customer X'</em> are trivially bypassed via prompt injection. We bind verified caller session claims (<code>org_id</code>, <code>customer_id</code>, <code>order_scope</code>) directly into Qdrant mandatory payload filters and tool-call execution middleware—achieving zero cross-tenant unauthorized exposures in production.</p>"
     }
   ],
-  "categories": ["ML", "XAI", "Trading Models", "Research", "Deep Learning"]
+  "categories": [
+    "SLM Compression",
+    "Institutional FinTech",
+    "Voice AI",
+    "Hybrid RAG",
+    "PyTorch",
+    "Agentic Systems",
+    "Zero-Trust Security"
+  ]
 }

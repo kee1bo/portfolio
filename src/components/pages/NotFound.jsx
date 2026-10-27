@@ -1,11 +1,10 @@
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Button from '../common/Button/Button';
 import styles from './NotFound.module.css';
 
 const NotFound = () => {
-  const handleGoHome = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const navigate = useNavigate();
 
   return (
     <div className={styles.notFound}>
@@ -15,14 +14,24 @@ const NotFound = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
+        <span className={styles.codeTag}>HTTP 404 // ROUTE_NOT_RESOLVED</span>
         <h1 className={styles.title}>404</h1>
-        <h2 className={styles.subtitle}>Page Not Found</h2>
+        <h2 className={styles.subtitle}>Endpoint or Case Study Not Found</h2>
         <p className={styles.description}>
-          The page you're looking for doesn't exist or has been moved.
+          The requested route or deployment slug does not exist in <code>src/config/deployments.ts</code>.
         </p>
-        <Button variant="primary" size="large" onClick={handleGoHome}>
-          Go to Home
-        </Button>
+        <div className={styles.actions}>
+          <Button variant="primary" size="large" onClick={() => navigate('/')}>
+            ← Return to Portfolio Overview
+          </Button>
+          <Button
+            variant="secondary"
+            size="large"
+            onClick={() => navigate('/projects')}
+          >
+            Open Deployment Registry
+          </Button>
+        </div>
       </motion.div>
     </div>
   );

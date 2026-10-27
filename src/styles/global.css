@@ -1,4 +1,4 @@
-/* CSS Reset and Global Styles */
+/* CSS Reset & DeepMind Institute Editorial Global Canvas */
 
 *,
 *::before,
@@ -11,6 +11,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -21,22 +22,48 @@ body {
   font-weight: var(--font-normal);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
-  background-color: var(--color-background);
+  background-color: #ffffff;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Typography */
+/* Custom Selection & Scrollbar */
+::selection {
+  background: rgba(147, 197, 253, 0.45);
+  color: #0b1120;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Editorial Typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-bold);
+  font-family: var(--font-serif);
+  font-weight: 400;
   line-height: var(--leading-tight);
   margin-bottom: var(--space-4);
   letter-spacing: -0.02em;
+  color: var(--color-text-primary);
 }
 
 h1 {
@@ -74,21 +101,20 @@ a {
 }
 
 a:hover {
-  color: var(--color-gray-600);
+  color: var(--color-accent-cyan);
 }
 
-a:focus-visible {
-  outline: 2px solid var(--color-black);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
 }
 
-/* Lists */
 ul,
 ol {
   list-style: none;
 }
 
-/* Images */
 img,
 picture,
 video,
@@ -99,7 +125,6 @@ svg {
   height: auto;
 }
 
-/* Form Elements */
 input,
 button,
 textarea,
@@ -114,12 +139,6 @@ button {
   border: none;
 }
 
-button:focus-visible {
-  outline: 2px solid var(--color-black);
-  outline-offset: 2px;
-}
-
-/* Accessibility */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -132,13 +151,6 @@ button:focus-visible {
   border-width: 0;
 }
 
-/* Focus visible for keyboard navigation */
-:focus-visible {
-  outline: 2px solid var(--color-black);
-  outline-offset: 2px;
-}
-
-/* Smooth scrolling for reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -153,10 +165,9 @@ button:focus-visible {
   }
 }
 
-/* Container utility */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--space-6);
@@ -177,10 +188,10 @@ button:focus-visible {
   }
 }
 
-/* Section spacing */
 section {
   padding-top: var(--space-16);
   padding-bottom: var(--space-16);
+  position: relative;
 }
 
 @media (min-width: 768px) {
@@ -190,7 +201,6 @@ section {
   }
 }
 
-/* Responsive typography */
 @media (max-width: 768px) {
   h1 {
     font-size: var(--text-4xl);

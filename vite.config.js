@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   css: {
     modules: {
@@ -11,15 +11,20 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['framer-motion'],
-          router: ['react-router-dom'],
+    // Hashed bundles live under /static (cached forever); /assets holds the
+    // resume and images, which change without a new filename.
+    assetsDir: 'static',
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            manualChunks: {
+              vendor: ['react', 'react-dom'],
+              motion: ['framer-motion'],
+              router: ['react-router-dom'],
+            },
+          },
         },
-      },
-    },
     chunkSizeWarningLimit: 1000,
     minify: 'terser',
     terserOptions: {
@@ -32,4 +37,4 @@ export default defineConfig({
   optimizeDeps: {
     include: ['react', 'react-dom', 'framer-motion'],
   },
-});
+}));

@@ -60,7 +60,7 @@ const ContactForm = ({ onSubmit }) => {
       setSubmitStatus('success');
       resetForm();
       setTimeout(() => setSubmitStatus(null), 5000);
-    } catch (error) {
+    } catch (_error) {
       setSubmitStatus('error');
       setTimeout(() => setSubmitStatus(null), 5000);
     }

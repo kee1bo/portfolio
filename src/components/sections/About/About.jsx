@@ -1,96 +1,58 @@
-import { motion } from 'framer-motion';
 import PropTypes from 'prop-types';
-import useIntersectionObserver from '../../../hooks/useIntersectionObserver';
+import Section from '../../common/Section/Section';
 import styles from './About.module.css';
 
 const About = ({ profile }) => {
-  const { elementRef, isVisible } = useIntersectionObserver({
-    threshold: 0.2,
-    triggerOnce: true,
-  });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-  };
-
   return (
-    <section className={styles.about} id="about" ref={elementRef} aria-label="About section">
-      <motion.div
-        className={styles.container}
-        variants={containerVariants}
-        initial="hidden"
-        animate={isVisible ? 'visible' : 'hidden'}
-      >
-        <motion.h2 className={styles.heading} variants={itemVariants}>
-          About Me
-        </motion.h2>
-
-        <div className={styles.content}>
-          <motion.div className={styles.imageWrapper} variants={itemVariants}>
-            <img
-              src={profile.photo}
-              alt={profile.name}
-              className={styles.image}
-              onError={e => {
-                e.target.src = 'https://via.placeholder.com/400x400/f5f5f5/000000?text=SV';
-              }}
-            />
-          </motion.div>
-
-          <motion.div className={styles.info} variants={itemVariants}>
-            <p className={styles.bio}>{profile.bio}</p>
-
-            {profile.education && (
-              <div className={styles.details}>
-                {profile.education.map((edu, index) => (
-                  <div key={index} className={styles.detailItem}>
-                    <h3 className={styles.detailLabel}>Education</h3>
-                    <p className={styles.detailValue}>
-                      {edu.degree} in {edu.field}
-                    </p>
-                    <p className={styles.detailSubValue}>
-                      {edu.institution}
-                    </p>
-                    <p className={styles.detailSubValue}>
-                      {edu.period} • {edu.status}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
+    <Section id="experience" title="Experience">
+      <ul className={styles.list}>
+        {profile.experience.map(job => (
+          <li key={job.id} className={styles.item}>
+            <span className={styles.period}>{job.period}</span>
+            <div>
+              <h3 className={styles.role}>
+                {job.role}
+                <span className={styles.org}> · {job.organization}</span>
+              </h3>
+              <p className={styles.summary}>{job.summary}</p>
+            </div>
+          </li>
+        ))}
+        {profile.education.map(school => (
+          <li key={school.institution} className={styles.item}>
+            <span className={styles.period}>{school.period}</span>
+            <div>
+              <h3 className={styles.role}>
+                {school.degree}, {school.field}
+                <span className={styles.org}> · {school.institution}</span>
+              </h3>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 };
 
 About.propTypes = {
   profile: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    bio: PropTypes.string.isRequired,
-    currentRole: PropTypes.string.isRequired,
-    affiliation: PropTypes.string,
-    researchInterests: PropTypes.arrayOf(PropTypes.string).isRequired,
-    photo: PropTypes.string.isRequired,
+    experience: PropTypes.arrayOf(
+      PropTypes.shape({
+        id: PropTypes.string.isRequired,
+        period: PropTypes.string.isRequired,
+        role: PropTypes.string.isRequired,
+        organization: PropTypes.string.isRequired,
+        summary: PropTypes.string.isRequired,
+      })
+    ).isRequired,
+    education: PropTypes.arrayOf(
+      PropTypes.shape({
+        degree: PropTypes.string.isRequired,
+        field: PropTypes.string.isRequired,
+        institution: PropTypes.string.isRequired,
+        period: PropTypes.string.isRequired,
+      })
+    ).isRequired,
   }).isRequired,
 };
 

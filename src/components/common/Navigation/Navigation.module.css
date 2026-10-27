@@ -3,60 +3,105 @@
   top: 0;
   left: 0;
   right: 0;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
   z-index: var(--z-fixed);
   transition: all var(--transition-base);
 }
 
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.navScrolled {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: #d8e0ea;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
-.logo {
-  display: none;
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.9rem var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+
+
+.brandName {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: #0b1120;
+  letter-spacing: -0.015em;
+}
+
+
+.resumeLink {
+  padding: 0.42rem 0.85rem;
+  border-radius: 3px;
+  border: 1px solid var(--color-gray-300);
+  font-size: 0.86rem;
+  font-weight: var(--font-medium);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.resumeLink:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
 }
 
 .menu {
   display: flex;
-  gap: var(--space-8);
+  align-items: center;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .menu li a {
-  font-size: var(--text-base);
+  display: inline-block;
+  padding: 0.42rem 0.85rem;
+  border-radius: 3px;
+  font-size: 0.86rem;
   font-weight: var(--font-medium);
-  color: var(--color-text-secondary);
+  color: #334155;
   text-decoration: none;
-  transition: color var(--transition-base);
-  position: relative;
+  transition: all var(--transition-fast);
 }
 
 .menu li a:hover {
-  color: var(--color-black);
+  color: #0b1120;
+  background: rgba(15, 23, 42, 0.05);
 }
 
 .menu li a.active {
-  color: var(--color-black);
+  color: #0b1120;
+  font-weight: var(--font-semibold);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #cbd5e1;
 }
 
-.menu li a.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: var(--color-black);
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
+
+
+
+
+
 
 .hamburger {
   display: none;
@@ -70,14 +115,14 @@
 
 .hamburger span {
   display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-black);
+  width: 22px;
+  height: 1.8px;
+  background-color: #0b1120;
   transition: all var(--transition-base);
 }
 
 .hamburger span.open:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: rotate(45deg) translate(4px, 4px);
 }
 
 .hamburger span.open:nth-child(2) {
@@ -85,28 +130,31 @@
 }
 
 .hamburger span.open:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -6px);
+  transform: rotate(-45deg) translate(5px, -5px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .hamburger {
     display: flex;
   }
 
   .menu {
     position: fixed;
-    top: 65px;
-    left: 0;
-    right: 0;
+    top: 62px;
+    left: var(--space-4);
+    right: var(--space-4);
     flex-direction: column;
-    gap: 0;
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-4) 0;
-    transform: translateY(-100%);
+    align-items: stretch;
+    gap: 0.25rem;
+    background: #ffffff;
+    border: 1px solid #0b1120;
+    border-radius: 4px;
+    padding: var(--space-4);
+    transform: translateY(-16px);
     opacity: 0;
     visibility: hidden;
     transition: all var(--transition-base);
+    box-shadow: var(--shadow-lg);
   }
 
   .menuOpen {
@@ -115,21 +163,9 @@
     visibility: visible;
   }
 
-  .menu li {
-    width: 100%;
-  }
-
   .menu li a {
     display: block;
-    padding: var(--space-4) var(--space-6);
-    width: 100%;
-  }
-
-  .menu li a.active::after {
-    bottom: 0;
-    left: var(--space-6);
-    right: auto;
-    width: 3px;
-    height: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
   }
 }

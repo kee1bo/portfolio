@@ -3,20 +3,22 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base);
+  padding: 0.72rem 1.3rem;
+  font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  line-height: 1;
-  border-radius: var(--radius-base);
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  border-radius: 3px;
   transition: all var(--transition-base);
   cursor: pointer;
   border: 1px solid transparent;
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--color-black);
+  outline: 2px solid #0b1120;
   outline-offset: 2px;
 }
 
@@ -26,68 +28,65 @@
   pointer-events: none;
 }
 
-/* Variants */
+/* Primary: Crisp Editorial Ink Button */
 .primary {
-  background-color: var(--color-black);
-  color: var(--color-white);
-  border-color: var(--color-black);
+  background: #0b1120;
+  color: #ffffff;
+  border-color: #0b1120;
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--color-gray-800);
-  border-color: var(--color-gray-800);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.18);
 }
 
 .primary:active:not(:disabled) {
   transform: translateY(0);
-  box-shadow: var(--shadow-sm);
 }
 
+/* Secondary: Architectural Hairline White Button */
 .secondary {
-  background-color: var(--color-white);
-  color: var(--color-black);
-  border-color: var(--color-black);
+  background: #ffffff;
+  color: #0b1120;
+  border-color: #cbd5e1;
 }
 
 .secondary:hover:not(:disabled) {
-  background-color: var(--color-gray-100);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background: #f8fafc;
+  color: #0b1120;
+  border-color: #0b1120;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
 }
 
-.secondary:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
-}
-
+/* Ghost: Subtle Editorial Link Button */
 .ghost {
-  background-color: transparent;
-  color: var(--color-black);
-  border-color: transparent;
+  background: rgba(255, 255, 255, 0.6);
+  color: #334155;
+  border-color: #d8e0ea;
 }
 
 .ghost:hover:not(:disabled) {
-  background-color: var(--color-gray-100);
-}
-
-.ghost:active:not(:disabled) {
-  background-color: var(--color-gray-200);
+  background: #ffffff;
+  color: #0b1120;
+  border-color: #0b1120;
 }
 
 /* Sizes */
 .small {
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-sm);
+  padding: 0.48rem 0.9rem;
+  font-size: var(--text-xs);
 }
 
 .medium {
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base);
+  padding: 0.68rem 1.2rem;
+  font-size: var(--text-sm);
 }
 
 .large {
-  padding: var(--space-4) var(--space-8);
-  font-size: var(--text-lg);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.92rem;
 }

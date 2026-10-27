@@ -1,21 +1,21 @@
 {
   "published": [
     {
-      "id": "paper-1",
-      "title": "Explainable AI for Financial Trading: A Novel Approach",
-      "authors": ["Sai Vikas", "Co-Author Name"],
-      "venue": "International Conference on Machine Learning",
-      "year": 2024,
-      "summary": "A novel framework for building interpretable trading models using attention mechanisms",
-      "pdfUrl": "/assets/papers/paper1.pdf",
-      "doiUrl": "https://doi.org/10.1000/example"
+      "id": "paper-slm-csa2",
+      "title": "Two-Axis SLM Compression: Shannon Conditional-Entropy Input Patching & CSA2 Cross-Layer KV Reuse",
+      "authors": ["Neerudi Sai Vikas"],
+      "venue": "AI Systems & SLM Compression Technical Working Paper",
+      "year": 2026,
+      "summary": "Controlled PyTorch evaluation of dynamic conditional-entropy byte patching H(X_t | X_{<t}) and Full/Reindex/Reuse KV-cache sharing from a 21M BPE baseline toward 100M–150M agentic SLMs.",
+      "pdfUrl": "/projects/first-principles-slm-compression",
+      "doiUrl": "https://saivikas.work/projects/first-principles-slm-compression"
     }
   ],
   "working": [
     {
-      "id": "working-1",
-      "title": "Deep Learning for Market Prediction with Uncertainty Quantification",
-      "description": "Developing probabilistic deep learning models that provide confidence intervals for market predictions"
+      "id": "working-bitemporal-fin",
+      "title": "Bitemporal Knowledge-Cutoff Guarantees and Evidence-Gap State Machines in Financial Reconciliation Agents",
+      "description": "Formalizing neuro-symbolic verification boundaries between LLM source locators and 28-digit Decimal calculation engines across multi-channel fund deliveries."
     }
   ]
 }

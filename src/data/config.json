@@ -1,27 +1,22 @@
 {
-  "siteName": "Sai Vikas Portfolio",
+  "siteName": "Neerudi Sai Vikas · Applied AI Engineer",
   "siteUrl": "https://saivikas.work",
-  "description": "Portfolio website of Sai Vikas - ML Engineer & Researcher specializing in Explainable AI",
+  "description": "Applied AI engineer (IIT Indore). I turn ambiguous problems into AI systems with real impact: voice agents, document and search tools, and financial systems.",
   "sections": [
     {
-      "id": "home",
-      "label": "Home",
-      "path": "/"
+      "id": "work",
+      "label": "Work",
+      "path": "#work"
     },
     {
-      "id": "about",
-      "label": "About",
-      "path": "#about"
+      "id": "experience",
+      "label": "Experience",
+      "path": "#experience"
     },
     {
-      "id": "projects",
-      "label": "Projects",
-      "path": "#projects"
-    },
-    {
-      "id": "blog",
-      "label": "Blog",
-      "path": "#blog"
+      "id": "writing",
+      "label": "Writing",
+      "path": "#writing"
     },
     {
       "id": "contact",

@@ -69,10 +69,10 @@ const Resume = ({ profile }) => {
             <h3 className={styles.highlightTitle}>Education</h3>
             <div className={styles.highlightContent}>
               <p className={styles.highlightText}>
-                Advanced degrees in Computer Science and Machine Learning
+                B.Tech in Computer Science &amp; Engineering — IIT Indore
               </p>
               <p className={styles.highlightSubtext}>
-                Focus on Explainable AI and Deep Learning
+                Multi-Tenant AI Systems, Real-Time Voice RAG &amp; SLM Compression
               </p>
             </div>
           </div>

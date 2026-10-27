@@ -1,112 +1,932 @@
 {
   "featured": [
     {
-      "id": "llm-from-scratch",
-      "title": "LLM from Scratch",
-      "description": "Built a Large Language Model from scratch to produce quantifiable proof of work showcasing end-to-end ML capabilities",
-      "detailedDescription": "Implemented a complete LLM pipeline including tokenization, model architecture, training loop, and deployment. This project demonstrates deep understanding of transformer architectures and production ML systems.",
+      "id": "autonomous-course-engine",
+      "slug": "autonomous-course-engine",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Enterprise Multi-Tenant AI",
+      "title": "Multi-Tenant Autonomous Course Generation & Pedagogical Eval Engine",
+      "redirectRoute": "/go/course-engine",
+      "deploymentBadge": "PRODUCTION_ARCHITECTURE (NDA-Safe Interactive Sandbox Coming Soon)",
+      "deploymentStatus": "SANDBOX_READY",
+      "role": "Sole Backend & AI Systems Architect (at TechRAQ)",
+      "period": "2026 – Present",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Qdrant",
+        "ChromaDB",
+        "Anthropic Claude",
+        "OpenAI",
+        "Mistral",
+        "Docker"
+      ],
+      "description": "End-to-end multi-modal curriculum engine converting raw enterprise knowledge bases into lesson plans, slide decks, quizzes, voiceovers, and compliant SCORM packages—slashing manual instructional authoring time by 70%.",
+      "oneLineHook": "End-to-end multi-modal curriculum engine converting raw enterprise knowledge bases into lesson plans, slide decks, quizzes, voiceovers, and compliant SCORM packages—slashing manual instructional authoring time by 70%.",
+      "baselineProblem": "Enterprise instructional designers spent dozens of hours manually authoring outlines, slides, assessments, and SCORM packages. Initial monolithic synchronous LLM wrappers suffered from HTTP request timeouts, cross-tenant state collisions, and structural/pedagogical hallucinations.",
+      "metrics": "70% reduction in manual authoring turnaround • 99.9% multi-provider gateway availability",
+      "keyMetrics": [
+        {
+          "value": "70%",
+          "label": "Authoring Time Reduction",
+          "detail": "Raw enterprise docs to SCORM-compliant curriculum"
+        },
+        {
+          "value": "99.9%",
+          "label": "Gateway Availability",
+          "detail": "Automated failover across Claude, OpenAI & Mistral"
+        },
+        {
+          "value": "0",
+          "label": "Cross-Tenant Leaks",
+          "detail": "Strict logical isolation across PG, Redis & Qdrant"
+        },
+        {
+          "value": "≤ 3",
+          "label": "Bounded Retry Budget",
+          "detail": "Deterministic Pydantic + Ragas pedagogical rubric loop"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "Logical Multi-Tenancy Provisioned at Onboarding",
+          "tag": "SECURITY_BOUNDARY",
+          "detail": "Enforced strict tenant_id isolation across PostgreSQL relational schemas, Redis session/job keys, and Qdrant/ChromaDB vector store namespaces so organization knowledge bases and generated artifacts never bleed across tenant boundaries."
+        },
+        {
+          "title": "Asynchronous Multi-Stage Generation DAG",
+          "tag": "DISTRIBUTED_EXECUTION",
+          "detail": "Decoupled long-running multi-modal synthesis (Outline → Slides → Quizzes → TTS Voiceover → SCORM Archive) from the FastAPI event loop using Redis-backed background worker queues and granular stage state checkpointing."
+        },
+        {
+          "title": "Bounded Self-Correcting Grader Loop",
+          "tag": "EVAL_RELIABILITY",
+          "detail": "Implemented deterministic Pydantic/JSON Schema validators paired with LLM-as-a-Judge pedagogical rubrics (Ragas-style faithfulness and Bloom's taxonomy alignment checks) with capped retry budgets to eliminate runaway token loops."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ CLIENT / LMS REQUEST  ──►  FastAPI API Gateway (JWT + tenant_id Context)     │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │\n         ┌─────────────────────────────┼─────────────────────────────┐\n         ▼                             ▼                             ▼\n┌─────────────────────┐     ┌─────────────────────┐     ┌─────────────────────┐\n│ PostgreSQL Schema   │     │ Redis Job & State   │     │ Qdrant Namespace    │\n│ Scope: tenant_id    │     │ Queue: tenant:{id}  │     │ Filter: tenant_id   │\n└─────────────────────┘     └──────────┬──────────┘     └──────────┬──────────┘\n                                       │                           │\n                                       ▼                           ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ ASYNC MULTI-STAGE GENERATION DAG (Worker Pool + Checkpoint Recovery)         │\n│                                                                              │\n│  [1. Curriculum Outline] ──► [2. Slide Deck Synthesis] ──► [3. Quiz Matrix]  │\n│                                                                  │           │\n│  [5. Compliant SCORM Packager] ◄── [4. Multi-Modal TTS Audio] ◄──┘           │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ BOUNDED SELF-CORRECTING PEDAGOGICAL GRADER (Max Retries = 3)                 │\n│ • Stage A: Deterministic Pydantic / JSON Schema Structural Validator         │\n│ • Stage B: LLM-as-a-Judge Rubric (Ragas Faithfulness + Bloom's Taxonomy)     │\n│ • Gateway: Multi-Provider Router (Claude 3.5 Sonnet ⇄ GPT-4o ⇄ Mistral)      │\n└──────────────────────────────────────────────────────────────────────────────┘",
+      "unitEconomics": "By checkpointing each DAG node in Redis/PostgreSQL and enforcing a strict retry cap (≤3) with targeted section-level re-prompting rather than regenerating entire courses, median token spend per published SCORM package dropped by 52% while maintaining 99.9% uptime across provider rate limits.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "TENANT_AUTH_INGEST",
+          "latency": "14ms",
+          "status": "VERIFIED",
+          "log": "JWT validated → tenant_id='org_edtech_us_04' bound to Postgres Tx, Redis key prefix, and Qdrant payload filter."
+        },
+        {
+          "step": "02",
+          "stage": "HYBRID_KB_RETRIEVAL",
+          "latency": "42ms",
+          "status": "INDEXED",
+          "log": "Retrieved 18 domain chunks from Qdrant namespace 'org_edtech_us_04' (Cosine + BM25 RRF score ≥ 0.84)."
+        },
+        {
+          "step": "03",
+          "stage": "DAG_STAGE_SYNTHESIS",
+          "latency": "Async Worker",
+          "status": "CHECKPOINTED",
+          "log": "Completed DAG nodes: [Outline_v1] → [Slides_14_Decks] → [Assessment_Bloom_L3] → [TTS_Audio_Stream]."
+        },
+        {
+          "step": "04",
+          "stage": "PEDAGOGICAL_GRADER_GATE",
+          "latency": "310ms",
+          "status": "PASSED (Attempt 1/3)",
+          "log": "Pydantic schema valid. Ragas faithfulness = 0.96, Bloom's taxonomy coverage = 1.00. SCORM 1.2 archive emitted."
+        }
+      ],
+      "citations": [
+        {
+          "authors": "Es et al.",
+          "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+          "venue": "arXiv:2309.15217",
+          "url": "https://arxiv.org/abs/2309.15217"
+        }
+      ],
+      "featured": true,
+      "isLive": false,
+      "plainTitle": "Course builder for an EdTech platform",
+      "plainMeta": "TechRAQ · 2026",
+      "plainSummary": "Turns a company's raw documents into complete training courses: lessons, slides, quizzes and voiceovers. Each client's data stays fully separate. Cut manual authoring time by about 70%.",
+      "pinned": true
+    },
+    {
+      "id": "realtime-voice-cx-agent",
+      "slug": "realtime-voice-cx-agent",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Real-Time Voice & Telephony AI",
+      "title": "Low-Latency Cascaded Telephony CX Agent (STT → RAG → LLM → TTS)",
+      "redirectRoute": "/go/voice-cx",
+      "deploymentBadge": "LIVE_ARCHITECTURE_DEMO",
+      "deploymentStatus": "LIVE_DEMO",
+      "role": "Lead Forward-Deployed AI Engineer (US Logistics/Warehouse Client via TechRAQ)",
+      "period": "2026 – Present",
+      "techStack": [
+        "Python",
+        "FastAPI (SSE/WebSockets)",
+        "Twilio",
+        "Vapi",
+        "Deepgram",
+        "Qdrant",
+        "Redis",
+        "Docker"
+      ],
+      "description": "Production telephony voice agent handling live customer order and warehouse inquiries with <350ms LLM Time-to-First-Token (TTFT) and zero-trust retrieval access control.",
+      "oneLineHook": "Production telephony voice agent handling live customer order and warehouse inquiries with <350ms LLM Time-to-First-Token (TTFT) and zero-trust retrieval access control.",
+      "baselineProblem": "End-to-end speech-to-speech models lacked deterministic control over intermediate tool calls and database permissions, while naive sequential STT → RAG → LLM → TTS pipelines exceeded 2.5+ seconds of turn latency, breaking natural phone conversation.",
+      "metrics": "<350ms median LLM TTFT • 40% reduction in multi-turn token spend • 0 cross-tenant exposures",
+      "keyMetrics": [
+        {
+          "value": "<350ms",
+          "label": "Median LLM TTFT",
+          "detail": "Streaming clause-level token piping to TTS"
+        },
+        {
+          "value": "<50ms",
+          "label": "Qdrant Vector Lookup",
+          "detail": "Collection-level HNSW + pre-filtered payloads"
+        },
+        {
+          "value": "40%",
+          "label": "Token Spend Reduction",
+          "detail": "Redis active context pruning across turns"
+        },
+        {
+          "value": "0",
+          "label": "Unauthorized Exposures",
+          "detail": "Out-of-prompt AuthN/AuthZ payload binding"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "Cascaded Streaming Pipeline (Twilio → Vapi → Deepgram → FastAPI)",
+          "tag": "SUB_SECOND_STREAMING",
+          "detail": "Orchestrated Twilio PSTN telephony streams through Vapi and Deepgram Nova ASR into a low-latency FastAPI SSE/WebSocket orchestrator, piping clause-boundary token chunks directly into TTS synthesis while streaming full observability telemetry."
+        },
+        {
+          "title": "Collection-Level Qdrant Retrieval & Redis Context Pruning",
+          "tag": "LATENCY_AND_ECONOMICS",
+          "detail": "Indexed live warehouse inventory and order state in Qdrant for sub-50ms retrieval; cached active session context in Redis with sliding-window passage pruning to eliminate redundant history and cut median multi-turn token spend by 40%."
+        },
+        {
+          "title": "Zero-Trust Retrieval Access Control (Out-of-Prompt AuthN/AuthZ)",
+          "tag": "ZERO_TRUST_SECURITY",
+          "detail": "Enforced strict caller authentication and authorization outside the LLM prompt by binding verified session claims (org_id, customer_id, order_scope) directly into Qdrant payload filters and deterministic tool execution guards—preventing prompt injection from leaking cross-customer order data."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ PSTN CALLER (Twilio Media Stream) ──► Vapi / Deepgram Streaming ASR (WebSocket)│\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Partial + Final Utterance Events\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ FastAPI STREAMING ORCHESTRATOR (Asyncio Event Loop • <350ms LLM TTFT)        │\n│                                                                              │\n│  ┌──────────────────────────────┐       ┌─────────────────────────────────┐  │\n│  │ Verified Session Claims      │       │ Redis Active Session Memory     │  │\n│  │ {org_id, customer_id, scope} │       │ Sliding-Window Context Pruning  │  │\n│  └──────────────┬───────────────┘       └────────────────┬────────────────┘  │\n│                 │ Hard-Bound Outside Prompt              │ -40% Token Spend  │\n│                 ▼                                        ▼                   │\n│  ┌────────────────────────────────────────────────────────────────────────┐  │\n│  │ Qdrant HNSW Retrieval (<50ms)                                          │  │\n│  │ MUST Filter: org_id == claim.org_id AND customer_id == claim.cust_id   │  │\n│  └───────────────────────────────────┬────────────────────────────────────┘  │\n└──────────────────────────────────────┼───────────────────────────────────────┘\n                                       │ Grounded Context + Tool Guardrails\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ STREAMING LLM SYNTHESIS ──► Clause-Chunked SSE ──► Streaming TTS ──► Caller │\n└──────────────────────────────────────────────────────────────────────────────┘",
+      "unitEconomics": "Sliding-window Redis passage pruning reduced multi-turn prompt growth by 40% over 8-minute logistics support calls, while cascaded streaming avoided the 3x–5x audio token cost of raw speech-to-speech models and preserved 100% deterministic RBAC over order tools.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "TWILIO_DEEPGRAM_ASR",
+          "latency": "95ms",
+          "status": "FINAL_UTTERANCE",
+          "log": "Caller +1-415-***-8921: 'Where is pallet shipment #ORD-99412 headed to Reno?'"
+        },
+        {
+          "step": "02",
+          "stage": "ZERO_TRUST_CLAIM_BIND",
+          "latency": "4ms",
+          "status": "LOCKED",
+          "log": "Session claim bound out-of-prompt: {org_id: 'us_wh_west', customer_id: 'cust_882', order_scope: ['ORD-99412']}."
+        },
+        {
+          "step": "03",
+          "stage": "QDRANT_REDIS_LOOKUP",
+          "latency": "38ms",
+          "status": "HIT",
+          "log": "Qdrant payload-filtered HNSW returned dock telemetry + manifest; Redis pruned 6 stale conversational turns (-41% tokens)."
+        },
+        {
+          "step": "04",
+          "stage": "LLM_SSE_FIRST_TOKEN",
+          "latency": "294ms TTFT",
+          "status": "STREAMING_TTS",
+          "log": "First clause piped to TTS at 294ms: 'Shipment 99412 cleared Bay 4 in Sacramento at 2:15 PM and arrives in Reno by 6:00 PM.'"
+        }
+      ],
+      "citations": [],
+      "featured": true,
+      "isLive": true,
+      "plainTitle": "Phone agent for a US logistics company",
+      "plainMeta": "Client work · 2026",
+      "plainSummary": "Answers live customer calls about orders and warehouse status. Replies start in under 350 ms, and callers can only ever reach their own data.",
+      "pinned": true
+    },
+    {
+      "id": "reservoir-evergreen-analytics",
+      "slug": "reservoir-evergreen-analytics",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Institutional FinTech & Agentic Systems",
+      "title": "Reservoir: Agentic Financial Reconciliation & Evergreen-Fund Analytical Engine",
+      "redirectRoute": "/go/reservoir",
+      "deploymentBadge": "PRODUCTION_ARCHITECTURE (Bitemporal Cutoff + 28-Digit Decimal Engine)",
+      "deploymentStatus": "SANDBOX_READY",
+      "role": "Lead AI & Financial Systems Architect",
+      "period": "2026",
+      "techStack": [
+        "Python 3.12",
+        "FastAPI",
+        "PostgreSQL",
+        "Alembic",
+        "Anthropic Messages API & Agent SDK",
+        "Hybrid Retrieval",
+        "React",
+        "Docker"
+      ],
+      "description": "Agent-powered analytical workspace for evergreen-fund operations that decouples probabilistic LLM source interpretation from a deterministic 28-digit Decimal financial engine, enforcing bitemporal knowledge cutoffs, cell-level lineage, and append-only evidence-gap recovery.",
+      "oneLineHook": "Agent-powered analytical workspace for evergreen-fund teams that decouples probabilistic LLM evidence interpretation from a deterministic 28-digit Decimal financial engine, enforcing bitemporal as_known_at cutoffs and cell-level source lineage.",
+      "baselineProblem": "Evergreen-fund operations teams (interval funds, tender-offer funds, non-traded BDCs) manually reconcile fragmented multi-channel deliveries (transfer agent registers, custodian cash books, credit facility borrowing bases) under strict SEC business-day deadlines. Standard LLM workflows hallucinate floating-point math, leak post-cutoff file revisions into historical analyses, or bury missing covenant inputs inside prose notes.",
+      "metrics": "28-digit Decimal invariant engine • 43/43 lineage & numerical checks passed • 49 multi-channel Q4 deliveries reconciled",
+      "keyMetrics": [
+        {
+          "value": "28-Digit",
+          "label": "Decimal Precision",
+          "detail": "Binary floats rejected across all financial contracts"
+        },
+        {
+          "value": "43 / 43",
+          "label": "Live Audit Checks",
+          "detail": "23 lineage/invariance + 20 numerical checks passed"
+        },
+        {
+          "value": "49 Files",
+          "label": "Synthetic Q4 Corpus",
+          "detail": "Multi-channel deliveries across simulated clock cutoffs"
+        },
+        {
+          "value": "100%",
+          "label": "Cell/BBox Provenance",
+          "detail": "Every scalar traced to sheet/cell, line/col, or page/bbox"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "Probabilistic Evidence Interpretation vs. Deterministic Decimal Engine",
+          "tag": "HYBRID_NEURO_SYMBOLIC",
+          "detail": "The model-backed case agent ('analyze_repurchase_funding') discovers sources, cites exact locators (e.g., sheet:'SOAL'/cell:B6), and assembles a typed AnalysisRequest draft. All request-book reconciliations, cash/equity bridges (1 + investments_factor + receivables_factor - liabilities_factor - equity_factor = 0), facility headroom, and 0.001-share proration run deterministically without LLM calls."
+        },
+        {
+          "title": "Bitemporal Knowledge-Cutoff (as_known_at) & Supersession Guard",
+          "tag": "TEMPORAL_LINEAGE",
+          "detail": "Every case freezes an offset-aware as_known_at timestamp. File availability, logical record versions, and supersession DAGs are resolved strictly as known at that cutoff—preventing future deliveries from contaminating retrospective audits and blocking any attempt to select an older file that hides a known correction ('superseded_selection')."
+        },
+        {
+          "title": "Append-Only Evidence-Gap Protocol & Attempt-Fenced Recovery",
+          "tag": "DURABLE_EXECUTION",
+          "detail": "Prose notes acknowledging missing data cannot complete a case. The harness enforces explicit record_evidence_gap, ask_clarification, and resolve_evidence_gap state transitions, idempotency keys, and attempt-fenced worker crash recovery with fixed turn/tool/cost budgets (RESERVOIR_AGENT_MAX_*)."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ MULTI-CHANNEL INTAKE (Uploads, TA Registers, Facility Certs, Email Deliveries)│\n│ Content-Addressed Write-Once Store  ──►  Isolated Parser & Cell/BBox Locator │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ BITEMPORAL KNOWLEDGE STORE (PostgreSQL + Alembic • Fixed as_known_at Cutoff) │\n│ • Logical Records & Version Lineage  • Evidence Profiles & Supersession DAG │\n└───────────────────┬──────────────────────────────────────┬───────────────────┘\n                    │                                      │\n                    ▼                                      ▼\n┌───────────────────────────────────────┐  ┌───────────────────────────────────┐\n│ DURABLE CASE AGENT HARNESS            │  │ DETERMINISTIC FINANCIAL ENGINE    │\n│ • Skill: analyze_repurchase_funding   │  │ • 28-Digit Decimal Arithmetic     │\n│ • Append-Only Evidence Gaps           │─►│ • Cash/Equity Accounting Bridge   │\n│ • Linked Clarification State Machine  │  │ • Borrowing Base & Leverage Caps  │\n│ • Fixed Turn/Tool/USD Cost Budgets    │  │ • 0.001-Share Tie-Broken Proration│\n└───────────────────────────────────────┘  └─────────────────┬─────────────────┘\n                                                             │\n                                                             ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ IMMUTABLE ANALYSIS SNAPSHOT (/v1/analyses/{id}/inputs • Content-Hashed)      │\n└──────────────────────────────────────────────────────────────────────────────┘",
+      "unitEconomics": "Separating ingestion workers from opt-in agent workers and caching immutable content-hashed analysis snapshots ensures deterministic financial re-runs incur $0.00 in LLM spend, while active agent runs are strictly bounded by per-run turn, tool-call, and USD cost ceilings.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "CASE_CUTOFF_FREEZE",
+          "latency": "11ms",
+          "status": "LOCKED",
+          "log": "POST /v1/funds/summit-bdc/cases → as_known_at='2026-11-02T18:00:00Z', cycle='2026Q4', share_class='I'."
+        },
+        {
+          "step": "02",
+          "stage": "LOCATOR_EVIDENCE_BIND",
+          "latency": "64ms",
+          "status": "VERIFIED",
+          "log": "Resolved opening cash from sheet:'SOAL'/cell:B6 ($18,450,000.00) and leverage cap from policy page:2 (ratio='1.25')."
+        },
+        {
+          "step": "03",
+          "stage": "EVIDENCE_GAP_DETECTED",
+          "latency": "180ms",
+          "status": "WAITING_INPUT",
+          "log": "record_evidence_gap(key='facility_borrowing_base') → Withheld facility checks; saved partial request-book reconciliation."
+        },
+        {
+          "step": "04",
+          "stage": "DETERMINISTIC_ENGINE_CHECK",
+          "latency": "22ms",
+          "status": "CHECKED (43/43)",
+          "log": "Clarification resolved → Cash/equity bridge balanced (1 + inv - liab - eq = 0). 23 lineage + 20 numerical checks passed."
+        }
+      ],
+      "citations": [],
+      "featured": true,
+      "isLive": false,
+      "plainTitle": "Reservoir: fund reconciliation you can audit",
+      "plainMeta": "2026",
+      "plainSummary": "The AI reads messy fund reports; plain code does all the math. Every number traces back to the exact cell it came from. Passed all 43 audit checks on a synthetic quarter of fund data.",
+      "pinned": true
+    },
+    {
+      "id": "altium-evergreen-funds",
+      "slug": "altium-evergreen-funds",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Institutional WealthTech & Multi-Agent RAG",
+      "title": "Altium: Dual-Sided Evergreen Fund Research, Playbook & Tender-Offer Network",
+      "redirectRoute": "/go/evergreen-funds",
+      "deploymentBadge": "LIVE_ARCHITECTURE_DEMO (Advisor & Fund Dual-Workspace Network)",
+      "deploymentStatus": "LIVE_DEMO",
+      "role": "Lead AI & Full-Stack Systems Architect",
+      "period": "2026",
+      "techStack": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Qdrant",
+        "Pi Agent Runtime",
+        "DeepSeek",
+        "Mistral Embeddings",
+        "React",
+        "Docker",
+        "Playwright"
+      ],
+      "description": "Two-sided institutional platform serving both wealth advisor research workspaces and fund finance tender-offer teams—combining event-driven RAG playbooks, a 2,000-trial broker-correlated Monte Carlo tender engine, two-pass paraphrase verification, and maker-checker governance.",
+      "oneLineHook": "Two-sided institutional platform connecting wealth advisor research workspaces with fund finance tender-offer teams—combining event-driven RAG playbooks, a 2,000-trial Monte Carlo tender engine, and maker-checker governance.",
+      "baselineProblem": "Wealth advisors and RIAs holding interval funds, tender-offer funds, and non-traded BDCs lacked continuous, citation-verified monitoring across SEC filings and liquidity windows, while fund finance teams ran quarterly tender offers (from T−11w baseline forecasts to T+11w board packs) across disconnected spreadsheets without maker-checker audit controls.",
+      "metrics": "2,000-trial broker-correlated Monte Carlo engine (0.25 pt mean error) • 5–10s multi-question RAG playbooks • 100% two-pass quote verification",
+      "keyMetrics": [
+        {
+          "value": "0.25 pt",
+          "label": "Mean Forecast Error",
+          "detail": "2,000-trial broker-correlated simulation over 8 quarters"
+        },
+        {
+          "value": "5–10s",
+          "label": "Playbook Execution",
+          "detail": "Event-driven RAG briefs triggered on document index"
+        },
+        {
+          "value": "12,000",
+          "label": "Simulated Accounts",
+          "detail": "$2.0B NAV / $2.3B debt BDC across 5 brokers & 800 RIAs"
+        },
+        {
+          "value": "2-Pass",
+          "label": "Paraphrase Critic",
+          "detail": "Exact quote + numeric token verification with excerpt fallback"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "Dual-Sided Institutional Network & Maker-Checker Governance",
+          "tag": "TWO_SIDED_NETWORK",
+          "detail": "Connects Fund Finance workspaces (controllers, CFOs, counsel, CCOs, board) with Advisor/RIA workspaces. Enforces strict maker-checker controls where the preparer of a rule set or schedule version cannot approve it, and only CFO/counsel/CCO-approved tender notices cross the network to following advisors."
+        },
+        {
+          "title": "SEC Holiday-Aware Tender Engine & 2,000-Trial Monte Carlo Simulation",
+          "tag": "QUANT_TENDER_ENGINE",
+          "detail": "Models the T−11w to T+11w quarterly tender lifecycle in deterministic decimal arithmetic: multi-factor account redemption scorecards, 2,000 seeded quarters with broker-correlated mood multipliers (0.7x–1.8x), intraday percentile trackers, post-payout leverage cap scenarios, and exact proration schedules."
+        },
+        {
+          "title": "Event-Driven Research Playbooks & Two-Pass Paraphrase Verification",
+          "tag": "VERIFIED_RAG_PLAYBOOKS",
+          "detail": "Executes repeatable playbooks (Fund Brief, Compare 2–5 Funds, Liquidity Readiness, What Changed delta detection) automatically when new documents index into Qdrant (Mistral embeddings + lexical fallback). A second bounded DeepSeek critic verifies every paraphrase and numeric token against verbatim source quotes."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ ADVISOR / RIA WORKSPACE                    FUND FINANCE TEAM WORKSPACE       │\n│ • Playbooks (Brief, Compare, Delta)        • T-11w → T+11w Tender Lifecycle  │\n│ • Client Exposure & Meeting Prep           • 2,000-Trial Monte Carlo Forecast│\n│ • Non-Binding Tender Indications   ◄────►  • Maker-Checker Role Governance   │\n└──────────────────┬──────────────────▲───────────────────────┬────────────────┘\n                   │                  │ Approved Notices      │\n                   ▼                  │ (CFO/Counsel/CCO)     ▼\n┌─────────────────────────────────────┴────────────────────────────────────────┐\n│ NODE/TS ORCHESTRATOR & BOUNDED PI AGENT RUNTIME (config/runtime.json Policy) │\n│                                                                              │\n│  ┌────────────────────────────────────┐  ┌────────────────────────────────┐  │\n│  │ Two-Pass Citation & Support Critic │  │ Deterministic Tender Engine    │  │\n│  │ • Pass 1: Scoped Draft Generation  │  │ • SEC 20-Business-Day Calendar │  │\n│  │ • Pass 2: Quote & Numeric Verifier │  │ • Leverage & Revolver Scenarios│  │\n│  │ • Fallback: Verbatim Excerpt Only  │  │ • Floor Proration & Fee Cohorts│  │\n│  └─────────────────┬──────────────────┘  └───────────────┬────────────────┘  │\n└────────────────────┼─────────────────────────────────────┼───────────────────┘\n                     ▼                                     ▼\n┌──────────────────────────────────────┐  ┌────────────────────────────────────┐\n│ Qdrant Vector + Lexical Hybrid Index │  │ PostgreSQL (Versioned Snapshots,   │\n│ (Mistral Embeddings + Tenant Filter) │  │ Audit Logs, SEC 5-Call Cache)      │\n└──────────────────────────────────────┘  └────────────────────────────────────┘",
+      "unitEconomics": "Centralizing concurrency, per-workspace token budgets, circuit breakers, and a 5-call cached SEC EDGAR ceiling in config/runtime.json keeps playbook runs to 5–10 seconds while ensuring zero unverified LLM numbers ever enter a board pack or advisor export.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "DOC_INDEX_TRIGGER",
+          "latency": "320ms",
+          "status": "INDEXED",
+          "log": "Q4 Tender Notice PDF ingested → Content hash verified, Mistral embeddings indexed in Qdrant with tenant/fund payload scope."
+        },
+        {
+          "step": "02",
+          "stage": "MONTE_CARLO_TENDER_SIM",
+          "latency": "48ms",
+          "status": "COMPUTED",
+          "log": "2,000 seeded broker-mood trials over 12,000 accounts → Baseline 5.7% (4.2%–7.9%), Day-10 tracker 6.3%, post-payout leverage 1.21x."
+        },
+        {
+          "step": "03",
+          "stage": "PLAYBOOK_TWO_PASS_CRITIC",
+          "latency": "6.4s",
+          "status": "VERIFIED",
+          "log": "Liquidity Readiness Playbook: 8/8 questions answered; Pass-2 DeepSeek critic verified all numeric tokens and verbatim quotes."
+        },
+        {
+          "step": "04",
+          "stage": "MAKER_CHECKER_GATE",
+          "latency": "8ms",
+          "status": "PUBLISHED",
+          "log": "Controller prepared v2 schedule → CFO signed approval → Offer Notice published to 6 following Advisor workspaces."
+        }
+      ],
+      "citations": [],
+      "featured": true,
+      "isLive": true,
+      "plainTitle": "Altium: research and buyback planning for funds",
+      "plainMeta": "2026",
+      "plainSummary": "Helps wealth advisors keep track of the funds they hold, and helps fund teams plan quarterly buybacks. Forecasts come from 2,000 simulated scenarios, and every claim cites its source."
+    },
+    {
+      "id": "first-principles-slm-compression",
+      "slug": "first-principles-slm-compression",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Foundational LLM & Compression R&D",
+      "title": "First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + CSA2)",
+      "redirectRoute": "/go/slm-csa2",
+      "deploymentBadge": "CHECKPOINTED_REPO_AND_DEMO",
+      "deploymentStatus": "REPO_CHECKPOINT",
+      "role": "AI Systems Engineer & Applied ML Researcher",
+      "period": "2024 – Present",
       "techStack": [
         "Python",
         "PyTorch",
-        "FastAPI",
-        "Docker",
-        "Deep Learning"
-      ],
-      "metrics": "Complete design to deployment pipeline",
-      "period": "Aug 2024 – Sep 2024",
-      "githubUrl": "https://github.com/kee1bo/llm-from-scratch",
-      "demoUrl": "",
-      "imageUrl": "/assets/projects/llm.jpg",
-      "featured": true,
-      "isLive": false,
-      "youtubeUrl": "",
-      "mediumUrl": ""
-    },
-    {
-      "id": "rag-implementation",
-      "title": "RAG for LLM",
-      "description": "Developed a Retrieval-Augmented Generation pipeline to improve LLM performance for specified tasks",
-      "detailedDescription": "Built a complete RAG system using Langchain and ChromaDB for vector storage. Implemented efficient retrieval mechanisms and context injection to enhance LLM responses based on user needs and search queries.",
-      "techStack": [
-        "Python",
-        "Langchain",
-        "ChromaDB",
-        "RAG",
-        "Vector Databases"
-      ],
-      "metrics": "Improved task-specific performance",
-      "period": "Sep 2024 – Oct 2024",
-      "githubUrl": "https://github.com/kee1bo/rag-llm",
-      "demoUrl": "",
-      "imageUrl": "/assets/projects/rag.jpg",
-      "featured": true,
-      "isLive": false,
-      "youtubeUrl": "",
-      "mediumUrl": ""
-    },
-    {
-      "id": "ml-trading-system",
-      "title": "ML Trading System",
-      "description": "Production-ready machine learning system for financial trading with real-time predictions",
-      "detailedDescription": "Designed and deployed a complete ML trading system with data pipelines, model training, backtesting framework, and real-time inference API. Includes risk management and portfolio optimization.",
-      "techStack": [
-        "Python",
-        "Scikit-learn",
-        "Flask",
-        "Docker",
-        "PostgreSQL"
-      ],
-      "metrics": "Real-time trading signals",
-      "period": "Jun 2024 – Aug 2024",
-      "githubUrl": "",
-      "demoUrl": "",
-      "imageUrl": "/assets/projects/trading.jpg",
-      "featured": true,
-      "isLive": false,
-      "youtubeUrl": "",
-      "mediumUrl": ""
-    }
-  ],
-  "all": [
-    {
-      "id": "sentiment-analysis",
-      "title": "Sentiment Analysis API",
-      "description": "REST API for real-time sentiment analysis using fine-tuned BERT models",
-      "detailedDescription": "Built a production-grade sentiment analysis API with custom fine-tuned BERT models. Includes preprocessing pipelines, model serving with FastAPI, and Docker deployment. Handles multiple languages and domains.",
-      "techStack": [
-        "Python",
-        "Transformers",
+        "Custom BPE Tokenizer",
+        "RoPE",
+        "KV-Cache",
+        "Shannon Entropy Patching",
+        "CSA2 Compression",
         "FastAPI",
         "Docker"
       ],
-      "metrics": "95% accuracy on test set",
-      "githubUrl": "https://github.com/kee1bo/sentiment-api",
-      "demoUrl": "",
-      "imageUrl": "/assets/projects/senti.png",
-      "featured": false,
+      "description": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse (CSA2).",
+      "oneLineHook": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse (CSA2).",
+      "baselineProblem": "Standard autoregressive Transformers waste FLOPs on predictable subword sequences due to static frequency-based BPE merges while suffering from linear HBM KV-cache bottlenecks on long multi-turn agent trajectories.",
+      "metrics": "21M BPE baseline checkpoint shipped • O(1) tuple-hashed BPE merges • Two-axis compression toward 100M–150M agentic SLM",
+      "keyMetrics": [
+        {
+          "value": "21M",
+          "label": "Shipped Baseline",
+          "detail": "From-scratch PyTorch decoder + RoPE + KV-Cache"
+        },
+        {
+          "value": "O(1)",
+          "label": "BPE Pair Counting",
+          "detail": "Tuple-hashed merge table tokenizer from scratch"
+        },
+        {
+          "value": "H(Xₜ|X₍<ₜ₎)",
+          "label": "Axis 1: Input Patching",
+          "detail": "Dynamic byte patching via conditional entropy"
+        },
+        {
+          "value": "CSA2",
+          "label": "Axis 2: KV Compression",
+          "detail": "Full / Reindex / Reuse cross-layer KV sharing"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "Shipped Baseline (21M Parameter PyTorch Checkpoint)",
+          "tag": "SHIPPED_CHECKPOINT",
+          "detail": "Implemented a complete decoder-only Transformer from first principles in PyTorch—including custom Byte-Pair Encoding (BPE) merge tables with O(1) tuple-hashed pair counting, Multi-Head Attention (MHA), Rotary Position Embeddings (RoPE), and autoregressive KV-cached inference containerized in FastAPI."
+        },
+        {
+          "title": "Active Axis 1 — Input Representation (Shannon Conditional Entropy vs. Static BPE)",
+          "tag": "ENTROPY_PATCHING_RD",
+          "detail": "Investigating dynamic byte/character patching guided by local Shannon conditional entropy H(X_t | X_{<t}) (inspired by Byte Latent Transformer) so model compute scales dynamically with information surprise rather than fixed frequency merges."
+        },
+        {
+          "title": "Active Axis 2 — Inference Memory (Cross-Layer KV & Sparse Index Reuse via CSA2)",
+          "tag": "KV_CACHE_COMPRESSION",
+          "detail": "Evaluating downscaled variants of DeepSeek-V4.1-Flash's Compressed Sparse Attention 2 (CSA2) across Full, Reindex, and Reuse layer modes plus teacher-student knowledge distillation to minimize per-token HBM KV footprint on long agent trajectories."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ AXIS 1: INPUT REPRESENTATION (Static BPE vs. Shannon Entropy Patching)       │\n│                                                                              │\n│  • Shipped Baseline: Custom BPE Tokenizer (O(1) Tuple-Hashed Merge Table)    │\n│  • Active R&D: Local Entropy Model P(x_t | x_{<t})                           │\n│    Patch Boundary Triggered when H(X_t | X_{<t}) > τ_entropy (Surprise Gate) │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Embeddings + Rotary Pos (RoPE θ_i)\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ AXIS 2: DECODER STACK & CSA2 CROSS-LAYER KV-CACHE COMPRESSION                │\n│                                                                              │\n│  ┌────────────────────────────────────────────────────────────────────────┐  │\n│  │ Layer l_0 [FULL MODE]:    Compute Latent KV + Top-k Sparse Indices I_0 │  │\n│  └───────────────────────────────────┬────────────────────────────────────┘  │\n│                                      ├──► Share Compressed KV + Reindex      │\n│  ┌───────────────────────────────────▼────────────────────────────────────┐  │\n│  │ Layer l_1 [REINDEX MODE]: Reuse Parent KV Cache • Recompute Sparse I_1 │  │\n│  └───────────────────────────────────┬────────────────────────────────────┘  │\n│                                      ├──► Zero New KV Allocation + Reuse I_1 │\n│  ┌───────────────────────────────────▼────────────────────────────────────┐  │\n│  │ Layer l_2 [REUSE MODE]:   Reuse Both Parent KV Cache & Sparse Indices  │  │\n│  └────────────────────────────────────────────────────────────────────────┘  │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ FastAPI AUTOREGRESSIVE INFERENCE SERVER (KV-Cached Streaming Generation)     │\n└──────────────────────────────────────────────────────────────────────────────┘",
+      "unitEconomics": "By replacing uniform subword allocation with entropy-triggered byte patches and sharing latent KV representations across Full/Reindex/Reuse layer blocks (CSA2), target 100M–150M agentic SLMs can fit multi-turn tool trajectories in edge/single-GPU HBM with >60% lower KV memory footprint.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "BPE_VS_ENTROPY_SEGMENT",
+          "latency": "1.8ms",
+          "status": "PATCHED",
+          "log": "Input sequence: 64 bytes → BPE emitted 19 tokens; Shannon Entropy H(X_t|X_<t) > 1.85 bits emitted 11 dynamic patches (-42% steps)."
+        },
+        {
+          "step": "02",
+          "stage": "ROPE_MHA_FORWARD",
+          "latency": "6.2ms",
+          "status": "COMPUTED",
+          "log": "Applied complex-plane RoPE rotation (d_model=512, n_heads=8) across causal attention mask."
+        },
+        {
+          "step": "03",
+          "stage": "CSA2_KV_REUSE_BLOCK",
+          "latency": "3.1ms",
+          "status": "COMPRESSED",
+          "log": "Layers [0,4,8]=FULL, [1,5,9]=REINDEX, [2,3,6,7,10,11]=REUSE → HBM KV allocation reduced by 66.7% across 12 layers."
+        },
+        {
+          "step": "04",
+          "stage": "FASTAPI_STREAM_DECODE",
+          "latency": "14.2ms/tok",
+          "status": "CHECKPOINT_21M",
+          "log": "21M PyTorch checkpoint streamed 128 completion tokens via FastAPI SSE endpoint."
+        }
+      ],
+      "citations": [
+        {
+          "authors": "Sennrich et al.",
+          "title": "Neural Machine Translation of Rare Words with Subword Units",
+          "venue": "arXiv:1508.07909",
+          "url": "https://arxiv.org/abs/1508.07909"
+        },
+        {
+          "authors": "Su et al.",
+          "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+          "venue": "arXiv:2104.09864",
+          "url": "https://arxiv.org/abs/2104.09864"
+        },
+        {
+          "authors": "Pagnoni et al.",
+          "title": "Byte Latent Transformer: Patches Scale Better Than Tokens",
+          "venue": "arXiv:2412.09871",
+          "url": "https://arxiv.org/abs/2412.09871"
+        },
+        {
+          "authors": "DeepSeek-AI",
+          "title": "DeepSeek-V2: Multi-Head Latent Attention (MLA)",
+          "venue": "arXiv:2405.04434",
+          "url": "https://arxiv.org/abs/2405.04434"
+        },
+        {
+          "authors": "DeepSeek-AI",
+          "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (CSA2)",
+          "venue": "arXiv:2609.19969",
+          "url": "https://arxiv.org/abs/2609.19969"
+        }
+      ],
+      "featured": true,
       "isLive": false,
-      "youtubeUrl": "https://youtube.com/watch?v=example",
-      "mediumUrl": "https://medium.com/@neerudisaivikas/sentiment-analysis"
+      "plainTitle": "A language model, built from scratch",
+      "plainMeta": "Research · 2024 – now",
+      "plainSummary": "Wrote and trained a 21M-parameter GPT-style model in PyTorch, tokenizer included. Now using it to test ways to make small models cheaper to run.",
+      "pinned": true
     },
     {
-      "id": "image-classification",
-      "title": "Custom Image Classifier",
-      "description": "Transfer learning based image classification system for custom datasets",
-      "detailedDescription": "Implemented transfer learning using ResNet and EfficientNet for custom image classification tasks. Includes data augmentation, training pipeline, and model optimization techniques.",
+      "id": "hierarchical-rl-quant-engine",
+      "slug": "hierarchical-rl-quant-engine",
+      "tier": "TIER_1_FLAGSHIP",
+      "domainCategory": "Reinforcement Learning & Quantitative Systems",
+      "title": "Hierarchical Reinforcement Learning Quantitative Trading Engine (HMM + PPO)",
+      "redirectRoute": "/go/quant-rl",
+      "deploymentBadge": "ARCHITECTURE_AND_BACKTEST",
+      "deploymentStatus": "SANDBOX_READY",
+      "role": "Lead ML Systems Engineer",
+      "period": "2024 – 2025",
+      "techStack": [
+        "Python",
+        "PyTorch",
+        "Scikit-Learn",
+        "TimescaleDB",
+        "PostgreSQL",
+        "FastAPI",
+        "Flask",
+        "Docker"
+      ],
+      "description": "Multi-tier financial decision engine decoupling unsupervised Hidden Markov Model (HMM) market regime inference from a Proximal Policy Optimization (PPO) policy agent and tactical execution layer.",
+      "oneLineHook": "Multi-tier financial decision engine decoupling unsupervised Hidden Markov Model (HMM) market regime inference from a Proximal Policy Optimization (PPO) policy agent and tactical execution layer.",
+      "baselineProblem": "Standard end-to-end reinforcement learning agents overfit rapidly on non-stationary financial time series, collapsing during volatility regime transitions when reward distributions shift abruptly.",
+      "metrics": "State-decoupled HMM + PPO hierarchy • High-throughput TimescaleDB hypertable replay • Walk-forward regime stability",
+      "keyMetrics": [
+        {
+          "value": "2-Tier",
+          "label": "Hierarchical Decoupling",
+          "detail": "Unsupervised HMM Regime → PPO Actor-Critic"
+        },
+        {
+          "value": "HMM",
+          "label": "Latent Regime Posterior",
+          "detail": "Baum-Welch EM + Viterbi state filtration"
+        },
+        {
+          "value": "PPO-Clip",
+          "label": "Clipped Surrogate Policy",
+          "detail": "GAE(λ) advantage estimation over regime vectors"
+        },
+        {
+          "value": "Hypertable",
+          "label": "TimescaleDB Storage",
+          "detail": "Zero look-ahead walk-forward tick/bar replay"
+        }
+      ],
+      "architecturePillars": [
+        {
+          "title": "State-Decoupled Hierarchical Pipeline (HMM → PPO)",
+          "tag": "REGIME_CONDITIONED_RL",
+          "detail": "Standard end-to-end RL agents overfit rapidly on non-stationary financial time series. By training an unsupervised Gaussian Hidden Markov Model (HMM) to infer latent volatility and trend regimes first, the downstream PPO Actor-Critic network conditions on a stabilized posterior regime state vector P(z_t | o_{1:t})."
+        },
+        {
+          "title": "Tactical Execution & TimescaleDB Hypertable Replay",
+          "tag": "TIME_SERIES_INFRA",
+          "detail": "Separated long-horizon portfolio allocation and risk sizing from lower-timeframe order execution, backed by TimescaleDB time-partitioned hypertables for high-throughput historical replay, strict look-ahead bias prevention, and risk-adjusted reward backtesting."
+        },
+        {
+          "title": "Drawdown-Penalized Surrogate Objective & Position Guards",
+          "tag": "RISK_GOVERNANCE",
+          "detail": "Engineered a differential Sharpe and maximum-drawdown penalized reward shaping function paired with deterministic pre-trade exposure caps so high-volatility regime shifts automatically contract leverage before policy execution."
+        }
+      ],
+      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ TIMESCALEDB HYPERTABLES (OHLCV Bars, Volatility Surfaces, Microstructure)    │\n│ Strict Walk-Forward Windowing (Zero Look-Ahead Leakage)                      │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Log-Returns, Realized Vol, ATR, Spread\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ TIER 1: UNSUPERVISED HIDDEN MARKOV MODEL (Gaussian HMM Regime Filter)        │\n│ • Baum-Welch EM Parameter Estimation  • Forward-Backward Posterior P(z_t|x) │\n│ • Latent Regimes: [Low-Vol Bull]  [Mean-Reverting Chop]  [High-Vol Crisis]   │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Augmented State s_t = [Features ⊕ P(z_t)]\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ TIER 2: PROXIMAL POLICY OPTIMIZATION (PPO-Clip Actor-Critic in PyTorch)      │\n│ • Clipped Surrogate Objective L^CLIP(θ) with Generalized Advantage GAE(λ)    │\n│ • Drawdown-Penalized Differential Sharpe Reward Shaping                      │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Target Allocation & Risk Budget\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ TIER 3: TACTICAL EXECUTION & PRE-TRADE RISK ENGINE (FastAPI / Docker)        │\n└──────────────────────────────────────────────────────────────────────────────┘",
+      "unitEconomics": "Conditioning the PPO policy on low-dimensional HMM regime posteriors reduced actor-critic parameter count and training variance by >45% compared to raw high-dimensional transformer/LSTM tick encoders, enabling fast walk-forward recalibration on TimescaleDB.",
+      "sandboxTrace": [
+        {
+          "step": "01",
+          "stage": "TIMESCALE_HYPERTABLE_FETCH",
+          "latency": "9ms",
+          "status": "INGESTED",
+          "log": "Fetched 500 rolling multi-timeframe bars from TimescaleDB chunk; computed log-returns, Parkinson volatility, and order-flow imbalance."
+        },
+        {
+          "step": "02",
+          "stage": "HMM_REGIME_INFERENCE",
+          "latency": "3.4ms",
+          "status": "REGIME_2_DETECTED",
+          "log": "Forward filter posterior: P(z_0: LowVol)=0.08, P(z_1: MeanRev)=0.19, P(z_2: HighVol_Stress)=0.73."
+        },
+        {
+          "step": "03",
+          "stage": "PPO_POLICY_EVALUATION",
+          "latency": "2.1ms",
+          "status": "ACTION_EMITTED",
+          "log": "Actor network conditioned on [s_t ⊕ P(z_t)] emitted target weight w_t = +0.25 (de-leveraged from +0.85 due to HighVol posterior)."
+        },
+        {
+          "step": "04",
+          "stage": "TACTICAL_RISK_GUARD",
+          "latency": "1.2ms",
+          "status": "EXECUTED",
+          "log": "Pre-trade VaR & drawdown guard passed. Execution slice routed with dynamic ATR stop-loss."
+        }
+      ],
+      "citations": [
+        {
+          "authors": "Schulman et al.",
+          "title": "Proximal Policy Optimization Algorithms",
+          "venue": "arXiv:1707.06347",
+          "url": "https://arxiv.org/abs/1707.06347"
+        }
+      ],
+      "featured": true,
+      "isLive": false,
+      "plainTitle": "A trading engine that adapts to the market",
+      "plainMeta": "Research · 2024 – 2025",
+      "plainSummary": "First works out which of three market regimes it is in, then lets a reinforcement-learning agent decide what to do in that regime. Tested on historical data with no look-ahead."
+    }
+  ],
+  "tier2Builds": [
+    {
+      "id": "scholar-hybrid-rag",
+      "slug": "scholar-hybrid-rag",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Hybrid RAG & Context Economics",
+      "title": "Scholarly Literature Hybrid RAG & Redis Context Assistant",
+      "redirectRoute": "/go/scholar-rag",
+      "deploymentBadge": "REPO_CHECKPOINT",
+      "deploymentStatus": "REPO_CHECKPOINT",
+      "role": "Lead AI Systems Engineer",
+      "techStack": [
+        "Python",
+        "Qdrant",
+        "Redis",
+        "LangChain",
+        "FastAPI",
+        "Docker"
+      ],
+      "description": "Hybrid dense (HNSW) + sparse (BM25) retrieval and Reciprocal Rank Fusion over 100k+ scholarly publications (arXiv), persisting only pruned, citation-grounded passages in Redis active memory to enable long-horizon research sessions at 40% lower token cost (boosting Recall@10 from 0.62 to 0.89).",
+      "metrics": "Recall@10: 0.62 → 0.89 • 40% lower multi-turn token cost • 100k+ arXiv corpus",
+      "architecturePillars": [
+        {
+          "title": "Hybrid Dense HNSW + Sparse BM25 with Reciprocal Rank Fusion (RRF)",
+          "tag": "HYBRID_RETRIEVAL",
+          "detail": "Combined semantic dense embeddings with exact lexical BM25 sparse vectors in Qdrant, fusing candidate rankings via RRF to boost Recall@10 from 0.62 to 0.89 on technical nomenclature and mathematical symbols."
+        },
+        {
+          "title": "Redis Active Context Memory & Citation-Grounded Pruning",
+          "tag": "TOKEN_ECONOMICS",
+          "detail": "Persisted only verified, citation-grounded passages in Redis session memory while pruning low-utility intermediate chunks—enabling long-horizon literature review sessions at 40% lower token expenditure."
+        }
+      ],
+      "plainTitle": "Research assistant over 100k+ papers",
+      "plainMeta": "Independent",
+      "plainSummary": "Combines keyword and meaning-based search across arXiv papers and keeps only the useful passages in memory. Recall@10 went from 0.62 to 0.89, at 40% lower token cost."
+    },
+    {
+      "id": "cairn-private-credit-monitor",
+      "slug": "cairn-private-credit-monitor",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Financial Document Intelligence",
+      "title": "Cairn: Private Credit Monitoring & PageIndex Tree Extraction Engine",
+      "redirectRoute": "/go/private-credit",
+      "deploymentBadge": "SANDBOX_READY",
+      "deploymentStatus": "SANDBOX_READY",
+      "role": "Lead AI Systems Architect",
+      "techStack": [
+        "Python 3.12",
+        "FastAPI",
+        "PageIndex Flash",
+        "DeepSeek",
+        "Next.js / React",
+        "SQLite / PostgreSQL"
+      ],
+      "description": "Layout-independent private credit monitoring engine that builds hierarchical PageIndex Flash trees in isolated process groups, extracts cited financial facts and loan terms, and computes adjusted EBITDA margins and debt carrying amounts with atomic worker leases and lease-token fencing.",
+      "metrics": "PageIndex Flash layout trees • Lease-token fenced async workers • Verbatim quote & scale validation",
+      "architecturePillars": [
+        {
+          "title": "Isolated Subprocess PageIndex Flash Tree Construction",
+          "tag": "DOCUMENT_STRUCTURE",
+          "detail": "Streams borrower PDFs to disk with SHA-256 deduplication, spawns bounded process groups to extract native page text and PageIndex layout trees, and selects nodes within a strict evidence budget independent of document layout."
+        },
+        {
+          "title": "Quote/Numeric Verification & Lease-Token Worker Fencing",
+          "tag": "RELIABLE_EXTRACTION",
+          "detail": "Rejects extracted financial facts with unmatched quotes or inconsistent scales/currencies, while atomic SQLite/Postgres worker leases with monotonic lease tokens prevent stale workers from overwriting results."
+        }
+      ],
+      "plainTitle": "Cairn: private credit monitoring",
+      "plainMeta": "Independent",
+      "plainSummary": "Reads loan documents and financial statements whatever their layout, pulls out the key figures with citations, and computes the numbers a credit team checks every quarter."
+    },
+    {
+      "id": "voiceops-call-intelligence",
+      "slug": "voiceops-call-intelligence",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Speech Intelligence & Low-Latency Systems",
+      "title": "VoiceOps: Multi-Tenant Sales Call Intelligence & SWR Memory Pipeline",
+      "redirectRoute": "/go/voiceops",
+      "deploymentBadge": "LIVE_DEMO",
+      "deploymentStatus": "LIVE_DEMO",
+      "role": "Lead AI Systems Engineer",
+      "techStack": [
+        "TypeScript",
+        "Node.js / Express",
+        "PostgreSQL + pgvector",
+        "Deepgram STT",
+        "DeepSeek",
+        "Mistral Embeddings",
+        "React"
+      ],
+      "description": "Multi-tenant sales call intelligence platform featuring a timed Generator → Critic → Deterministic Memory Merge pipeline, stale-while-revalidate (SWR) read-through caching (cutting remote DB latency from 720ms to 2ms), and workload-split model routing (cutting interactive chat turns from 46s to 11s).",
+      "metrics": "720ms → 2ms SWR cached reads • 46s → 11s interactive chat latency • Deterministic memory merge",
+      "architecturePillars": [
+        {
+          "title": "Generator → Critic → Deterministic Memory Merge Pipeline",
+          "tag": "BOUNDED_AGENT_PIPELINE",
+          "detail": "Processes each call transcript (or live Deepgram audio upload) through a timed Generator extraction pass and Critic verification pass, followed by a zero-LLM deterministic TypeScript memory merge scoped strictly by accountId, customerId, and repId."
+        },
+        {
+          "title": "Read-Through SWR Cache & Workload-Split Model Routing",
+          "tag": "LATENCY_ENGINEERING",
+          "detail": "Eliminated N+1 remote Postgres round-trips with joined queries and an in-flight deduplicated SWR cache (720ms → 2ms), while splitting background reasoning models from fast interactive models to cut chat response time from 46s to 11s."
+        }
+      ],
+      "plainTitle": "VoiceOps: reviewing sales calls",
+      "plainMeta": "Independent",
+      "plainSummary": "Scores sales calls against a rubric and remembers context across calls. Caching cut a slow database read from 720 ms to 2 ms; routing work to the right model cut chat replies from 46 s to 11 s."
+    },
+    {
+      "id": "invoice-layout-clustering-cv",
+      "slug": "invoice-layout-clustering-cv",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Computer Vision & Unsupervised ML",
+      "title": "Unsupervised Invoice Layout Clustering & CV Extraction Pipeline",
+      "redirectRoute": "/go/invoice-cv",
+      "deploymentBadge": "REPO_CHECKPOINT",
+      "deploymentStatus": "REPO_CHECKPOINT",
+      "role": "ML Systems Engineer",
       "techStack": [
         "Python",
         "PyTorch",
         "OpenCV",
-        "Flask"
+        "Scikit-Learn",
+        "FastAPI",
+        "Docker"
       ],
-      "metrics": "92% validation accuracy",
-      "githubUrl": "https://github.com/kee1bo/image-classifier",
-      "demoUrl": "",
-      "imageUrl": "/assets/projects/image.png",
-      "featured": false,
-      "isLive": false,
-      "youtubeUrl": "",
-      "mediumUrl": ""
+      "description": "Built prior to modern VLM OCR: trained an unsupervised clustering pipeline over large-scale raw invoice datasets to discover 5 canonical structural layout clusters, routing documents into layout-conditioned computer vision extraction layers for high-precision key-value and table parsing.",
+      "metrics": "5 canonical layout clusters discovered • Unsupervised structural routing • Pre-VLM high-precision table parsing",
+      "architecturePillars": [
+        {
+          "title": "Unsupervised Structural Layout Discovery (5 Canonical Clusters)",
+          "tag": "UNSUPERVISED_CV",
+          "detail": "Extracted spatial bounding-box density histograms and visual structural descriptors with OpenCV/PyTorch, clustering heterogeneous vendor invoices into 5 canonical layout archetypes without manual template labeling."
+        },
+        {
+          "title": "Cluster-Conditioned Key-Value & Table Extraction",
+          "tag": "DOCUMENT_PIPELINE",
+          "detail": "Routed incoming documents by cluster centroid into specialized morphological table-grid detectors and region-of-interest parsers for high-precision line-item extraction."
+        }
+      ],
+      "plainTitle": "Sorting invoices by layout",
+      "plainMeta": "Independent",
+      "plainSummary": "Before modern vision models: grouped a large set of raw invoices into 5 layout types without labels, then used a tuned extractor for each type to read fields and tables."
+    },
+    {
+      "id": "commercial-truck-parking-cv",
+      "slug": "commercial-truck-parking-cv",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Forward-Deployed Computer Vision",
+      "title": "Automated Commercial Truck Parking CV & Billing Engine",
+      "redirectRoute": "/go/truck-billing",
+      "deploymentBadge": "PRIVATE_NDA",
+      "deploymentStatus": "PRIVATE_NDA",
+      "role": "Forward-Deployed AI Engineer (San Francisco Logistics Client via TechRAQ)",
+      "techStack": [
+        "Python",
+        "OpenCV",
+        "PyTorch",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "description": "Forward-deployed logistics MVP for a San Francisco operator: computer-vision vehicle detection and entry/exit timestamp tracking pipeline that automates dwell-time calculation and dynamic billing for commercial truck parking facilities.",
+      "metrics": "Automated gate entry/exit tracking • Real-time dwell-time billing ledger • SF logistics MVP",
+      "architecturePillars": [
+        {
+          "title": "Multi-Camera Vehicle Detection & Gate Crossing Tracker",
+          "tag": "EDGE_TO_CLOUD_CV",
+          "detail": "Processed live gate camera feeds using PyTorch/OpenCV object detection and directional line-crossing state machines to log commercial truck arrivals and departures under varying lighting conditions."
+        },
+        {
+          "title": "Automated Dwell-Time Reconciliation & Dynamic Billing API",
+          "tag": "BILLING_AUTOMATION",
+          "detail": "Paired entry/exit events in PostgreSQL via FastAPI microservices to compute exact dwell durations, tiered rate schedules, and automated operator invoices."
+        }
+      ],
+      "plainTitle": "Automatic billing for truck parking",
+      "plainMeta": "Client work",
+      "plainSummary": "Cameras spot trucks entering and leaving a San Francisco parking yard, track how long each one stays, and bill for it automatically."
+    },
+    {
+      "id": "enterprise-doc-forensics",
+      "slug": "enterprise-doc-forensics",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Document Forensics & Compliance AI",
+      "title": "Enterprise Document Forensics & Verification Pipeline",
+      "redirectRoute": "/go/doc-forensics",
+      "deploymentBadge": "PRIVATE_NDA",
+      "deploymentStatus": "PRIVATE_NDA",
+      "role": "AI Systems Engineer (TechRAQ)",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "Computer Vision",
+        "Hybrid LLM Extraction",
+        "Pydantic",
+        "Docker"
+      ],
+      "description": "Automated document verification and anomaly/tamper detection pipeline for regulated onboarding workflows, combining visual layout inspection with structured LLM cross-field consistency checks.",
+      "metrics": "Pixel/layout tamper detection • Cross-field deterministic consistency • Regulated KYC/onboarding",
+      "architecturePillars": [
+        {
+          "title": "Visual Tamper & Font/Compression Anomaly Inspection",
+          "tag": "FORENSIC_CV",
+          "detail": "Analyzed document scans for Error Level Analysis (ELA) compression artifacts, bounding-box alignment shifts, and font/kerning inconsistencies indicative of digital alteration."
+        },
+        {
+          "title": "Structured LLM Cross-Field & Checksum Verification",
+          "tag": "COMPLIANCE_GUARDRAILS",
+          "detail": "Combined hybrid OCR/LLM extraction with deterministic Pydantic cross-field validators (date arithmetic, tax/ID checksums, totals reconciliation) to flag fraudulent onboarding submissions."
+        }
+      ],
+      "plainTitle": "Spotting tampered documents",
+      "plainMeta": "TechRAQ",
+      "plainSummary": "Flags edited or forged documents during customer onboarding by inspecting the image for signs of editing and cross-checking fields against each other."
+    },
+    {
+      "id": "island-wayland-voice-runtime",
+      "slug": "island-wayland-voice-runtime",
+      "tier": "TIER_2_BUILD",
+      "domainCategory": "Systems & Local Voice-to-Agent Runtime",
+      "title": "Island: Native Wayland/GNOME Dynamic Island & Local Voice-to-Agent Runtime",
+      "redirectRoute": "/go/island-gnome",
+      "deploymentBadge": "REPO_CHECKPOINT",
+      "deploymentStatus": "REPO_CHECKPOINT",
+      "role": "Systems & AI Engineer",
+      "techStack": [
+        "GNOME Shell 50 (Wayland)",
+        "D-Bus IPC",
+        "Whisper (Local STT)",
+        "Kokoro ONNX (CPU TTS)",
+        "Python / Bash",
+        "Stream-JSON Agent IPC"
+      ],
+      "description": "System-level GNOME Shell 50 (Wayland) top-bar dynamic island extension communicating over session D-Bus with local Whisper speech-to-text, a warm stream-json headless AI agent process, persistent Markdown memory, and sentence-pipelined Kokoro ONNX CPU speech synthesis (<0.6s TTFA).",
+      "metrics": "<0.6s first-sentence TTS • 100% local Whisper STT • Warm stream-json daemon (8s → 2.5s startup)",
+      "architecturePillars": [
+        {
+          "title": "Priority-Driven Session D-Bus Dynamic Island Extension",
+          "tag": "WAYLAND_SYSTEMS",
+          "detail": "Built a native GNOME Shell 50 extension exposing org.gnome.Shell.Extensions.Island over session D-Bus (Show, Hide, Copy, Clicked signals) with live audio level waveforms, timers, and expandable panels tested in headless Wayland sessions."
+        },
+        {
+          "title": "Local Whisper STT + Warm Agent Daemon + <0.6s Kokoro ONNX TTS",
+          "tag": "LOCAL_VOICE_AGENT",
+          "detail": "Recorded voice queries transcribe locally via GPU Whisper, route into a pre-warmed headless stream-json agent process with service-enforced Markdown memory (REMEMBER/FORGET directives), and synthesize sentence-by-sentence on CPU via Kokoro ONNX."
+        }
+      ],
+      "plainTitle": "A voice assistant in the Linux top bar",
+      "plainMeta": "Side project",
+      "plainSummary": "A GNOME extension that listens, transcribes speech on the laptop, hands it to an AI agent and speaks the reply. Speech in and out runs locally, and replies start in under 0.6 s."
     }
-  ]
+  ],
+  "all": []
 }

@@ -1,31 +1,65 @@
 :root {
-  /* Primary Colors */
-  --color-black: #000000;
+  /* DeepMind Institute Editorial & Architectural Blueprint Palette */
+  --color-bg-deep: #ffffff;
+  --color-bg-elevated: #f8fafc;
+  --color-bg-sky-wash: linear-gradient(
+    180deg,
+    #d6ecff 0%,
+    #e8f4ff 48%,
+    #f6faff 78%,
+    #ffffff 100%
+  );
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-subtle: #f8fafc;
+  --color-bg-surface-hover: #f1f5f9;
+  --color-bg-blueprint: #fafcff;
+
+  /* Editorial & Technical Accents */
+  --color-accent-cyan: #0284c7;
+  --color-accent-indigo: #4f46e5;
+  --color-accent-violet: #7c3aed;
+  --color-accent-emerald: #059669;
+  --color-accent-amber: #d97706;
+  --color-accent-rose: #e11d48;
+
+  /* Bespoke Schematic Pastel Fills (DeepMind Institute Vector Style) */
+  --fill-pastel-sky: rgba(147, 197, 253, 0.48);
+  --fill-pastel-mint: rgba(167, 243, 208, 0.52);
+  --fill-pastel-rose: rgba(251, 207, 232, 0.55);
+  --fill-pastel-lavender: rgba(199, 210, 254, 0.52);
+  --fill-pastel-amber: rgba(253, 230, 138, 0.52);
+  --fill-pastel-cyan: rgba(165, 243, 252, 0.48);
+
+  /* Text Hierarchy (Crisp Editorial Ink on Paper) */
   --color-white: #ffffff;
+  --color-black: #0b1120;
+  --color-text-primary: #0b1120;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-text-accent: #0284c7;
 
-  /* Grays */
-  --color-gray-100: #f5f5f5;
-  --color-gray-200: #e5e5e5;
-  --color-gray-300: #d4d4d4;
-  --color-gray-400: #a3a3a3;
-  --color-gray-500: #737373;
-  --color-gray-600: #525252;
-  --color-gray-700: #404040;
-  --color-gray-800: #262626;
-  --color-gray-900: #171717;
+  /* Legacy Variable Mappings (for full compatibility across all modules) */
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0b1120;
 
-  /* Semantic Colors */
-  --color-background: var(--color-white);
-  --color-surface: var(--color-gray-100);
-  --color-text-primary: var(--color-black);
-  --color-text-secondary: var(--color-gray-600);
-  --color-border: var(--color-gray-300);
-  --color-hover: var(--color-gray-200);
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: #d8e0ea;
+  --color-border-strong: #0b1120;
+  --color-border-subtle: #e8eef5;
+  --color-hover: #f1f5f9;
 
   /* Font Families */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    sans-serif;
-  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
@@ -36,9 +70,9 @@
   --text-lg: 1.125rem; /* 18px */
   --text-xl: 1.25rem; /* 20px */
   --text-2xl: 1.5rem; /* 24px */
-  --text-3xl: 1.875rem; /* 30px */
-  --text-4xl: 2.25rem; /* 36px */
-  --text-5xl: 3rem; /* 48px */
+  --text-3xl: 1.95rem; /* 31.2px */
+  --text-4xl: 2.5rem; /* 40px */
+  --text-5xl: 3.5rem; /* 56px */
 
   /* Font Weights */
   --font-normal: 400;
@@ -47,51 +81,44 @@
   --font-bold: 700;
 
   /* Line Heights */
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.75;
+  --leading-tight: 1.15;
+  --leading-normal: 1.58;
+  --leading-relaxed: 1.72;
 
   /* Spacing System */
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem; /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem; /* 16px */
-  --space-6: 1.5rem; /* 24px */
-  --space-8: 2rem; /* 32px */
-  --space-12: 3rem; /* 48px */
-  --space-16: 4rem; /* 64px */
-  --space-24: 6rem; /* 96px */
-  --space-32: 8rem; /* 128px */
-
-  /* Breakpoints */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
 
   /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
-    0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  /* Architectural Shadows */
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-base: 0 6px 20px -4px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.1);
+  --shadow-xl: 0 28px 60px -12px rgba(15, 23, 42, 0.14);
 
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-base: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* Crisp Architectural Border Radius */
+  --radius-sm: 2px;
+  --radius-base: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
   --radius-full: 9999px;
 
   /* Z-index */

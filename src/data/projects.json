@@ -444,7 +444,6 @@
         "RoPE",
         "KV-Cache",
         "Shannon Entropy Patching",
-        "Cross-Layer KV Sharing",
         "FastAPI",
         "Docker"
       ],

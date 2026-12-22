@@ -16,9 +16,17 @@ const Part = ({ title, children }) => (
   </section>
 );
 
+const Idea = ({ idea: [h, p] }) => (
+  <div className="idea">
+    <h3>{h}</h3>
+    <p>{p}</p>
+  </div>
+);
+
 const Story = ({ project, next }) => {
   usePicture(project.form, project.ms, next);
-  const links = getDeploymentByProject(project.slug), essay = essays.find(e => e.project === project.slug), Demo = DEMOS[project.slug];
+  const links = getDeploymentByProject(project.slug), essay = essays.find(e => e.project === project.slug), demo = DEMOS[project.slug];
+  const paired = Array.isArray(demo) ? demo : [], Demo = paired.length ? null : demo, rest = project.how.slice(paired.length);
   return (
     <article key={project.slug}>
       <header className="hero">
@@ -50,15 +58,47 @@ const Story = ({ project, next }) => {
             </p>
           ))}
         </Part>
-        <Demo />
-        <Part title="How it works">
-          {project.how.map(([h, p]) => (
-            <div key={h} className="idea">
-              <h3>{h}</h3>
-              <p>{p}</p>
-            </div>
+        {project.inside && (
+          <Part title="What is in it">
+            <dl className="inside">
+              {project.inside.map(([h, p]) => (
+                <div key={h}>
+                  <dt>{h}</dt>
+                  <dd>{p}</dd>
+                </div>
+              ))}
+            </dl>
+          </Part>
+        )}
+        {Demo && <Demo />}
+        {paired.map((Piece, i) => (
+          <section key={project.how[i][0]} className="pair">
+            <Part title={['The first idea', 'The second idea'][i]}>
+              <Idea idea={project.how[i]} />
+            </Part>
+            <Piece />
+          </section>
+        ))}
+        <Part title={paired.length ? 'And one more' : 'How it works'}>
+          {rest.map(idea => (
+            <Idea key={idea[0]} idea={idea} />
           ))}
         </Part>
+        {project.standing && (
+          <Part title="Where it stands">
+            <dl className="standing">
+              {project.standing.map(([state, what, detail]) => (
+                <div key={state}>
+                  <dt>{state}</dt>
+                  <dd>
+                    <b>{what}</b>
+                    {detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Part>
+        )}
         {project.numbers.length > 0 && (
           <Part title="What it measured">
             <dl className="numbers">

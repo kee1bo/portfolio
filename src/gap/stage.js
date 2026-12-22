@@ -93,7 +93,7 @@ export function usePicture(form, ms, next, keep = false) {
       const down = Math.min(1, Math.max(0, (scrollY / h - 0.06) / 0.44));
       const box = next && end?.getBoundingClientRect();
       // dark until the next page's form comes up, and dark again behind the footer
-      const up = box ? Math.min(1, Math.max(0, (box.top / h - 0.25) / 0.5, (0.96 - box.bottom / h) / 0.4)) : 1;
+      const up = box ? Math.min(1, Math.max(0, (box.top / h - 0.04) / 0.38, (0.96 - box.bottom / h) / 0.4)) : 1;
       if (down >= 1 && next) {
         const should = box && box.top < h * 1.6 ? next.form : form;
         if (should !== at) {

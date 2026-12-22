@@ -67,18 +67,25 @@ export const STORIES = {
     short: 'Language model',
     who: 'My own research, and still going.',
     why: [
-      'I wanted to know what is actually inside a language model, so I wrote one. The tokenizer, the attention, the part that remembers, the part that serves it. It has 21 million parameters, which is small, and it is mine all the way down.',
+      'I wanted to know what is actually inside a language model, so I wrote one. It has 21 million parameters, which is small, and it is mine all the way down.',
       'Now I use it as a test bench. Models are expensive in two places, and I’m trying one idea on each.',
+    ],
+    inside: [
+      ['The tokenizer', 'Cuts text into pieces before the model sees it. It finds the pair of symbols that appears together most often, glues it into one, and repeats.'],
+      ['The attention', 'Lets every piece look back at the ones before it, and decide which of them matter.'],
+      ['The sense of order', 'Turns each piece by an angle that depends on its position, so the model can tell “dog bites man” from “man bites dog”.'],
+      ['The memory', 'Keeps notes on what was already read, so writing the next word doesn’t mean reading everything again.'],
     ],
     how: [
       ['Spend where it’s hard', 'Most text is easy to guess. After “th”, “e” is no surprise. A normal model works just as hard on that “e” as on the word that changes the meaning. I’m testing a way to cut text at the surprising points, so the work follows the surprise.'],
       ['Let layers share memory', 'Every layer keeps its own notes about the conversation, and in a long one the notes fill up the memory. I’m testing layers that reuse the notes of the layer before them.'],
       ['Teach the small one', 'A bigger model can teach a smaller one. I’m using that alongside the other two, to lose as little as possible on the way down.'],
-      ['Where it stands', 'The 21M model is finished. The two ideas are still experiments. The aim is a model of 100M to 150M parameters that needs over 60% less memory for long conversations. That is a target, not a result.'],
     ],
-    numbers: [
-      ['21M', 'parameters in the finished model'],
-      ['100M to 150M', 'the size I’m working towards'],
+    numbers: [],
+    standing: [
+      ['Finished', '21M parameters', 'Written, trained, saved, and served through a small API.'],
+      ['Testing', 'Two ideas', 'Cutting text by surprise, and sharing notes between layers. No results to show yet.'],
+      ['Aiming for', '100M to 150M', 'With over 60% less memory for long conversations. A target, not a result.'],
     ],
   },
   'cairn-private-credit-monitor': {

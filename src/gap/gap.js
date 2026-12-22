@@ -20,6 +20,7 @@ export function createGap(canvas, hooks = {}) {
   let shown = '', inside = 0, lastInput = -1e9, direction = 1, drift = !still, own = -1, acc = 0, lastY = 0, sound = null;
   let here = null, goal = null, tween = 1, tweenTime = 1.9, dim = 0, asleep = false, after = null;
   let px = 0, py = 0, pxt = 0, pyt = 0, blocked = () => false;
+  let learnt = -1.3; // how far the slab of writing has come out of the noise
   const pageLength = () => max(1, document.documentElement.scrollHeight - innerHeight);
   const target = () => clamp(scrollY / pageLength()) * LENGTH;
 
@@ -142,7 +143,13 @@ export function createGap(canvas, hooks = {}) {
       F.motes *= 0.7;
       if (tween >= 1) settle();
     }
-    if (!F) F = hold(here, 0, engine.wide);
+    if (!F) {
+      F = hold(here, 0, engine.wide);
+      if (here.name === 'slab') {
+        learnt = still ? 1.1 : learnt + (1.1 - learnt) * (1 - exp(-dt * 0.55));
+        F.grow = learnt;
+      }
+    }
     // the reading side stays dark the whole time, falls included
     F.top = 1;
     F.reach = 0.08;
@@ -155,6 +162,7 @@ export function createGap(canvas, hooks = {}) {
   };
   const settle = () => {
     here = place(goal.name);
+    learnt = 0; // a fall arrives with it half formed
     goal = null;
     camY = NaN;
     after?.();
@@ -245,7 +253,10 @@ export function createGap(canvas, hooks = {}) {
       camY = NaN;
       if (goal) here = place(tween > 0.5 ? goal.name : here.name);
       if (!here || still) {
-        if (here?.name !== name) fade = 0;
+        if (here?.name !== name) {
+          fade = 0;
+          learnt = -1.3;
+        }
         here = place(name);
       }
       goal = null;
@@ -263,6 +274,7 @@ export function createGap(canvas, hooks = {}) {
     place(name) {
       goal = null;
       after = null;
+      if (here?.name !== name) learnt = 0;
       here = place(name);
       camY = NaN;
     },

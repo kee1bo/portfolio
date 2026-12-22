@@ -76,6 +76,8 @@ const projectDetail = p => {
     ...story.why.flatMap(t => [t, '']),
     'How it works:',
     ...story.how.map(([h, t]) => `- ${h}: ${t}`),
+    ...(story.inside ? ['', 'What is in it:', ...story.inside.map(([h, t]) => `- ${h}: ${t}`)] : []),
+    ...(story.standing ? ['', 'Where it stands:', ...story.standing.map(([s, w, t]) => `- ${s}: ${w}. ${t}`)] : []),
     ...(story.numbers.length ? ['', 'Results:', ...story.numbers.map(([v, t]) => `- ${v}: ${t}`)] : []),
   ]
     .filter(line => line !== undefined && line !== false && line !== null)

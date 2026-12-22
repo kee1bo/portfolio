@@ -1,5 +1,6 @@
 import Silence from './Silence';
 import Surprise from './Surprise';
+import Layers from './Layers';
 import Retry from './Retry';
 import Trace from './Trace';
 import Quarters from './Quarters';
@@ -12,9 +13,10 @@ import Yard from './Yard';
 import Tamper from './Tamper';
 import Early from './Early';
 
+/** The hands-on piece of each project. A list means one per idea, shown right after that idea. */
 export const DEMOS = {
   'realtime-voice-cx-agent': Silence,
-  'first-principles-slm-compression': Surprise,
+  'first-principles-slm-compression': [Surprise, Layers],
   'autonomous-course-engine': Retry,
   'reservoir-evergreen-analytics': Trace,
   'altium-evergreen-funds': Quarters,

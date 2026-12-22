@@ -167,7 +167,7 @@ export const createRenderer = canvas => {
     gl.useProgram(post.program);
     gl.bindTexture(gl.TEXTURE_2D, target);
     gl.generateMipmap(gl.TEXTURE_2D);
-    set(post.u, { uS: 0, uIn: [iw, ih], uOut: [canvas.width, canvas.height], uT: state.uT, uLit: state.uLit });
+    set(post.u, { uS: 0, uIn: [iw, ih], uOut: [canvas.width, canvas.height], uT: state.uT, uLit: 0.65 * state.uLit });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

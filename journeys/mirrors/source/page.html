@@ -32,7 +32,6 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;font-weight:500;color:in
 .cap.on{opacity:1;visibility:visible;transition:opacity .9s .1s,visibility .9s}
 .cap.r{left:auto;right:7vw;width:min(21rem,29vw)}
 .cap.mid{left:50%;width:min(15rem,62vw);transform:translate(-50%,-50%);text-align:center}
-.cap.lt{color:#0b0d0f}
 .cap h1{font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.035em}
 .cap h2{font-size:clamp(1.6rem,2.35vw,2.25rem)}
 .cap.line h2{font-weight:400}
@@ -42,14 +41,10 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;font-weight:500;color:in
 .cap ul{margin-top:1.3rem}
 .cap li{margin-top:.95rem;font-size:1rem;color:var(--soft)}
 .cap li b{color:var(--ink);font-size:1.06rem}
-.cap.lt :is(p,li){color:#363d42}
-.cap.lt li b{color:#0b0d0f}
 nav{position:fixed;z-index:3;top:max(1.4rem,env(safe-area-inset-top));right:max(7vw,1.2rem);display:none;gap:1.8rem;font-size:.95rem;color:var(--soft);transition:color .6s}
 .hall nav{display:flex}
 nav button{padding:.4rem 0;font-weight:400}
 nav button:hover{color:var(--ink)}
-.lit nav{color:#363d42}
-.lit nav button:hover{color:#000}
 
 /* what is behind a mirror */
 dialog{border:0;margin:0;padding:0;position:fixed;inset:0 auto 0 0;width:min(46rem,52vw);max-width:none;height:100%;max-height:none;background:#070809;color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -99,9 +94,9 @@ dialog .act{margin-top:2.4rem}
 <section data-id="slm"><h2>A language model, built from scratch</h2><p class="s">It starts as noise and learns to find the pattern.</p><div class="more"><p class="num"><strong>21M</strong> parameters, tokenizer included</p><p>Wrote and trained a GPT-style model in PyTorch, starting from nothing.</p><p>Now I use it to test ways to make small models cheaper: spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.</p></div></section>
 <section data-id="course"><h2>Course builder for an EdTech platform</h2><p class="s">Turns raw documents into lessons, one step at a time.</p><div class="more"><p class="num"><strong>70%</strong> less manual authoring time, roughly</p><p>It takes a company's raw documents and makes complete training courses: lessons, slides, quizzes and voiceovers.</p><p>Each client's data stays fully separate.</p></div></section>
 <section data-id="res"><h2>Reservoir: fund reconciliation you can audit</h2><p class="s">Every number leads down to the exact cell it came from.</p><div class="more"><p class="num"><strong>43 / 43</strong> audit checks passed, on a synthetic quarter of fund data</p><p>The AI reads messy fund reports. Plain code does all the math.</p><p>Ask any number where it came from, and it can show you.</p></div></section>
-<section data-id="voice"><h2>Phone agent for a US logistics company</h2><p class="s">A caller asks. The line goes quiet for a moment. Then it answers.</p><div class="more"><p class="num"><strong>2.5 s to 350 ms</strong> the silence before a reply, before and after</p><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div></section>
+<section data-id="voice"><h2>Phone agent for a US logistics company</h2><p class="s">A caller asks. The line goes quiet for a moment. Then it answers.</p><div class="more"><p class="num"><strong>&lt; 350 ms</strong> to the model's first word, median</p><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div></section>
 <section data-id="me"><h2>Neerudi Sai Vikas</h2><ul><li><b>TechRAQ</b>Backend &amp; AI Systems Engineer, Apr 2026 to now</li><li><b>Independent work</b>AI systems and applied ML, Jul 2022 to Apr 2026</li><li><b>IIT Indore</b>Computer Science &amp; Engineering, 2022</li></ul></section>
-<section data-id="notes"><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to replies in under 350 ms</b>Aug 2026</li></ul></section>
+<section data-id="notes"><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>The first word in under 350 ms</b>Aug 2026</li></ul></section>
 <section data-id="end"><h2>What are you working on?</h2><a class="act" href="mailto:neerudisaivikas@gmail.com">Email me</a></section>
 </article>
 <dialog aria-labelledby="dt"><div></div></dialog>

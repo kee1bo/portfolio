@@ -52,7 +52,7 @@ const Silence = () => {
     <Hand
       title="Sit through the silence"
       how="Place the same call twice. The question and the answer don’t change, only the gap between them."
-      note="Drawn at real speed. The gap is the time until the model starts to answer, and a real voice adds a little more. The people and orders are made up."
+      note="Drawn at real speed. The long gap is the whole wait of the simple way. The short one is only the wait for the model’s first word; on a real call, hearing and speaking add a little more. The people and orders are made up."
     >
       <div className="choice" role="group" aria-label="Which call">
         {WAYS.map(w => (
@@ -63,7 +63,7 @@ const Silence = () => {
       <div className="hand-row">
         <button type="button" className="act" onClick={play}>{time === null ? 'Place the call' : 'Call again'}</button>
         <p className="hand-result tabular">
-          {quiet === null ? 'Listen to how long nothing takes.' : time < ASK ? '“Where is my order?”' : <><b>{(quiet / 1000).toFixed(2)} s</b> of silence</>}
+          {quiet === null ? 'Listen to how long nothing takes.' : time < ASK ? '“Where is my order?”' : <><b>{(quiet / 1000).toFixed(2)} s</b> {way.gap > 1000 ? 'of silence' : 'to the model’s first word'}</>}
         </p>
       </div>
 

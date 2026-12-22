@@ -44,7 +44,6 @@ const HallProvider = ({ children }) => {
 
   const show = useCallback(scene => {
     wanted.current = scene;
-    if (scene?.type !== 'journey') root().classList.remove('lit');
     engine.current?.show(scene);
   }, []);
 

@@ -16,9 +16,9 @@
   "photo": "/assets/profile.jpg",
   "currentFocus": [
     "Multi-Tenant Async AI Microservices & Bounded Validation Graphs",
-    "Sub-350ms Cascaded Telephony Voice Agents & Zero-Trust Qdrant AuthZ",
+    "Cascaded Telephony Voice Agents (<350ms to the first token) & Zero-Trust Qdrant AuthZ",
     "Bitemporal Financial Reconciliation & Dual-Workspace Evergreen Fund Engines",
-    "First-Principles SLM Compression (Shannon Entropy Patching + CSA2 KV-Cache)",
+    "First-Principles SLM Compression (Shannon Entropy Patching + KV-Cache Sharing)",
     "Regime-Conditioned Hierarchical Reinforcement Learning (HMM + PPO)"
   ],
   "skillCategories": [
@@ -30,7 +30,7 @@
       "skills": [
         "PyTorch",
         "From-Scratch Transformer Architecture (MHA, RoPE, BPE, KV-Cache)",
-        "CSA2 / MLA KV-Cache Compression",
+        "KV-Cache Compression",
         "Shannon Conditional-Entropy Patching",
         "Teacher-Student Knowledge Distillation",
         "Fine-Tuning (LoRA / QLoRA)",
@@ -85,7 +85,7 @@
   ],
   "skills": [
     "PyTorch",
-    "From-Scratch Transformers (MHA, RoPE, BPE, KV-Cache, CSA2)",
+    "From-Scratch Transformers (MHA, RoPE, BPE, KV-Cache)",
     "FastAPI (Async / SSE / WebSockets)",
     "Multi-Tenant Architecture",
     "Qdrant (Dense HNSW + BM25 RRF)",
@@ -160,7 +160,7 @@
         "TimescaleDB",
         "Redis",
         "HMM + PPO",
-        "BPE / RoPE / CSA2",
+        "BPE / RoPE",
         "Docker"
       ],
       "summary": "Built AI systems for clients end to end, and trained small language models from scratch on the side."

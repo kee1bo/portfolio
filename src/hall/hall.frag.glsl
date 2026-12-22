@@ -32,6 +32,15 @@ float lampLight(vec3 p,vec3 n,vec3 L,bool full){
   return dir*sh+ca*.8;
 }
 
+// Where the eye was there is an opening, and it is morning.
+const vec3 SUN=vec3(.594,.767,-.243);const float WINR=2.95;
+bool window(){return uLit>.5;}
+vec3 winC(){return vec3(0.,3.15,uZE);}
+float skylight(vec3 p){vec2 q=p.xz+SUN.xz*(5.9-p.y)/SUN.y;q.y-=7.*(floor((q.y-7.)/7.+.5))+7.;return smoothstep(1.25,.95,length(q-vec2(1.9,0.)));}
+vec3 morning(vec3 rd){float y=rd.y;float sky=exp(-max(y,0.)*2.6);vec2 q=vec2(rd.x+.10,y-.085);float d=length(q);
+  vec3 c=vec3(.91,.955,1.)*(.16+.42*sky)+vec3(1.,.985,.95)*(5.*smoothstep(.046,.040,d)+.009/(d*d+.016));
+  if(y<0.)c=vec3(.80,.87,.94)*(.16+.34*exp(y*9.))*(1.+3.2*exp(-abs(rd.x+.10)*(16.+30.*abs(y))));return c;}
+
 vec3 surface(vec3 p,vec3 n,vec2 uv,float dist,vec3 L,float LI,float lit,float redI,int b){
   float lod=clamp(log2(dist*.8),0.,6.);
   float big=nz(uv*.031,0.).r, mid=nz(uv*.17+.3,lod*.6).r, fine=nz(uv*.9,lod).g;
@@ -51,12 +60,13 @@ vec3 surface(vec3 p,vec3 n,vec2 uv,float dist,vec3 L,float LI,float lit,float re
   {vec3 d=uSpillP-p;float d2=dot(d,d),i=inversesqrt(d2);c+=uSpillC*alb*max(dot(N,d)*i,0.)*max(-dot(uSpillN,d)*i,0.)/(d2+.8)*(1.-lit);}
   c+=alb*vec3(.010,.013,.016)*(1.-lit);
   if(lit>.001){float up=smoothstep(-.5,6.4,p.y);float a=.66+.13*big+.09*mid+.04*fine;a*=1.-.30*max(seam,hs);a*=1.+.08*rib;
-    float ao=.50+.50*smoothstep(0.,2.2,p.y);for(int i=0;i<uN;i++){vec3 q=p-uM[i].xyz-vec3(0,-.30,0);float s=length(q)-uM[i].w;ao*=1.-.60*exp(-max(s+.05,0.)*3.4);}
-    // round skylights, and the pools of sun they leave
-    vec3 sd=normalize(vec3(.62,.80,-.18));float st=(5.9-p.y)/sd.y;vec2 sq=p.xz+sd.xz*st;sq.y-=7.*(floor((sq.y-7.)/7.+.5))+7.;float sun=smoothstep(1.16,1.0,length(sq-vec2(1.9,0.)))*max(dot(n,sd),0.)*step(p.y,5.);
-    for(int i=0;i<uN;i++){vec3 q=p-uM[i].xyz;float h=-dot(q,uMn[i].xyz)/dot(sd,uMn[i].xyz);if(h>0.)sun*=smoothstep(-.02,.05,length(q+sd*h)-uM[i].w-FW);}
-    c+=lit*a*sun*.85*vec3(1.,.985,.95);
-    c+=lit*a*.80*mix(.52,1.22,up*up)*ao*(.90+.10*N.x)*vec3(.965,.985,1.);}
+    float ao=.42+.58*smoothstep(0.,2.4,p.y);for(int i=0;i<uN;i++){vec3 q=p-uM[i].xyz-vec3(0,-.30,0);float s=length(q)-uM[i].w;ao*=1.-.66*exp(-max(s+.05,0.)*3.);}
+    float sun=skylight(p)*max(dot(n,SUN),0.)*step(p.y,5.);
+    if(sun>.001)for(int i=0;i<uN;i++){vec3 q=p-uM[i].xyz;float h=-dot(q,uMn[i].xyz)/dot(SUN,uMn[i].xyz);if(h>0.)sun*=smoothstep(-.02,.05,length(q+SUN*h)-uM[i].w-FW);}
+    vec3 amb=vec3(.93,.965,1.)*mix(.44,.86,up*up);
+    if(window()){vec3 d=winC()-p;float d2=dot(d,d),i=inversesqrt(d2);amb*=.085;amb+=vec3(1.,.985,.955)*8.5*sat(dot(N,d)*i+.10)*pow(sat(d.z*i),.6)/(d2+WINR*WINR);}
+    c+=lit*a*ao*(.92+.08*N.x)*amb;c+=lit*a*sun*(window()?.62:1.05)*vec3(1.,.985,.95);
+    if(window()&&abs(n.z)>.5){float r=length(p.xy-winC().xy)-WINR;c=c*.5+.03*exp(-max(r,0.)*2.);c+=.75*smoothstep(.17,.02,r)*step(0.,r)*vec3(1.,.985,.955);}}
   return c;
 }
 
@@ -135,16 +145,23 @@ vec3 trace(vec3 ro,vec3 rd){
       vec3 q=L-ro;float s=dot(q,rd);if(s>0.&&s<t+.02){float d=length(q-rd*s);vec3 o=thr*STEEL*(LI*.10+.25*step(.05,LI)*uEmber)*(smoothstep(.034,.022,d)+.0006/(d*d+.0012));if(prim)orb=o;col+=o;}}
     if(redI>.001){col+=thr*vec3(1.,.020,.012)*redI*.026*scat(ro,rd,t,uRed);vec3 q=uRed-ro;float s=dot(q,rd);if(s>0.&&s<t){float d=length(q-rd*s);col+=thr*vec3(1.,.03,.02)*redI*1.1*smoothstep(.15,.05,d);}}
     dist+=t;
-    if(lit>.001){float f=1.-exp(-t*.017);col+=thr*lit*f*vec3(.92,.94,.95);thr*=1.-f*lit;}
+    if(lit>.001){
+      if(prim&&window()){ // the light has to cross the room to reach you
+        float te=min(t,26.),dt=te/14.,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),s=0.;
+        for(int i=0;i<14;i++){vec3 q=ro+rd*((float(i)+j)*dt);s+=skylight(q);}
+        bool out_=kind==0&&abs(n.z)>.5&&length((ro+rd*t).xy-winC().xy)<WINR;s*=out_?.3:1.;
+        col+=thr*vec3(1.,.985,.955)*s*dt*.0125;col+=thr*vec3(1.,.985,.955)*.045*min(scat(ro,rd,t,winC()+vec3(0,0,.6)),1.1)*(out_?.2:1.);}
+      float f=1.-exp(-t*.011);col+=thr*lit*f*(window()?vec3(.052,.057,.062):vec3(.80,.835,.86));thr*=1.-f*lit;}
     if(lit<.999){float f=1.-exp(-t*.055);col+=thr*(1.-lit)*f*vec3(.0022,.0028,.0034);thr*=1.-f*(1.-lit);}
     vec3 p=ro+rd*t;
+    if(kind==0&&window()&&abs(n.z)>.5&&rd.z>0.&&length(p.xy-winC().xy)<WINR){col+=thr*morning(rd);break;}
     if(kind==0){col+=thr*surface(p,n,uv,dist,L,LI,lit,redI,b);break;}
     if(kind==1){ // black water
       float fd=exp(-dist*.10);vec2 w=p.xz;vec2 g=vec2(nz(w*.045+vec2(uT*.0045,uT*.003),1.).r-.5,nz(w*.045+.5-vec2(uT*.0035,-uT*.004),1.).b-.5);
       g+=.35*vec2(nz(w*.17+vec2(-uT*.009,uT*.006),1.).r-.5,nz(w*.17+.4+vec2(uT*.007,uT*.008),1.).b-.5);
       vec3 N=normalize(vec3(g.x*.085*fd,1.,g.y*.085*fd));
       float fr=.17+.83*pow(1.-max(-dot(rd,N),0.),4.);
-      vec3 base=lit*vec3(.15,.165,.175);if(lit>.001){vec3 sd=normalize(vec3(.62,.80,-.18));vec2 sq=p.xz+sd.xz*(5.9/sd.y);sq.y-=7.*(floor((sq.y-7.)/7.+.5))+7.;base+=lit*.35*smoothstep(1.2,1.,length(sq-vec2(1.9,0.)));}if(LI>.001)base+=STEEL*.010*LI*lampLight(p,vec3(0,1,0),L,false);
+      vec3 base=lit*(window()?vec3(.006,.007,.008):vec3(.085,.098,.108))+lit*(window()?.16:.50)*skylight(p);if(LI>.001)base+=STEEL*.010*LI*lampLight(p,vec3(0,1,0),L,false);
       col+=thr*base*(1.-fr);thr*=fr;ro=p+vec3(0,2e-3,0);rd=reflect(rd,N);rd.y=abs(rd.y);last=-1;prim=false;
       if(max(thr.r,thr.g)<.012)break;continue;}
     if(kind==2||kind>=4){ // steel
@@ -157,7 +174,7 @@ vec3 trace(vec3 ro,vec3 rd){
       if(kind==2&&uMn[mi].w>1.5&&lit<.5){float in_=pow(sat(1.-(mr-R)/FW),2.);c+=uSpillC*.05*in_*step(length(uM[mi].xyz-uSpillP),.6);}
       if(uMn[mi].w>1.5&&uMn[mi].w<2.5&&lit<.5&&kind==2)c+=STEEL*(prim?.03:.10)*uDeep+STEEL*(prim?.28:.75)*exp(-pow(abs((mr-R-.018)*(prim?85.:45.)),2.))*uDeep;
       c+=(1.-lit)*vec3(.0035,.0042,.005)*(1.+N.y);
-      if(lit>.001){vec3 rf=reflect(rd,N);c+=lit*br*mix(.006,.30,pow(smoothstep(-.7,1.,rf.y),2.2))*vec3(.93,.97,1.)*(kind==4?.3:.7);}
+      if(lit>.001){vec3 rf=reflect(rd,N);c+=(window()?.32+1.3*sat(N.z)+.5*sat(-rf.x*sign(p.x)):1.)*lit*br*mix(.004,.24,pow(smoothstep(-.7,1.,rf.y),2.2))*vec3(.93,.97,1.)*(kind==4?.3:.7);}
       col+=thr*c;break;}
     // glass
     float K=uMn[mi].w;vec3 mn=uMn[mi].xyz;float R=uM[mi].w;float edge=smoothstep(R,R-.035,mr);
@@ -173,7 +190,7 @@ vec3 trace(vec3 ro,vec3 rd){
         c*=exp(-max(dist-5.,0.)*(prim?.075:.13));}
       col+=thr*c*edge;break;}
     if(K>1.5&&K<2.5&&b>=uB-1&&uB>8)col+=thr*vec3(1.,.02,.012)*1.6*uDeep;
-    thr*=(K>1.5&&K<2.5?vec3(.93,.95,.96):mix(vec3(.90,.925,.935),vec3(.74,.77,.79),lit))*mix(.35,1.,edge);
+    thr*=(K>1.5&&K<2.5?vec3(.93,.95,.96):mix(vec3(.90,.925,.935),vec3(.74,.77,.79),window()?0.:lit))*mix(.35,1.,edge);
     if(prim){
       if(K>.5&&K<1.5){rd=normalize(p-uRoLag);L=uLampLag;}
       else if(K>2.5&&K<3.5){lit=1.;LI=0.;ze=400.;}
@@ -193,8 +210,8 @@ void main(){
     float asp=uRes.x/uRes.y;
     // keep the side with the words quiet
     float a=asp>1.?smoothstep(.30,-.75,uv.x*uSide/asp):smoothstep(.0,-.42,uv.y);
-    c*=1.-uSideAmt*a*(1.-uLit)*.86;
-    c=mix(c,vec3(.80,.825,.84),uSideAmt*a*uLit*.55);
+    c*=1.-uSideAmt*a*mix(.86,.70,uLit);
+    c*=1.-uLit*.55*smoothstep(.45,1.,uv.y);
     if(uLid>.001){float x=uv.x/asp;float e=1.-x*x*.55;float yy=mix(1.35,-.02,uLid)*e;c*=smoothstep(0.,.05,yy-abs(uv.y+.10*uLid));}
     if(uReveal<9.)c*=smoothstep(uReveal+.015,uReveal-.015,length(uv));}
   c=aces(c*1.12);c=pow(c,vec3(1./2.2));

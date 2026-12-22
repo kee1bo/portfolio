@@ -7,6 +7,8 @@ const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
 
 export const WALL = 4 - 0.18;
 export const HALL_END = 88;
+/** Once it is light, the hall ends in a round opening you can walk up to. */
+export const DAY_END = 34;
 const LEFT = [1, 0, 0];
 const RIGHT = [-1, 0, 0];
 
@@ -28,15 +30,16 @@ export const MIRRORS = {
   res: { c: [WALL, 1.95, 43], n: RIGHT, r: 1.35, k: kindOf('res') },
   behind: { c: [1.35, 1.95, 55], n: [0, 0, -1], r: 1.5, k: 4 },
   voice: { c: [WALL, 1.95, 63], n: RIGHT, r: 1.35, k: kindOf('voice') },
-  ahead: { c: [-WALL, 1.95, 70], n: LEFT, r: 1.35, k: 5 },
+  // turned to look down the hall, where its light has already gone
+  ahead: { c: [-WALL + 0.6, 1.95, 70], n: norm([1, 0, 0.6]), r: 1.45, k: 5 },
   aheadB: { c: [WALL, 1.7, 73.4], n: RIGHT, r: 0.95, k: 0 },
   last: { c: [0, 3.15, HALL_END - 0.17], n: [0, 0, -1], r: 2.95, k: 6 },
 };
 
 /** The same hall once every mirror tells the truth. */
 export const AGREEING = Object.entries(MIRRORS)
-  .filter(([key]) => key !== 'behind' && key !== 'last')
-  .map(([key, m]) => ({ ...m, ...(key === 'lit' && { c: [-WALL, 1.95, 36], n: LEFT }), k: 0 }));
+  .filter(([, m]) => m.c[2] < DAY_END - 3)
+  .map(([, m]) => ({ ...m, k: 0 }));
 
 const face = (key, side, o = {}) => {
   const m = MIRRORS[key];
@@ -54,6 +57,11 @@ const face = (key, side, o = {}) => {
 
 const doorway = { pos: [-0.5, 1.6, 1.6], at: [-0.3, 1.95, 30], side: -1, foc: 1.55, lamp: [0.36, 0.2], deep: 6.4 };
 
+// Morning: every pause is a few steps nearer to the opening.
+const morning = z => ({
+  pos: [0, 1.65, z], at: [0, 2.05 + z * 0.018, DAY_END], side: -1, foc: 1.55, lamp: [0.14, 0.42], li: 0.3, lit: 1,
+});
+
 export const STOPS = [
   { id: 'intro', ...doorway, li: 2.6 },
   { id: 'lag', line: 'This one is half a second behind you.', ...face('lag', 1), lamp: [-0.1, 0.42] },
@@ -67,7 +75,7 @@ export const STOPS = [
     pos: [0.55, 1.75, 50.2], at: [0.85, 1.82, 55], m: 'behind', side: 1, size: 0.72, lamp: [-0.62, 0.52], li: 0.8,
   },
   { id: 'voice', project: true, ...face('voice', -1) },
-  { id: 'ahead', line: 'This one has already left.', ...face('ahead', 1), lamp: [-0.12, 0.45] },
+  { id: 'ahead', line: 'This one has already left.', ...face('ahead', 1, { pos: [1.1, 1.83, 70.2] }), lamp: [-0.03, 0.62] },
   {
     id: 'void', line: 'This one shows nothing.',
     pos: [0, 2.35, 79], at: [0, 3.15, HALL_END], m: 'last', side: 0, size: 0.7, lamp: [-0.62, 0.62], li: 1.5, span: 1.25,
@@ -76,10 +84,10 @@ export const STOPS = [
     id: 'eye', line: 'It was never a mirror.',
     pos: [0, 3.15, 82.5], at: [0, 3.15, HALL_END], m: 'last', side: 0, size: 1.15, lamp: [-0.55, 0.6], li: 0.9, span: 1.9,
   },
-  { id: 'agree', line: 'Now they all agree.', ...doorway, li: 0.5, lit: 1, span: 1.7 },
-  { id: 'me', ...face('lag', -1), lit: 1, li: 0.5 },
-  { id: 'notes', ...face('slm', -1), lit: 1, li: 0.5 },
-  { id: 'end', pos: [0.2, 1.65, 23.7], at: [0, 1.85, 60], side: -1, foc: 1.75, lamp: [0.42, 0.1], li: 0.5, lit: 1 },
+  { id: 'agree', line: 'Now they all agree.', ...morning(1.6), span: 1.7 },
+  { id: 'me', ...morning(8.6) },
+  { id: 'notes', ...morning(14.6) },
+  { id: 'end', ...morning(23) },
 ];
 export const stopIndex = id => STOPS.findIndex(s => s.id === id);
 

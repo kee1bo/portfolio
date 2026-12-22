@@ -36,7 +36,7 @@ export const projects = [
         h: 'Layers that share their notes',
         p: [
           'While a model writes, every layer keeps its own memory of everything so far. In a long session that memory becomes the expensive part.',
-          'I am testing small versions of CSA2, a method from DeepSeek. Some layers keep full notes. Others borrow notes from the layer before them.',
+          'So I am testing layers that share. Some keep full notes. Others borrow notes from the layer before them.',
         ],
       },
       {
@@ -53,7 +53,6 @@ export const projects = [
       ['RoFormer: Enhanced Transformer with Rotary Position Embedding', 'https://arxiv.org/abs/2104.09864'],
       ['Byte Latent Transformer: Patches Scale Better Than Tokens', 'https://arxiv.org/abs/2412.09871'],
       ['DeepSeek-V2: Multi-Head Latent Attention', 'https://arxiv.org/abs/2405.04434'],
-      ['DeepSeek-V4.1-Flash: KV Cache Compression (CSA2)', 'https://arxiv.org/abs/2609.19969'],
     ],
     essay: 'shannon-entropy-patching-and-csa2-kv-compression',
   },
@@ -109,7 +108,6 @@ export const projects = [
     line: 'Every number leads down to the exact cell it came from.',
     summary:
       'The AI reads messy fund reports; plain code does all the math. Every number traces back to the exact cell it came from. It passed all 43 audit checks on a synthetic quarter of fund data.',
-    context: 'Independent work',
     period: '2026',
     lead: [
       'Fund teams put the same quarter together from many files: registers, cash books, credit documents. Mostly by hand, and against a deadline.',
@@ -151,7 +149,7 @@ export const projects = [
     title: 'Phone agent for a US logistics company',
     line: 'A caller asks. The line goes quiet for a moment. Then it answers.',
     summary:
-      'Answers live customer calls about orders and warehouse status. The model starts its reply in under 350 ms, and callers can only ever reach their own data.',
+      'Answers live customer calls about orders and warehouse status. The model has its first word in under 350 ms, and callers can only ever reach their own data.',
     context: 'Client work, through TechRAQ',
     period: '2026 – Present',
     lead: [
@@ -181,7 +179,7 @@ export const projects = [
       },
     ],
     numbers: [
-      ['< 350 ms', 'before the model starts its answer, median'],
+      ['< 350 ms', 'to the model’s first word, median. The voice adds a little on top'],
       ['< 50 ms', 'to look something up'],
       ['40%', 'fewer tokens over a long call'],
     ],
@@ -195,7 +193,6 @@ export const projects = [
     line: 'One present, and two thousand ways the quarter could go.',
     summary:
       'Helps wealth advisors keep track of the funds they hold, and helps fund teams plan quarterly buybacks. Forecasts come from 2,000 simulated scenarios, and every claim cites its source.',
-    context: 'Independent work',
     period: '2026',
     lead: [
       'Some funds only let you take your money out in certain windows, once a quarter. The advisors who hold those funds and the teams who run them are planning around the same window, from different sides.',
@@ -542,7 +539,7 @@ export const posts = [
       ['p', 'Now the work follows the uncertainty. Easy stretches go by quickly, and the model slows down where something is actually being decided.'],
       ['h', 'Remembering too much'],
       ['p', 'While a model writes, each layer keeps notes on everything so far, so it does not have to read it all again. The longer the session, the bigger the notes. When a model is using tools over many turns, moving those notes around becomes the slow part.'],
-      ['p', 'But do all the layers need their own? I am testing small versions of CSA2, a recent method from DeepSeek, where a layer can work in one of three ways:'],
+      ['p', 'But do all the layers need their own? I am testing a small setup where a layer can work in one of three ways:'],
       ['ul', [
         ['Full.', 'It makes its own compressed notes, and decides which parts of them to look at.'],
         ['Reindex.', 'It borrows the notes from the layer before it, but decides for itself where to look.'],
@@ -557,8 +554,8 @@ export const posts = [
   {
     slug: 'sub-350ms-cascaded-telephony-rag-zero-trust-authz',
     key: 'voice',
-    title: 'From 2.5 seconds of silence to replies in under 350 ms',
-    line: 'How we made a phone agent fast enough to talk to, and kept each caller locked to their own data.',
+    title: 'The first word in under 350 ms',
+    line: 'How we got a phone agent to its first word sooner, and kept each caller locked to their own data.',
     date: '2026-08-19',
     keywords: ['Voice AI', 'Search', 'Security'],
     project: 'realtime-voice-cx-agent',
@@ -571,8 +568,8 @@ export const posts = [
       ['p', 'So we kept the separate steps and stopped making them wait for each other.'],
       ['h', 'Overlap everything'],
       ['p', 'The words arrive as text while the caller is still speaking. The connections are already open. Looking up an order takes under 50 ms. And the model’s answer is not held back until it is done: each clause goes to the voice as soon as it is complete.'],
-      ['p', 'We also stopped carrying the whole conversation into every turn. Passages that no longer matter are dropped, which cut the median prompt by 40%. A shorter prompt means a faster first word. The model now starts its answer in under 350 ms.'],
-      ['p', 'To be exact about that number: it is the time until the model’s first word, not until the caller hears it. The voice adds a little on top.'],
+      ['p', 'We also stopped carrying the whole conversation into every turn. Passages that no longer matter are dropped, which cut the median prompt by 40%. A shorter prompt means a faster first word. The model now has its first word in under 350 ms.'],
+      ['p', 'To be exact about that number: it is the time until the model’s first word, not the caller’s whole wait. Hearing the question and speaking the answer add a little on top.'],
       ['h', 'The prompt is not a lock'],
       ['p', 'The other half of the work was about trust. It is tempting to write “only answer questions about customer X” and move on. But that is a request, not a lock. The model wants to be helpful, and someone will find the sentence that turns that against you.'],
       ['p', 'So the rule does not live in the prompt. We verify who is calling. Their identity is then attached to every search and every action by ordinary code, before the model sees any results. If you ask for someone else’s order, the search comes back empty. The model isn’t keeping a secret. It simply doesn’t know.'],

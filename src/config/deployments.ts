@@ -59,7 +59,7 @@ export const DEPLOYMENT_REGISTRY: Record<string, DeploymentEntry> = {
     title: 'Low-Latency Cascaded Telephony CX Agent (STT → RAG → LLM → TTS)',
     status: 'LIVE_DEMO',
     badgeLabel: 'LIVE_ARCHITECTURE_DEMO',
-    badgeSubtext: '<350ms TTFT Streaming Pipeline',
+    badgeSubtext: '<350ms to the first token',
     liveDemoUrl: '', // Populate with live WebSocket/SSE demo URL (e.g., https://voice-cx.saivikas.work)
     githubUrl: 'https://github.com/kee1bo',
     caseStudyPath: '/projects/realtime-voice-cx-agent',
@@ -113,10 +113,10 @@ export const DEPLOYMENT_REGISTRY: Record<string, DeploymentEntry> = {
     redirectPath: '/go/slm-csa2',
     tier: 'TIER_1_FLAGSHIP',
     title:
-      'First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + CSA2)',
+      'First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching)',
     status: 'REPO_CHECKPOINT',
     badgeLabel: 'CHECKPOINTED_REPO_AND_DEMO',
-    badgeSubtext: '21M BPE Baseline Shipped • CSA2 + Entropy R&D',
+    badgeSubtext: '21M BPE Baseline Shipped • Entropy R&D',
     liveDemoUrl: '', // Populate with FastAPI inference container URL (e.g., https://slm.saivikas.work)
     githubUrl: 'https://github.com/kee1bo',
     caseStudyPath: '/projects/first-principles-slm-compression',

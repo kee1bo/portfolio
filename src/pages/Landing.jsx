@@ -119,7 +119,7 @@ const Landing = () => {
   useIsoLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.add('at-hall');
-    return () => root.classList.remove('at-hall', 'lit', 'plain');
+    return () => root.classList.remove('at-hall', 'plain');
   }, []);
   useIsoLayoutEffect(() => {
     document.documentElement.classList.toggle('plain', plain);
@@ -145,7 +145,7 @@ const Landing = () => {
       type: 'journey',
       through: true,
       at: () => stopAt(window.scrollY / span()),
-      onFrame: ({ stop, lit, gaze }) => {
+      onFrame: ({ stop, gaze }) => {
         if (gaze) {
           const half = window.innerHeight / 2;
           sections.current[stopIndex('eye')]?.style.setProperty('translate', `${gaze[0] * half}px ${-gaze[1] * half}px`);
@@ -155,7 +155,6 @@ const Landing = () => {
           shown = stop;
           if (stop >= 0) lastStop = stop;
         }
-        document.documentElement.classList.toggle('lit', !!lit);
       },
     };
   }, []);
@@ -217,7 +216,7 @@ const Landing = () => {
             sections.current[i] = el;
             if (el && i === 0 && window.scrollY < 10) el.toggleAttribute('data-on', true);
           }}
-          className={['cap', stop.side > 0 && 'cap-right', stop.side === 0 && 'cap-middle', stop.line && 'cap-line', stop.lit && 'cap-dark']
+          className={['cap', stop.side > 0 && 'cap-right', stop.side === 0 && 'cap-middle', stop.line && 'cap-line']
             .filter(Boolean)
             .join(' ')}
         >

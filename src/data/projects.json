@@ -214,7 +214,7 @@
       "isLive": true,
       "plainTitle": "Phone agent for a US logistics company",
       "plainMeta": "Client work · 2026",
-      "plainSummary": "Answers live customer calls about orders and warehouse status. Replies start in under 350 ms, and callers can only ever reach their own data.",
+      "plainSummary": "Answers live customer calls about orders and warehouse status. The model has its first word in under 350 ms, and callers can only ever reach their own data.",
       "pinned": true
     },
     {

@@ -31,7 +31,7 @@
     {
       "id": "post-sub350ms-voice-rag",
       "slug": "sub-350ms-cascaded-telephony-rag-zero-trust-authz",
-      "title": "From 2.5 seconds of silence to replies in under 350 ms",
+      "title": "The first word in under 350 ms",
       "abstract": "How we made a phone agent fast enough for natural conversation, and kept each caller locked to their own data.",
       "date": "2026-08-19",
       "categories": [

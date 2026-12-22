@@ -24,7 +24,7 @@ const start = () => {
   let opened = false;
   const captions = STOPS.map((s, i) => {
     const el = document.createElement('section');
-    el.className = ['cap', s.side > 0 && 'r', s.side === 0 && 'mid', s.line && 'line', s.lit && 'lt'].filter(Boolean).join(' ');
+    el.className = ['cap', s.side > 0 && 'r', s.side === 0 && 'mid', s.line && 'line'].filter(Boolean).join(' ');
     const src = source(s.id);
     if (s.line) el.innerHTML = `<h2>${s.line}</h2>`;
     else if (s.id === 'intro') el.innerHTML = `<h1>${src.querySelector('h1').innerHTML}</h1><p>${src.querySelector('p').innerHTML}</p><p>You carry the only light. Scroll to go in.</p>`;
@@ -58,21 +58,19 @@ const start = () => {
   const scene = {
     type: 'journey',
     at: () => stopAt(scrollY / span()),
-    onFrame: ({ stop, lit, gaze }) => {
+    onFrame: ({ stop, gaze }) => {
       if (gaze) captions[STOPS.findIndex(s => s.id === 'eye')].style.translate = `${gaze[0] * innerHeight / 2}px ${-gaze[1] * innerHeight / 2}px`;
       if (stop !== shown) {
         captions[shown]?.classList.remove('on');
         captions[stop]?.classList.add('on');
         shown = stop;
       }
-      root.classList.toggle('lit', !!lit);
     },
   };
   const hall = on => {
     root.classList.toggle('hall', on);
     $('#back').hidden = on;
     document.body.style.height = on ? `${JOURNEY_LENGTH * 92}vh` : '';
-    if (!on) root.classList.remove('lit');
     engine.show(on ? scene : null);
   };
   engine.onFail = () => {

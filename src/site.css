@@ -68,11 +68,7 @@ main, .footer { position: relative; }
   .cap li > a { text-decoration-color: transparent; }
   .cap li > a:hover { text-decoration-color: currentColor; }
   .cap .also { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 2rem; font-size: 1rem; }
-  .cap-dark, .cap-dark .wrong, .cap-dark li > :is(b, a) { color: #0b0d0f; }
-  .cap-dark :is(p, li) { color: #343b40; }
   &.entering .cap { opacity: 0; transition: opacity 0.25s; }
-  &.lit .nav, &.lit .as-text { color: #343b40; }
-  &.lit :is(.nav a, .as-text):hover { color: #000; }
   .as-text { position: fixed; z-index: 5; right: var(--edge); bottom: max(1.4rem, env(safe-area-inset-bottom)); font-size: 0.97rem; color: var(--body); transition: color 0.6s; }
 }
 .entering .nav { pointer-events: none; }

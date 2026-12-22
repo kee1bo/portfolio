@@ -1,5 +1,5 @@
 import { createRenderer } from './gl';
-import { AGREEING, HALL_END, MIRRORS, REFLECTIONS, STOPS, kindOf, stopIndex } from './scenes';
+import { AGREEING, DAY_END, HALL_END, MIRRORS, REFLECTIONS, STOPS, kindOf, stopIndex } from './scenes';
 
 const { sin, cos, min, max, abs, floor, round, hypot, exp, random } = Math;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -260,8 +260,8 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     light *= ember;
 
     // the lamp that has already gone on without you
-    leaving = abs(u - at.ahead) < 0.2 ? leaving + dt : max(0, leaving - dt * 6);
-    const gone = smooth(1.1, 5.2, calm ? 3.4 : leaving);
+    leaving = abs(u - at.ahead) < 0.13 ? leaving + dt : max(0, leaving - dt * 6);
+    const gone = calm ? 0.8 : smooth(0, 1.6, leaving);
 
     // the eye
     const e = clamp(u - at.void);
@@ -304,10 +304,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       ...pack(mirrors),
       uPT: calm ? (STILL[stop.id] ?? 5) : T,
       uLampI: light,
-      uAheadI: light,
+      uAheadI: light * 1.7,
       uRoLag: past.pos,
       uLampLag: past.lamp,
-      uLampAhead: add(lamp, [0.6 * gone, 0.15 * sin(gone * 3), 9.5 * gone * gone + 0.6 * gone]),
+      uLampAhead: [lerp(-1.3, 1.5, gone), 2 + 0.08 * sin(T * 0.9), lerp(73.2, 80.5, gone)],
       uRed: [
         0.15 + 0.25 * sin(T * 0.17),
         1.9 + 0.06 * sin(T * 0.7),
@@ -315,7 +315,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       ],
       uLampUV: eye ? uv : lampUv(v),
       uLit: lit,
-      uZE: lit ? 400 : HALL_END,
+      uZE: lit ? DAY_END : HALL_END,
       uPup: lerp(1, 0.42, smooth(0.1, 0.42, e)),
       uEye: eye,
       uLid: clamp(lid),
@@ -329,7 +329,6 @@ export const createEngine = (canvas, { calm = false } = {}) => {
 
     scene.onFrame?.({
       stop: !opening && !jumping && off < (stop.id === 'eye' ? 0.07 : 0.085) ? near : -1,
-      lit: lit && reveal > hypot(asp, 1) * 0.95,
       u,
       gaze: eye ? gaze : null,
     });

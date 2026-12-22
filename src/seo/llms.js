@@ -60,7 +60,7 @@ ${others.map(projectLine).join('\n')}
 const projectDetail = p =>
   [
     `### ${p.title}`,
-    `URL: ${SITE_URL}/projects/${p.slug}\nContext: ${p.context}${p.period ? `, ${p.period}` : ''}\nBuilt with: ${p.tools.join(', ')}`,
+    `URL: ${SITE_URL}/projects/${p.slug}\nContext: ${[p.context, p.period].filter(Boolean).join(', ')}\nBuilt with: ${p.tools.join(', ')}`,
     p.summary,
     ...p.lead,
     ...p.sections.map(section => `#### ${section.h}\n\n${section.p.join('\n\n')}`),

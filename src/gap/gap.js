@@ -1,4 +1,4 @@
-import { createEngine, clamp, ss } from './engine.js';
+import { createEngine, clamp, mix, ss } from './engine.js';
 import { AT, LENGTH, STOPS, place, hold, fall, landingFrame, locate, middle } from './places.js';
 import { createSound } from './sound.js';
 
@@ -120,6 +120,7 @@ export function createGap(canvas, hooks = {}) {
     F.line.vt = vt;
     if (L.i === 0) F.line.voice *= still ? 1 : clamp((now - born - 500) / 2300);
     F.top = L.i === 0 || L.i > 6 ? 0 : 1;
+    F.corner = hooks.corner && L.i > 0 ? 0.94 : 0;
     let on = '';
     if (lit) STOPS.forEach((s, k) => {
       if (x >= (k ? AT[k][0] - 0.1 : -1) && x <= (k === STOPS.length - 1 ? 1e9 : AT[k][1] + 0.07)) on = s;
@@ -142,7 +143,14 @@ export function createGap(canvas, hooks = {}) {
       if (tween >= 1) settle();
     }
     if (!F) F = hold(here, 0, engine.wide);
+    // the reading side stays dark the whole time, falls included
     F.top = 1;
+    F.reach = 0.08;
+    F.z.high = 0.12;
+    const from = goal ? here.z : F.A.z, to = goal ? goal.z : F.B.z, k = ss(0.2, 0.8, F.m);
+    F.z.sc = 1;
+    F.z.off = [mix(from.off[0], to.off[0], k) + 0.06, mix(from.off[1], to.off[1], k)];
+    F.z.poff = from.poff.map((v, j) => mix(v, to.poff[j], k) + (j ? 0.08 : 0));
     return [F, 1 - dim];
   };
   const settle = () => {
@@ -218,6 +226,8 @@ export function createGap(canvas, hooks = {}) {
       if (from) fade = min(fade, at > AT[0][1] ? fade : 0);
       born = at > AT[0][1] ? performance.now() - 4000 : 0;
       direction = 1;
+      dim = 0;
+      scrollToX(at);
       touch();
       wake();
     },
@@ -249,6 +259,14 @@ export function createGap(canvas, hooks = {}) {
       }
       wake();
     },
+    /** Swap the form without a fall. Only while the picture is dark. */
+    place(name) {
+      goal = null;
+      after = null;
+      here = place(name);
+      camY = NaN;
+    },
+    get showing() { return goal ? goal.name : here?.name; },
     /** 0 shows the form, 1 hides it (and stops drawing). */
     dim(k) {
       dim = clamp(k);

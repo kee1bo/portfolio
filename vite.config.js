@@ -4,12 +4,6 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
-  css: {
-    modules: {
-      localsConvention: 'camelCase',
-      generateScopedName: '[name]__[local]__[hash:base64:5]',
-    },
-  },
   build: {
     // Hashed bundles live under /static (cached forever); /assets holds the
     // resume and images, which change without a new filename.
@@ -20,7 +14,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: {
             manualChunks: {
               vendor: ['react', 'react-dom'],
-              motion: ['framer-motion'],
               router: ['react-router-dom'],
             },
           },
@@ -35,6 +28,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   optimizeDeps: {
-    include: ['react', 'react-dom', 'framer-motion'],
+    include: ['react', 'react-dom'],
   },
 }));

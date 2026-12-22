@@ -96,7 +96,7 @@ export const getPageMeta = pathname => {
     return {
       path,
       title: suffix('Projects'),
-      description: `AI systems built by ${profile.name}, for clients and as independent work: voice agents, document and search tools, financial systems and model research.`,
+      description: 'Thirteen things I’ve built, for clients and on my own: phone agents, tools that read documents, financial systems and a language model.',
       type: 'website',
       jsonLd: graph([
         personRef,
@@ -137,9 +137,7 @@ export const getPageMeta = pathname => {
           '@type': 'CreativeWork',
           url: `${SITE_URL}${path}`,
           name: project.plainTitle,
-          alternateName: project.title,
           description: project.plainSummary,
-          abstract: project.description,
           creator: { '@id': PERSON_ID },
           keywords: (project.techStack || []).join(', '),
           isPartOf: { '@id': WEBSITE_ID },

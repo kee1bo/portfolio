@@ -1,27 +1,5 @@
 {
   "siteName": "Neerudi Sai Vikas · Applied AI Engineer",
   "siteUrl": "https://saivikas.work",
-  "description": "Applied AI engineer (IIT Indore). I turn ambiguous problems into AI systems with real impact: voice agents, document and search tools, and financial systems.",
-  "sections": [
-    {
-      "id": "work",
-      "label": "Work",
-      "path": "#work"
-    },
-    {
-      "id": "experience",
-      "label": "Experience",
-      "path": "#experience"
-    },
-    {
-      "id": "writing",
-      "label": "Writing",
-      "path": "#writing"
-    },
-    {
-      "id": "contact",
-      "label": "Contact",
-      "path": "#contact"
-    }
-  ]
+  "description": "Neerudi Sai Vikas, AI engineer in Hyderabad. I build phone agents, tools that read documents, and financial systems where every number has to be right."
 }

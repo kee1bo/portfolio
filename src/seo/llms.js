@@ -1,4 +1,5 @@
 import profile from '../data/profile.json';
+import { STORIES } from '../data/stories';
 import { SITE_URL, allProjects, posts, listRoutes } from './meta';
 
 const pinned = allProjects.filter(p => p.pinned);
@@ -60,32 +61,24 @@ ${others.map(projectLine).join('\n')}
 `;
 
 const projectDetail = p => {
-  const results = p.keyMetrics?.length
-    ? p.keyMetrics.map(m => `- ${m.value} ${m.label}${m.detail ? `: ${m.detail}` : ''}`)
-    : (p.metrics || '').split('•').map(m => m.trim()).filter(Boolean).map(m => `- ${m}`);
-  const decisions = (p.architecturePillars || []).map(d => `- ${d.title}: ${d.detail}`);
+  const story = STORIES[p.slug];
   return [
     `### ${p.plainTitle}`,
     '',
     `URL: ${SITE_URL}/projects/${p.slug}`,
-    `Technical name: ${p.title}`,
     p.role && `Role: ${p.role}`,
+    p.period && `When: ${p.period}`,
     p.plainMeta && `Context: ${p.plainMeta}`,
     p.techStack?.length && `Built with: ${p.techStack.join(', ')}`,
     '',
     p.plainSummary,
     '',
-    p.baselineProblem && `Problem: ${p.baselineProblem}`,
-    p.baselineProblem && '',
-    `Details: ${p.description}`,
-    results.length && '',
-    results.length && 'Results:',
-    ...results,
-    decisions.length && '',
-    decisions.length && 'Key decisions:',
-    ...decisions,
+    ...story.why.flatMap(t => [t, '']),
+    'How it works:',
+    ...story.how.map(([h, t]) => `- ${h}: ${t}`),
+    ...(story.numbers.length ? ['', 'Results:', ...story.numbers.map(([v, t]) => `- ${v}: ${t}`)] : []),
   ]
-    .filter(line => line !== undefined && line !== false && line !== 0 && line !== null)
+    .filter(line => line !== undefined && line !== false && line !== null)
     .join('\n');
 };
 
@@ -97,7 +90,7 @@ ${keyFacts()}
 ## Experience
 
 ${profile.experience
-  .map(job => `### ${job.role}, ${job.organization} (${job.period})\n\n${job.summary}\n\n${job.highlights.map(h => `- ${h}`).join('\n')}`)
+  .map(job => `### ${job.role}, ${job.organization} (${job.period})\n\n${job.summary}`)
   .join('\n\n')}
 
 ## Education

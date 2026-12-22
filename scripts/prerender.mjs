@@ -27,7 +27,7 @@ if (!template.includes('<!--app-head-->') || !template.includes('<div id="root">
 const page = (url, body) =>
   template
     .replace('<!--app-head-->', renderHeadTags(getPageMeta(url)))
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    .replace('<div id="root"></div>', `<div id="root" data-route="${url}">${body}</div>`);
 
 const write = (file, contents) => {
   mkdirSync(dirname(file), { recursive: true });

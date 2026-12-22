@@ -1,43 +1,62 @@
-import { Routes, Route } from 'react-router-dom';
-import { SeasonProvider } from './context/SeasonContext';
-import Navigation from './components/common/Navigation/Navigation';
-import Footer from './components/common/Footer/Footer';
-import HomePage from './components/pages/HomePage';
-import AllProjectsPage from './components/pages/AllProjectsPage';
-import ProjectCaseStudyPage from './components/pages/ProjectCaseStudyPage';
-import DeploymentRedirectPage from './components/pages/DeploymentRedirectPage';
-import BlogPostPage from './components/pages/BlogPostPage';
-import NotFound from './components/pages/NotFound';
-import PageMeta from './components/common/PageMeta/PageMeta';
-import configData from './data/config.json';
-import profileData from './data/profile.json';
+import { useEffect, useRef } from 'react';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import PageMeta from './parts/PageMeta';
+import Header from './parts/Header';
+import Footer from './parts/Footer';
+import Ruler from './parts/Ruler';
+import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectPage from './pages/ProjectPage';
+import EssayPage from './pages/EssayPage';
+import GoPage from './pages/GoPage';
+import NotFound from './pages/NotFound';
+import { startStage } from './gap/stage';
 
-function App() {
+const seen = new Map();
+
+/** New pages open at the top; going back returns to where you were. The landing page looks after itself. */
+const Scroll = () => {
+  const { key, pathname, hash } = useLocation(), type = useNavigationType(), last = useRef(null);
+  useEffect(() => {
+    history.scrollRestoration = 'manual';
+    const save = () => seen.set(key, scrollY);
+    if (pathname !== '/' && !hash) scrollTo(0, type === 'POP' ? seen.get(key) || 0 : 0);
+    if (last.current && last.current !== pathname) document.getElementById('main')?.focus({ preventScroll: true });
+    last.current = pathname;
+    addEventListener('scroll', save, { passive: true });
+    return () => removeEventListener('scroll', save);
+  }, [key, pathname, hash, type]);
+  return null;
+};
+
+const App = () => {
+  const canvas = useRef(null);
+  useEffect(() => {
+    startStage(canvas.current);
+  }, []);
   return (
-    <SeasonProvider>
+    <>
       <PageMeta />
-      <Navigation sections={configData.sections} />
-      <main>
-        <div
-          id="scroll-sentinel"
-          aria-hidden="true"
-          style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 24, pointerEvents: 'none' }}
-        />
+      <Scroll />
+      <a className="skip" href="#main">
+        Skip to the page
+      </a>
+      <canvas ref={canvas} className="stage" aria-hidden="true" />
+      <Header />
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<AllProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
-          <Route
-            path="/go/:redirectSlug"
-            element={<DeploymentRedirectPage />}
-          />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/go/:redirectSlug" element={<GoPage />} />
+          <Route path="/blog/:slug" element={<EssayPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer social={profileData.social} />
-    </SeasonProvider>
+      <Ruler />
+      <Footer />
+    </>
   );
-}
+};
 
 export default App;

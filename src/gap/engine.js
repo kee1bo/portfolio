@@ -184,7 +184,7 @@ export function createEngine(canvas) {
       set(P.grain, {
         uVP: VP, uSM: SM, uCam: cam, uL: L, uC: C, uOff: off, uYA: F.A.y, uYB: F.B.y, uM: F.m, uF: h / 2 / ty, uK: z.k, uFill: z.fill,
         uFog: z.fog, uAmp: max(0.0001, z.amp), uFlow: F.flow, uGrow: F.grow, uT: F.time, uSc: 1.6 * sqrt(1e6 / N), uMax: h * 0.018, uRad: z.rad,
-        uHot: F.hot, uHotC: WARM, uD: F.walls, uHead: [0, cam[1] - 15 * F.up, 0, F.head * 1.5], uUp: F.up, uAsp: max(0.62, tx * 1.38),
+        uHot: F.hot, uHotC: WARM, uD: F.walls, uHead: [0, cam[1] - 15 * F.up, 0, F.head * 1.5], uUp: F.up, uBias: F.span * 0.0092, uAsp: max(0.62, tx * 1.38),
       });
       seti(P.grain, { uA: F.A.k, uB: F.B.k, uS: 3, uPass: 1 });
       bind(3, null);
@@ -218,8 +218,11 @@ export function createEngine(canvas) {
       gl.useProgram(P.line);
       set(P.line, {
         uVP: VP, uCam: cam, uOff: off, uRes: [w, h], uLy: line.ly, uBend: line.bend, uVoice: line.voice, uVt: line.vt,
-        uW: max(1.6, (h / 810) * line.w), uI: line.i * 1.25, uBot: line.bot, uKind: line.kind, uFlip: 0, uPulse: line.pulse, uN: n, uWarm: line.warm,
+        uW: max(1.6, (h / 810) * line.w), uI: line.i * 1.25, uBot: line.bot, uKind: line.kind, uFlip: 0, uPulse: line.pulse, uN: n, uWarm: line.warm, uFoc: z.foc,
       });
+      // the line keeps its own focus, whatever is behind it
+      gl.blendEquationSeparate(gl.FUNC_ADD, gl.MIN);
+      gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ONE, gl.ONE);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, n * 2);
       if (line.mirror > 0.01) {
         gl.disable(gl.DEPTH_TEST);
@@ -227,6 +230,7 @@ export function createEngine(canvas) {
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, n * 2);
       }
     }
+    gl.blendEquation(gl.FUNC_ADD);
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, T.ms.f);
@@ -275,7 +279,7 @@ export function createEngine(canvas) {
     gl.useProgram(P.comp);
     [T.main.x, T.dof.x, T.vol2.x, null, T.b2.x, T.b4.x].forEach((x, i) => x && bind(i, x));
     seti(P.comp, { uTex: 0, uDof: 1, uVolT: 2, uB1: 4, uB2: 5 });
-    set(P.comp, { uRes: [w, h], uSeed: seed, uFade: F.fade, uScrim: z.sc, uWide: wide ? 1 : 0, uExp: 1.15, uTop: F.top, uHigh: z.high || 0 });
+    set(P.comp, { uRes: [w, h], uSeed: seed, uFade: F.fade, uScrim: z.sc, uWide: wide ? 1 : 0, uExp: 1.15, uTop: F.top, uHigh: z.high || 0, uCorner: F.corner || 0, uReach: F.reach || 0 });
     into(null, w, h);
     tri();
   };

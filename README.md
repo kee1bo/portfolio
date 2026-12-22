@@ -1,20 +1,13 @@
-# saivikas.work: 350 milliseconds
+# saivikas.work: follow the crow
 
-The site takes place inside the pause before a phone agent answers. Every page is a moment held still in that pause.
+The site is an illusion you walk through: an eye opens, a crow leads you down a hall of mirrors, the mirrors turn into eyes, and it breaks. Every project has its own eye and its own power.
 
-React and Vite, pre-rendered to static HTML. The picture is one hand-written WebGL2 renderer with no 3D library.
-
-```bash
-npm install
-npm run dev
-npm run build     # also pre-renders every page, sitemap.xml and llms.txt
-npm run preview
-```
+React and Vite, pre-rendered to static HTML. The picture is one hand-written WebGL2 renderer with no 3D library: `src/gen/shader.js` (scenes, eyes, powers), `src/gen/crow.js` (the bird and its wingbeat), `src/gen/engine.js` (camera, flight, timing), `src/data/eyes.js` (which project gets which eye).
 
 ## Where things are
 
 - `src/data/projects.json`, `profile.json`: facts, dates and numbers
-- `src/data/stories.js`: the plain-words text for each project, its millisecond and its form
+- `src/data/stories.js`: the plain-words text for each project, and `src/data/flows.js`: its architecture diagram
 - `src/data/blog.json`: essays
 - `src/demos/`: one hands-on piece per project
 - `src/gap/`: the picture. `shaders.js` (the forms), `places.js` (cameras, light and the landing script), `gap.js` (the loop), `stage.js` (React side)

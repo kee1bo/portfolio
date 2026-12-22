@@ -1,5 +1,6 @@
 import profile from '../data/profile.json';
 import { STORIES } from '../data/stories';
+import { FLOWS } from '../data/flows';
 import { SITE_URL, allProjects, posts, listRoutes } from './meta';
 
 const pinned = allProjects.filter(p => p.pinned);
@@ -60,6 +61,8 @@ ${others.map(projectLine).join('\n')}
 - [Full profile in one file](${SITE_URL}/llms-full.txt): experience, every project in detail, and all writing
 `;
 
+const name = (slug, id) => FLOWS[slug].nodes[id][3];
+
 const projectDetail = p => {
   const story = STORIES[p.slug];
   return [
@@ -77,6 +80,8 @@ const projectDetail = p => {
     'How it works:',
     ...story.how.map(([h, t]) => `- ${h}: ${t}`),
     ...(story.inside ? ['', 'What is in it:', ...story.inside.map(([h, t]) => `- ${h}: ${t}`)] : []),
+    '',
+    `How it is put together: ${FLOWS[p.slug].edges.map(([a, b, , , idea]) => [a, b, idea]).filter(([a, b]) => name(p.slug, a) && name(p.slug, b)).map(([a, b, idea]) => `${name(p.slug, a)} → ${name(p.slug, b)}${idea ? ' (being tested)' : ''}`).join('; ')}`,
     ...(story.standing ? ['', 'Where it stands:', ...story.standing.map(([s, w, t]) => `- ${s}: ${w}. ${t}`)] : []),
     ...(story.numbers.length ? ['', 'Results:', ...story.numbers.map(([v, t]) => `- ${v}: ${t}`)] : []),
   ]

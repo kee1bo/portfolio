@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
+import Flow from '../parts/Flow';
 import Next from '../parts/Next';
 import { projects, essays } from '../data/moments';
 import { getDeploymentByProject } from '../config/deployments';
-import { usePicture } from '../gap/stage';
+import { usePicture } from '../gen/stage';
 import { DEMOS } from '../demos';
 
 // A bare profile URL (github.com/user) is not a project repo.
@@ -24,7 +25,7 @@ const Idea = ({ idea: [h, p] }) => (
 );
 
 const Story = ({ project, next }) => {
-  usePicture(project.form, project.ms, next);
+  usePicture(project.form, next.form);
   const links = getDeploymentByProject(project.slug), essay = essays.find(e => e.project === project.slug), demo = DEMOS[project.slug];
   const paired = Array.isArray(demo) ? demo : [], Demo = paired.length ? null : demo, rest = project.how.slice(paired.length);
   return (
@@ -70,6 +71,7 @@ const Story = ({ project, next }) => {
             </dl>
           </Part>
         )}
+        <Flow slug={project.slug} pat={project.form.pat} />
         {Demo && <Demo />}
         {paired.map((Piece, i) => (
           <section key={project.how[i][0]} className="pair">
@@ -148,7 +150,7 @@ const Story = ({ project, next }) => {
           </dl>
         </Part>
       </div>
-      <Next to={`/projects/${next.slug}`} ms={next.ms} title={next.plainTitle} line={next.line} label="Next project" />
+      <Next to={`/projects/${next.slug}`} title={next.plainTitle} line={next.line} label="Next project" />
     </article>
   );
 };

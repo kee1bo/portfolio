@@ -2,10 +2,10 @@ import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
 import Next from '../parts/Next';
 import { essays, projects, monthYear } from '../data/moments';
-import { usePicture } from '../gap/stage';
+import { usePicture } from '../gen/stage';
 
 const Essay = ({ essay, next }) => {
-  usePicture(essay.form, essay.ms, next);
+  usePicture(essay.form, next.form);
   const project = projects.find(p => p.slug === essay.project);
   return (
     <article>
@@ -24,7 +24,7 @@ const Essay = ({ essay, next }) => {
           This came out of <Link to={`/projects/${project.slug}`}>{project.plainTitle}</Link>.
         </p>
       </div>
-      <Next to={`/blog/${next.slug}`} ms={next.ms} title={next.title} line={next.abstract} label="Next essay" />
+      <Next to={`/blog/${next.slug}`} title={next.title} line={next.abstract} label="Next essay" />
     </article>
   );
 };

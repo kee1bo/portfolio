@@ -59,6 +59,8 @@ const graph = nodes => ({ '@context': 'https://schema.org', '@graph': nodes });
 export const listRoutes = () => [
   '/',
   '/projects',
+  '/writing',
+  '/contact',
   ...allProjects.map(p => `/projects/${p.slug}`),
   ...posts.map(p => `/blog/${p.slug}`),
 ];
@@ -123,6 +125,17 @@ export const getPageMeta = pathname => {
     };
   }
 
+  if (path === '/writing' || path === '/contact') {
+    const writing = path === '/writing', name = writing ? 'Writing' : 'Contact';
+    return {
+      path,
+      title: suffix(name),
+      description: writing ? 'Essays on AI systems: cheaper small language models, letting code do the math, and phone agents that answer in time.' : 'How to reach Neerudi Sai Vikas about AI systems work. Hyderabad, India, open to remote and relocation.',
+      type: 'website',
+      jsonLd: graph([personRef, { '@type': writing ? 'CollectionPage' : 'ContactPage', url: `${SITE_URL}${path}`, name, author: { '@id': PERSON_ID } }, breadcrumbs([['Home', '/'], [name, path]])]),
+    };
+  }
+
   const projectMatch = path.match(/^\/projects\/([^/]+)$/);
   const project = projectMatch && allProjects.find(p => p.slug === projectMatch[1]);
   if (project) {
@@ -173,7 +186,7 @@ export const getPageMeta = pathname => {
         },
         breadcrumbs([
           ['Home', '/'],
-          ['Writing', '/#writing'],
+          ['Writing', '/writing'],
           [post.title, path],
         ]),
       ]),

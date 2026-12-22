@@ -3,14 +3,15 @@ import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import PageMeta from './parts/PageMeta';
 import Header from './parts/Header';
 import Footer from './parts/Footer';
-import Ruler from './parts/Ruler';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectPage from './pages/ProjectPage';
 import EssayPage from './pages/EssayPage';
+import WritingPage from './pages/WritingPage';
+import ContactPage from './pages/ContactPage';
 import GoPage from './pages/GoPage';
 import NotFound from './pages/NotFound';
-import { startStage } from './gap/stage';
+import { startStage } from './gen/stage';
 
 const seen = new Map();
 
@@ -50,10 +51,11 @@ const App = () => {
           <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="/go/:redirectSlug" element={<GoPage />} />
           <Route path="/blog/:slug" element={<EssayPage />} />
+          <Route path="/writing" element={<WritingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Ruler />
       <Footer />
     </>
   );

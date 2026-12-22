@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
-import { usePicture } from '../gap/stage';
+import { EYES } from '../data/eyes';
+import { usePicture } from '../gen/stage';
+
+const LOST = EYES['enterprise-doc-forensics'];
 
 const NotFound = () => {
-  usePicture('floor', 175);
+  usePicture(LOST);
   return (
     <div className="hero lost">
       <div>
-        <h1>Nothing happened at this millisecond.</h1>
+        <h1>This page was an illusion.</h1>
         <p className="lead">The page you were after isn’t here. It may have moved, or it may never have been.</p>
         <p className="ways">
           <Link className="go" to="/">

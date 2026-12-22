@@ -1,13 +1,10 @@
 // What the site says about each project, in plain words. Facts and numbers come
 // from projects.json; nothing here goes beyond them.
-//   ms    its moment in the 350 ms (my own ordering, not a measurement)
-//   form  the shape the picture takes (src/gap/places.js)
+//   (its eye is in eyes.js, its diagram in flows.js)
 //   line  one sentence under the title
 //   who   my part, in one line
 export const STORIES = {
   'scholar-hybrid-rag': {
-    ms: 22,
-    form: 'shelves',
     line: 'Two searches vote on what is worth reading.',
     short: 'Research assistant',
     who: 'I designed and built it.',
@@ -26,8 +23,6 @@ export const STORIES = {
     ],
   },
   'invoice-layout-clustering-cv': {
-    ms: 48,
-    form: 'piles',
     line: 'A pile of invoices, left to sort itself.',
     short: 'Invoices',
     who: 'I built the sorting and the extraction.',
@@ -45,8 +40,6 @@ export const STORIES = {
     ],
   },
   'enterprise-doc-forensics': {
-    ms: 72,
-    form: 'page',
     line: 'It reads the document, and then it looks at it.',
     short: 'Tampered documents',
     who: 'I worked on this at TechRAQ. The client work is private, so there is no code or screenshot here.',
@@ -61,8 +54,6 @@ export const STORIES = {
     numbers: [],
   },
   'first-principles-slm-compression': {
-    ms: 96,
-    form: 'slab',
     line: 'It starts as noise and learns to find the pattern.',
     short: 'Language model',
     who: 'My own research, and still going.',
@@ -89,8 +80,6 @@ export const STORIES = {
     ],
   },
   'cairn-private-credit-monitor': {
-    ms: 118,
-    form: 'cairn',
     line: 'It finds the few figures that matter, and shows where each one was written.',
     short: 'Cairn',
     who: 'I designed and built it.',
@@ -107,8 +96,6 @@ export const STORIES = {
     numbers: [],
   },
   'autonomous-course-engine': {
-    ms: 141,
-    form: 'steps',
     line: 'Turns raw documents into lessons, one step at a time.',
     short: 'Course builder',
     who: 'I design and build the backend and the AI side of it, at TechRAQ.',
@@ -129,8 +116,6 @@ export const STORIES = {
     ],
   },
   'reservoir-evergreen-analytics': {
-    ms: 163,
-    form: 'cells',
     line: 'Every number leads down to the exact cell it came from.',
     short: 'Reservoir',
     who: 'I designed and built it.',
@@ -151,8 +136,6 @@ export const STORIES = {
     ],
   },
   'altium-evergreen-funds': {
-    ms: 204,
-    form: 'fan',
     line: 'One past, two thousand possible quarters.',
     short: 'Altium',
     who: 'I designed and built it.',
@@ -172,8 +155,6 @@ export const STORIES = {
     ],
   },
   'hierarchical-rl-quant-engine': {
-    ms: 231,
-    form: 'moods',
     line: 'First it works out what mood the market is in. Then it decides.',
     short: 'Trading engine',
     who: 'My own research, on historical data.',
@@ -193,8 +174,6 @@ export const STORIES = {
     ],
   },
   'commercial-truck-parking-cv': {
-    ms: 258,
-    form: 'yard',
     line: 'It notices when a truck comes and when it goes, and sends the bill.',
     short: 'Truck parking',
     who: 'I built this first version for a San Francisco operator, through TechRAQ. The client work is private.',
@@ -209,8 +188,6 @@ export const STORIES = {
     numbers: [],
   },
   'island-wayland-voice-runtime': {
-    ms: 286,
-    form: 'pill',
     line: 'It listens and speaks on the laptop itself.',
     short: 'Island',
     who: 'A side project, for my own laptop.',
@@ -229,8 +206,6 @@ export const STORIES = {
     ],
   },
   'voiceops-call-intelligence': {
-    ms: 318,
-    form: 'groove',
     line: 'It listens back to sales calls, and remembers them.',
     short: 'VoiceOps',
     who: 'I designed and built it.',
@@ -249,14 +224,12 @@ export const STORIES = {
     ],
   },
   'realtime-voice-cx-agent': {
-    ms: 350,
-    form: 'frozen',
     line: 'A caller asks. The line goes quiet for a moment. Then it answers.',
     short: 'Phone agent',
     who: 'I led this for a US logistics client, through TechRAQ.',
     why: [
       'People phone a warehouse to ask one thing: where is my order? A machine can answer that. But listening, searching, thinking and speaking, one after the other, took more than 2.5 seconds.',
-      'On a phone, that much silence sounds like nobody is there. People say “hello?” and talk over the answer. This whole website is about that gap.',
+      'On a phone, that much silence sounds like nobody is there. People say “hello?” and talk over the answer.',
     ],
     how: [
       ['Don’t wait for the whole thought', 'The reply is cut at its natural pauses, and each piece is spoken as soon as it exists. The model’s first words now arrive in under 350 ms.'],
@@ -275,7 +248,7 @@ export const STORIES = {
 
 /** Where each essay sits, and the project it came from. */
 export const ESSAYS = {
-  'shannon-entropy-patching-and-csa2-kv-compression': { ms: 104, form: 'slab', project: 'first-principles-slm-compression', short: 'Cheaper small models' },
-  'bitemporal-financial-reconciliation-neuro-symbolic-agents': { ms: 168, form: 'cells', project: 'reservoir-evergreen-analytics', short: 'Let code do the math' },
-  'sub-350ms-cascaded-telephony-rag-zero-trust-authz': { ms: 340, form: 'frozen', project: 'realtime-voice-cx-agent', short: '2.5 seconds of silence' },
+  'shannon-entropy-patching-and-csa2-kv-compression': { project: 'first-principles-slm-compression', short: 'Cheaper small models' },
+  'bitemporal-financial-reconciliation-neuro-symbolic-agents': { project: 'reservoir-evergreen-analytics', short: 'Let code do the math' },
+  'sub-350ms-cascaded-telephony-rag-zero-trust-authz': { project: 'realtime-voice-cx-agent', short: '2.5 seconds of silence' },
 };

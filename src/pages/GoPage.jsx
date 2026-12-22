@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
 import { getDeploymentByProject } from '../config/deployments';
 import { projects } from '../data/moments';
-import { usePicture } from '../gap/stage';
+import { usePicture } from '../gen/stage';
 
 // /go/<demo>: sends you to the live demo once src/config/deployments.ts has a URL for it.
 const Waiting = ({ project, live }) => {
-  usePicture(project.form, project.ms);
+  usePicture(project.form);
   useEffect(() => {
     if (!live) return undefined;
     const t = setTimeout(() => location.replace(live), 450);

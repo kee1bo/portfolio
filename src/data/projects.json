@@ -16,7 +16,7 @@
   "projects": [
     {
       "slug": "first-principles-slm-compression",
-      "technicalTitle": "First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + CSA2)",
+      "technicalTitle": "First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching, Shared KV-Cache)",
       "stack": [
         "Python",
         "PyTorch",
@@ -24,7 +24,6 @@
         "RoPE",
         "KV-Cache",
         "Shannon Entropy Patching",
-        "CSA2 Compression",
         "FastAPI",
         "Docker"
       ],
@@ -60,7 +59,7 @@
           "title": "The second waste: every layer keeps its own notes",
           "body": [
             "While a model writes, each layer stores what it has seen so far. This is the key-value cache, and in a long conversation it fills the memory before anything else does.",
-            "I am evaluating small versions of an approach called CSA2, where layers can share. A layer can keep its own notes, borrow the notes of the layer below but choose for itself where to look, or borrow both. The aim is a model of 100 to 150 million parameters that can hold a long, multi-step task on a single GPU."
+            "So I am testing whether neighbouring layers can share those notes, instead of each layer keeping a full set of its own. The aim is a model of 100 to 150 million parameters that can hold a long, multi-step task on a single GPU."
           ]
         },
         {
@@ -108,12 +107,6 @@
           "title": "DeepSeek-V2: Multi-Head Latent Attention (MLA)",
           "venue": "arXiv:2405.04434",
           "url": "https://arxiv.org/abs/2405.04434"
-        },
-        {
-          "authors": "DeepSeek-AI",
-          "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (CSA2)",
-          "venue": "arXiv:2609.19969",
-          "url": "https://arxiv.org/abs/2609.19969"
         }
       ]
     },

@@ -2,10 +2,9 @@
 
 ## Tech Stack
 
-- React 18
+- React 19
 - Vite
-- CSS Modules
-- Framer Motion
+- WebGL2 for the line (`src/line`)
 - React Router
 
 ## Build

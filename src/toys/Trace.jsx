@@ -50,10 +50,18 @@ const Trace = () => {
     for (let i = 0; i <= 16; i++) pts.push([mix(b.left, b.right, i / 16), Y]);
     pts.push([b.right, Y]);
     let from = [b.right, Y];
+    // words below the number? run along the gap between lines until clear of them
+    const words = document.createRange();
+    words.selectNodeContents(el.querySelector('.report'));
+    const clear = Math.max(0, ...[...words.getClientRects()].filter(w => w.top > b.top + 12).map(w => w.right));
+    if (clear > b.right) {
+      from = [Math.min(clear + 10, put.w - 30), Y];
+      for (let i = 1; i <= 24; i++) pts.push([mix(b.right, from[0], i / 24), Y]);
+    }
     const stops = [];
     spots.forEach((s, i) => {
       const side = s.right + 1, to = [side - 6, s.top + s.height / 2], out = i ? 34 : 46;
-      if (!i) bez(from, [Math.max(b.right + 70, side + (r.width < 500 ? 46 : 0)), Y - (r.width < 500 ? 8 : -4)], [side + (r.width < 500 ? 22 : 90), to[1] - 40], to, 46);
+      if (!i) bez(from, [from[0] + (r.width < 500 ? 22 : 70), Y + 4], [side + (r.width < 500 ? 22 : 90), to[1] - 40], to, 46);
       else bez(from, [from[0] + out, from[1] + 2], [to[0] + out, to[1] - 2], to, 22);
       stops.push(pts.length);
       from = to;

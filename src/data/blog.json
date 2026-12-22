@@ -54,7 +54,7 @@
       ]
     },
     {
-      "id": "post-slm-csa2",
+      "id": "post-slm-cost",
       "slug": "shannon-entropy-patching-and-csa2-kv-compression",
       "date": "2026-09-28",
       "categories": [
@@ -88,14 +88,14 @@
           "title": "Remembering: let layers share",
           "body": [
             "While generating, every layer keeps keys and values for all the text so far. In a long session this cache grows with every token until it, and not the model, decides how much fits in memory.",
-            "Neighbouring layers often store similar things. I am evaluating small variants of Compressed Sparse Attention 2, in which a layer works in one of three modes. In full mode it computes its own compressed keys and values and chooses which positions to look at. In reindex mode it borrows the cache of an earlier layer and only chooses its own positions. In reuse mode it borrows both, and adds nothing to memory."
+            "Neighbouring layers often store similar things. So I am testing whether a layer can borrow what an earlier layer has already stored, instead of keeping a full copy of its own. A layer that borrows adds little or nothing to memory."
           ]
         },
         {
           "title": "What I expect, and what I know",
           "body": [
-            "If a stack repeats full, reindex and reuse layers, most layers stop paying for their own memory. My target is more than 60% less cache in a 12-layer model. The open question is quality: the model still has to produce valid JSON and correct tool calls after being trained by a larger teacher.",
-            "That target is a goal for the experiment, not a finished result."
+            "If most layers can borrow, most of them stop paying for their own memory. The open question is quality. The model still has to produce valid JSON and correct tool calls after being trained by a larger teacher.",
+            "I am still testing this, so these are ideas and not results."
           ]
         }
       ]

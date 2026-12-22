@@ -64,7 +64,7 @@
         "TimescaleDB",
         "Redis",
         "HMM + PPO",
-        "BPE / RoPE / CSA2",
+        "BPE / RoPE",
         "Docker"
       ],
       "summary": "I built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds. On the side I trained small language models from scratch."

@@ -208,9 +208,11 @@ export class LineEngine {
     }
     const start = pts.length, margin = W - (this.wide ? max(26, W * 0.028) : 9);
     const tailed = !!document.querySelector('[data-line="next"]');
+    // the way out starts after the last point that is still inside the frame
+    const exit = d.p.findLastIndex(p => p[0] <= b[2]);
     for (let j = j0; j < d.p.length; j++) {
       const q = place(d.p[j]);
-      if (tailed && d.p[j][0] > b[2] && q[0] > margin - 90) break;
+      if (tailed && j > exit && q[0] > margin - 90) break;
       pts.push(q);
     }
     s.j0 = j0;
@@ -500,8 +502,9 @@ export class LineEngine {
 
   /** Trade resolution for smoothness on slow machines, and take it back later. */
   adapt(raw, now) {
-    if (now - this.awake > 4500 || raw > 0.12) return; // idle, or a one-off stall
-    this.cost = mix(this.cost || 0.016, raw, 0.02);
+    if (now - this.awake > 4500) return; // idle runs at half rate on purpose
+    // capped, so one long stall cannot trigger this but a slow machine does
+    this.cost = mix(this.cost || 0.016, min(raw, 0.1), 0.02);
     this.warm = (this.warm || 0) + 1;
     const set = d => {
       this.dprCap = d;
@@ -512,7 +515,7 @@ export class LineEngine {
     if (this.warm > 180 && this.cost > 0.0235 && this.dpr > 0.8) {
       this.drops = (this.drops || 0) + 1;
       set(max(0.75, this.dpr - 0.25));
-    } else if (this.warm > 900 && this.cost < 0.0185 && this.dprCap < min(devicePixelRatio || 1, 1.5) && this.drops < 3) {
+    } else if (this.warm > 420 && this.cost < 0.0185 && this.dprCap < min(devicePixelRatio || 1, 1.5) && this.drops < 3) {
       set(min(1.5, this.dprCap + 0.25));
     }
   }
@@ -586,7 +589,7 @@ export class LineEngine {
       const dy = t.page ? scrollY - t.scroll : 0, n = this.ghost.count - 1;
       r.stroke(this.ghost, { ...common, from: 0, to: n, cam: [0, 0, 1, F], mid: [0, 0], head: 0, morph: t.t, next: { slot: this.path, from: 0, to: n, cam: [0, dy, 1, F], mid: [0, 0] } });
     } else if (t?.kind === 'pour') {
-      const head = ease(clamp(t.t * 1.12)), tail = ease(clamp((t.t + 0.06) / 0.72));
+      const head = ease(clamp(t.t * 1.12)), tail = ease(clamp((t.t + 0.03) / 0.42));
       const a = t.old * 0.985, b = t.count - 1;
       const dy = t.page ? scrollY - t.scroll : 0;
       r.stroke(this.path, { ...common, from: min(tail * (t.old + t.join - 1), mix(a, b, head) - 12), to: mix(a, b, head), cam: [0, dy, 1, F], mid: [0, 0], head: 3 });

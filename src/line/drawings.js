@@ -101,11 +101,17 @@ const well = (fall = 330) => {
   }, 3200);
   pen.mark('throat');
   const g0 = pen.end[1], floorY = g0 + fall;
-  // sheet in perspective: u to the right, v away from us
-  const flat = rotate(0.42, 0.98);
-  const cw = 104, ch = 74, cols = 7, rows = 6, tc = 3, tr = 3;
+  // the sheet is a skin of the same liquid: it sags where the drop lands,
+  // ripples once around the dent, and hangs a little at its edges
+  const flat = rotate(0.40, 0.74);
+  const cw = 71, ch = 67, cols = 11, rows = 9, tc = 5, tr = 4;
+  const sag = (u, v) => {
+    const d = hypot(u, v * 1.05);
+    return 205 * exp(-Math.pow(d / 142, 2)) - 18 * exp(-Math.pow((d - 222) / 72, 2)) + 12 * Math.pow(d / 417, 4) + 5 * drift(u / 90 + v / 70, 3);
+  };
   const at = (c, r) => {
-    const [x, y, z] = flat((c - tc - 0.5) * cw, 0, -(r - tr - 0.5) * ch);
+    const u = (c - tc - 0.5) * cw, v = (r - tr - 0.5) * ch;
+    const [x, y, z] = flat(u, sag(u, v), -v);
     return [x, floorY + y, z];
   };
   const hit = at(tc + 0.5, tr + 0.5);
@@ -124,10 +130,14 @@ const well = (fall = 330) => {
     pen.curve(t => [mix(a[0], q[0], t), mix(a[1], q[1], t), mix(a[2], q[2], t), 3.4, 1, 1], 16);
   });
   pen.mark('lit');
-  const thin = (q) => [q[0], q[1], q[2], 1.05, near(q[2], 330, 0.78, 0.26)];
+  // strands gather weight and light towards the dent and towards the viewer
+  const thin = (q, c, r) => {
+    const d = hypot((c - tc - 0.5) * cw, (r - tr - 0.5) * ch), g = exp(-Math.pow(d / 155, 2));
+    return [q[0], q[1], q[2], thick(q[2], 330, 2.1, 0.85) + 1.5 * g, min(1, near(q[2], 330, 0.95, 0.24) + 0.45 * g)];
+  };
   const go = (c0, r0, c1, r1) => {
     const n = max(3, floor(hypot((c1 - c0) * cw, (r1 - r0) * ch) / 6));
-    pen.curve(t => thin(at(mix(c0, c1, t), mix(r0, r1, t))), n);
+    pen.curve(t => thin(at(mix(c0, c1, t), mix(r0, r1, t)), mix(c0, c1, t), mix(r0, r1, t)), n);
   };
   go(tc + 0.92, tr + 0.91, tc + 1, tr + 1);
   go(tc + 1, tr + 1, tc + 1, 0);
@@ -137,6 +147,7 @@ const well = (fall = 330) => {
     go(l ? 0 : cols, r, l ? cols : 0, r);
     if (r < rows) go(l ? cols : 0, r, l ? cols : 0, r + 1);
   }
+  if (rows % 2) go(0, rows, cols, rows); // back along the near edge to the far corner
   for (let c = cols; c >= 0; c--) {
     const l = (cols - c) % 2 === 0;
     go(c, l ? rows : 0, c, l ? 0 : rows);
@@ -201,7 +212,7 @@ const terrain = () => {
   const height = (u, v) => {
     const calm = 7 * drift(u * 30 + v * 3, 1);
     const climb = 150 * smooth(0.3, 0.62, u) * (0.75 + 0.25 * drift(v * 7 + u * 5, 4)) + 14 * drift(u * 26 + v * 4, 2) * smooth(0.28, 0.45, u);
-    const storm = smooth(0.62, 0.74, u) * (1 - smooth(0.93, 1, u)) * (215 * Math.pow(abs(drift(u * 46 + v * 4.4, v * 9)), 1.2) + 70 * drift(u * 25 - v * 6, 7));
+    const storm = smooth(0.62, 0.74, u) * (1 - smooth(0.93, 1, u)) * (190 * Math.pow(abs(drift(u * 40 + v * 1.5, 2)), 1.1) * (0.72 + 0.28 * sin(v * 5 + 1)) + 34 * drift(u * 22 - v * 1.6, 7));
     return (calm + climb * (1 - 0.55 * smooth(0.8, 1, u)) + storm) * (0.45 + 0.55 * sin(PI * clamp(v * 0.9 + 0.08)));
   };
   const at = (u, row) => {
@@ -674,10 +685,10 @@ const FRAMES = {
   pour: [-215, -330, 560, 250],
   model: [-560, -260, 640, 260],
   stairs: [-330, -425, 330, 465],
-  well: [-380, -470, 430, 650],
+  well: [-470, -440, 470, 690],
   voice: [-660, -230, 690, 230],
   forecast: [-420, -330, 560, 330],
-  terrain: [-620, -290, 620, 335],
+  terrain: [-600, -230, 600, 320],
   braid: [-600, -190, 400, 190],
   eye: [-560, -400, 660, 290],
   drops: [-560, -260, 560, 240],

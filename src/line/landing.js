@@ -61,7 +61,7 @@ export const getWorld = () => {
     } else if (id === 'reservoir') {
       const funnel = [ox - 380, oy - 420, ox + 380, oy + 130], fall = pts[d.marks.land];
       const y = oy + fall[1], x = ox + fall[0];
-      const sheet = [ox - 440, y - 430, ox + 440, y + 330];
+      const sheet = [ox - 470, y - 400, ox + 480, y + 235];
       follow(start, 1);
       shot(start + floor(0.3 * d.marks.throat), funnel, 0);
       shot(at('throat') - 260, funnel, 0);

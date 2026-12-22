@@ -185,7 +185,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
   const settleEmber = (v, asp, side, amount, dt) => {
     const [x, y] = lampUv(v).map((c, k) => c + v.sh[k]);
     const under = side
-      ? asp > 1 ? smooth(0.02, -0.22, (x * -side) / asp) : smooth(-0.12, -0.32, y)
+      ? asp > 1 ? smooth(-0.1, -0.3, (x * side) / -asp) : smooth(-0.12, -0.32, y)
       : 1 - smooth(0.24, 0.42, hypot(x, y));
     ember = lerp(ember, 1 - 0.95 * under * amount, calm ? 1 : 1 - exp(-dt * 7));
     return ember;

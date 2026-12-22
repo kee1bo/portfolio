@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>350 milliseconds</title>
+<meta name="description" content="Neerudi Sai Vikas. A short journey through the pause before a phone agent answers.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<style>
+/* Geist, SIL Open Font License 1.1, latin subset, embedded so the page makes no requests */
+@font-face{font-family:Geist;font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,{{FONT}}) format('woff2')}
+:root{--snow:#f4f7f9;--steel:#b9c2c9;--x:max(6vw,1.5rem)}
+*{box-sizing:border-box}
+html{background:#000;color:var(--snow);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0}
+.gl body{height:var(--len)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:none}
+.gl canvas{display:block}
+h1,h2,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+h2{font-weight:540;font-size:clamp(1.65rem,2.5vw,2.5rem);line-height:1.12;letter-spacing:-.028em;text-wrap:balance}
+p,li{color:var(--steel);font-size:1.0625rem;line-height:1.55;text-wrap:pretty}
+.cap h2+*{margin-top:.85rem}
+.cap li+li{margin-top:.95rem}
+.cap li b{display:block;color:var(--snow);font-weight:540}
+.cap .go{margin-top:1.35rem}
+.go{all:unset;cursor:pointer;display:inline-block;color:var(--snow);font-weight:540;font-size:1.0625rem;padding:.55rem 0 .3rem;border-bottom:1.5px solid currentColor;transition:border-color .2s}
+@media(hover:hover){.go:hover{border-color:transparent}}
+.go:active{opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gl .cap,.gl .say{position:fixed;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.gl .cap.on,.gl .say.on{opacity:1;visibility:visible;transition:opacity 1s ease .1s,visibility 0s}
+.gl .cap{left:var(--x);top:50%;width:min(24rem,31vw);transform:translateY(-50%)}
+.gl .cap.low{top:auto;bottom:13vh;transform:none;width:min(27rem,44vw)}
+.say{color:var(--snow)}
+.gl .say{left:var(--x);right:var(--x);text-align:center;font-size:clamp(1.7rem,3.3vw,3.3rem);line-height:1.18;letter-spacing:-.03em;font-weight:440;text-wrap:balance}
+#ask,#answer{top:61vh}
+#elapsed{top:57vh}
+.gl #one{top:15vh;font-size:clamp(1.35rem,2.1vw,2.1rem)}
+.gl #wrong{right:auto;text-align:left;top:50%;transform:translateY(-50%);width:min(30rem,38vw);font-size:clamp(2.1rem,4vw,4rem)}
+.gl #ask span{opacity:0;transition:opacity .5s}
+.gl #ask span.on{opacity:1}
+#clock,#tools,#skip{display:none}
+.gl #clock{display:block;position:fixed;left:var(--x);top:max(1.7rem,env(safe-area-inset-top));color:var(--snow);font-size:clamp(1.15rem,1.5vw,1.5rem);font-weight:460;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#clock b{font-weight:inherit}
+#clock i{font-style:normal;color:var(--steel);margin-left:.3em}
+.gl #tools{display:flex;gap:clamp(1.1rem,2vw,2rem);position:fixed;right:var(--x);top:max(1.5rem,env(safe-area-inset-top))}
+#tools button{all:unset;cursor:pointer;color:var(--steel);font-size:.9375rem;padding:.35rem 0;transition:color .2s}
+#tools button:hover{color:var(--snow)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--snow)!important;outline-offset:6px!important}
+.gl .note{position:fixed;left:var(--x);right:var(--x);bottom:max(1.8rem,env(safe-area-inset-bottom));display:flex;justify-content:space-between;font-size:.9375rem;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.gl .note.on{opacity:1;visibility:visible;transition:opacity 1.2s,visibility 0s}
+.gl #skip{display:flex;position:fixed;left:var(--x);bottom:1.5rem;z-index:3;flex-wrap:wrap;gap:1.2rem;background:#000;padding:.8rem 0;clip-path:inset(50%);pointer-events:none}
+.gl #skip:focus-within{clip-path:none;pointer-events:auto}
+#skip button{all:unset;cursor:pointer}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--snow);color:#050607}
+dialog::backdrop{background:#000a}
+dialog[open]{animation:up .6s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:dim .5s}
+@keyframes up{from{transform:translateY(100%)}}@keyframes dim{from{opacity:0}}
+dialog>div{max-width:66rem;margin:auto;padding:clamp(2.2rem,6vw,5rem) var(--x);display:grid;grid-template-columns:1fr 1.4fr;gap:1.6rem 4rem;align-items:start}
+dialog h2{grid-column:1/-1;font-size:clamp(1.9rem,4vw,3.5rem);margin-bottom:.6rem}
+dialog p{color:#22282c;font-size:1.125rem}
+dialog p+p{margin-top:1rem}
+dialog strong{display:block;font-weight:540;font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.04em;line-height:1.05;color:#050607;margin-bottom:.4rem}
+dialog .go{color:#050607;justify-self:start}
+dialog .go:focus-visible{outline-color:#050607!important}
+@media(max-aspect-ratio:1/1){
+ .gl .cap,.gl .cap.low{top:auto;bottom:max(7vh,3rem);width:auto;right:var(--x);transform:none}
+ .gl #wrong{top:auto;bottom:16vh;transform:none;width:auto}
+ #elapsed{top:52vh}
+ dialog>div{grid-template-columns:1fr}
+ .gl #tools{flex-wrap:wrap;justify-content:flex-end;gap:.1rem 1.2rem;max-width:12.5rem}#tools button{font-size:.875rem}#dr{order:3}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){h2{font-size:1.4rem}p,li{font-size:.95rem}.cap li+li{margin-top:.5rem}.gl .cap.low{bottom:8vh}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
+/* no WebGL: the same words as a plain page */
+html:not(.gl) main{max-width:40rem;margin:auto;padding:4rem var(--x) 6rem;display:grid;gap:4.5rem}
+html:not(.gl) .say{font-size:1.9rem;line-height:1.2;letter-spacing:-.025em}
+html:not(.gl) .gl-only{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<h1 class="sr">Neerudi Sai Vikas. 350 milliseconds: a journey through the pause before a phone agent answers.</h1>
+<p id="clock" aria-hidden="true"><b>0</b><i>ms</i></p>
+<div id="tools"><button type="button" id="snd" aria-pressed="false">Turn sound on</button><button type="button" id="dr">Stop drifting</button><button type="button" id="ct">Contact</button></div>
+<main>
+<p class="say" id="ask" data-stop><span>“Hi,</span> <span>where’s</span> <span>my</span> <span>order?”</span></p>
+<p class="note" id="note"><span>This call is made up.</span><span class="gl-only">Scroll to go into the pause</span></p>
+<p class="say gl-only" id="one" data-stop>One millisecond later.</p>
+<section class="cap" id="slm" data-stop><h2>A language model, built from scratch</h2><p>It starts as noise and learns to find the pattern.</p><button class="go" type="button" data-d="d-slm">Open it</button></section>
+<section class="cap" id="course" data-stop><h2>Course builder for an EdTech platform</h2><p>Turns raw documents into lessons, one step at a time.</p><button class="go" type="button" data-d="d-course">Open it</button></section>
+<section class="cap" id="res" data-stop><h2>Reservoir: fund reconciliation you can audit</h2><p>Every number leads down to the exact cell it came from.</p><button class="go" type="button" data-d="d-res">Open it</button></section>
+<section class="cap" id="me" data-stop><h2>Neerudi Sai Vikas</h2><ul><li><b>TechRAQ</b>Backend &amp; AI Systems Engineer, Apr 2026 to now</li><li><b>Independent work</b>AI systems and applied ML, Jul 2022 to Apr 2026</li><li><b>IIT Indore</b>Computer Science &amp; Engineering, 2022</li></ul></section>
+<p class="say" id="wrong" data-stop>What if it’s wrong?</p>
+<p class="say" id="answer" data-stop>“It left the warehouse this morning.”</p>
+<section class="cap low" id="voice" data-stop><h2>Phone agent for a US logistics company</h2><p>A caller asks. The line goes quiet for a moment. Then it answers.</p><button class="go" type="button" data-d="d-voice">Open it</button></section>
+<p class="say gl-only" id="elapsed" data-stop>You were in there for <span id="mins">a while</span>. The caller waited 350 milliseconds.</p>
+<section class="cap" id="notes" data-stop><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to replies in under 350 ms</b>Aug 2026</li></ul></section>
+<section class="cap" id="end" data-stop><h2>That was the line. What are you working on?</h2><a class="go" href="mailto:neerudisaivikas@gmail.com">Email me</a></section>
+</main>
+<nav id="skip" aria-label="Jump to"></nav>
+<dialog id="d-slm" aria-labelledby="t1"><div><h2 id="t1">A language model, built from scratch</h2><p><strong>21M</strong>parameters, tokenizer included</p><div><p>Wrote and trained a GPT-style model in PyTorch, starting from nothing.</p><p>Now I use it to test ways to make small models cheaper: spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
+<dialog id="d-course" aria-labelledby="t2"><div><h2 id="t2">Course builder for an EdTech platform</h2><p><strong>70%</strong>less manual authoring time, roughly</p><div><p>It takes a company's raw documents and makes complete training courses: lessons, slides, quizzes and voiceovers.</p><p>Each client's data stays fully separate.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
+<dialog id="d-res" aria-labelledby="t3"><div><h2 id="t3">Reservoir: fund reconciliation you can audit</h2><p><strong>43 / 43</strong>audit checks passed, on a synthetic quarter of fund data</p><div><p>The AI reads messy fund reports. Plain code does all the math.</p><p>Ask any number where it came from, and it can show you.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
+<dialog id="d-voice" aria-labelledby="t4"><div><h2 id="t4">Phone agent for a US logistics company</h2><p><strong>2.5 s to 350 ms</strong>the silence before a reply, before and after</p><div><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div><button class="go" type="button">Back to the line</button></div></dialog>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

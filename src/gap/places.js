@@ -10,7 +10,7 @@ const line = { c: [0, 0, 40], t: [0, 0, 0], L: [-0.3, 0.3, -0.9], k: 0, fill: 0,
 const calm = { ...base, c: [0, 11, 62], t: [0, 4, 0], L: [-0.25, 0.3, -0.92], k: 1.7, fill: 0.008, vol: 0.00006, fog: 0.012, rad: 90, foc: 50, p: 1.05, off: [0.3, 0], high: 0.16, poff: [0, 0.46], amp: 0.17 };
 
 export const Z = {
-  ask: line,
+  ask: { ...line, poff: [0, 0.36] },
   wave: { ...base, c: [2, 12.5, 64], t: [0, -1, -6], L: [-0.5, 0.34, -0.8], k: 1.15, vol: 0.0002, fog: 0.0125, rad: 130, foc: 44, p: 1.1, sc: 0, off: [0, -0.1], poff: [0, 0] },
   frozen: { ...base, c: [-6, 14, 60], t: [0, -2, -6], L: [-0.5, 0.34, -0.8], k: 1.1, vol: 0.00016, fog: 0.0125, rad: 130, foc: 44, p: 1.1, off: [0.3, 0.04], poff: [0, 0.3] },
   slab: { ...base, c: [17, -7, 56], t: [1, 1, -9], L: [-0.8, 0.52, 0.24], k: 3.4, fill: 0.014, vol: 0.00110, fog: 0.008, rad: 46, foc: 62, p: 1.32 },
@@ -25,7 +25,7 @@ export const Z = {
   dawn: { ...calm, c: [0, 16, 66], k: 2.1, vol: 0.00012 },
   fan: { ...base, c: [-14, 9, 60], t: [3, 0, 0], L: [-0.55, 0.6, 0.45], k: 2.7, vol: 0.00040, foc: 60, p: 1.35 },
   moods: { ...base, c: [16, 27, 58], t: [1, 1, 0], L: [-0.62, 0.55, 0.42], k: 2.7, vol: 0.00060, foc: 64, p: 1.45 },
-  shelves: { ...base, c: [-16, 11, 44], t: [4, -8, -20], L: [0.55, 0.5, 0.5], k: 2.8, vol: 0.00060, fog: 0.011, foc: 50, p: 1.1 },
+  shelves: { ...base, c: [-16, 11, 44], t: [4, -8, -20], L: [0.55, 0.5, 0.5], k: 1.9, vol: 0.00060, fog: 0.011, foc: 50, p: 1.1 },
   cairn: { ...base, c: [10, 0, 63], t: [0, -0.5, 0], L: [-0.78, 0.5, 0.28], k: 2.5, vol: 0.00080, rad: 52, foc: 60, p: 1.12 },
   groove: { ...base, c: [-5, 24, 46], t: [0, -3, 0], L: [0.45, 0.34, -0.8], k: 2.6, vol: 0.00040, foc: 48, p: 1.45 },
   piles: { ...base, c: [-4, 19, 58], t: [0, -6, 0], L: [-0.6, 0.6, 0.25], k: 2.4, vol: 0.00080, rad: 58, foc: 68, p: 1.3, fill: 0.03 },
@@ -46,7 +46,7 @@ const pose = (p, wide) => [
   p.z.t.map((q, j) => q + (j === 1 ? p.y : 0)),
 ];
 const FAR = [1e4, 1e4, 1e4, 1e4, 1e4, 1e4];
-const blank = () => ({ m: 0, roll: 0, up: 1, head: 0, motes: 0.05, grow: 0.5, flow: 0, walls: FAR, tr: 0, line: null });
+const blank = () => ({ m: 0, roll: 0, up: 1, head: 0, motes: 0.05, grow: 0.5, flow: 0, walls: FAR, style: 0, side: [1, 0], glow: 2, lamp: -30, tr: 0, line: null });
 const noPulse = [0, 1, 0, 0];
 
 /** Hold still at one place. creep (-.5 to .5) moves slowly towards it. */
@@ -55,8 +55,21 @@ export function hold(p, creep, wide) {
   return finish({ ...blank(), A: p, B: p, cam: cam.map((c, j) => c + n[j] * q), tgt, z: { ...p.z }, grow: creep + 0.5 });
 }
 
+// Five falls, five characters. look = where the eye goes, roll = how far the body turns,
+// side = the wall that is lit (the other stays dark), glow = how much light there is.
+const FALLS = [
+  null,
+  { look: [-0.1, -1, -0.34], roll: 0.2, side: [0.8, -0.6], glow: 1.5 },
+  { look: [0.1, -1, -0.95], roll: 0.05, side: [-0.35, -0.95], glow: 1.6 },
+  { look: [0, -1, -0.2], roll: 0.85, side: [0.6, 0.8], glow: 1.05, lamp: 14 },
+  { look: [0.12, -1, -0.5], roll: -0.12, side: [-0.9, -0.4], glow: 1.0 },
+  { look: [0, -1, -0.62], roll: 0.1, side: [1, 0.1], glow: 1.15 },
+];
+const STYLE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 1, 8: 1, 9: 5, 10: 2, 11: 5, 12: 1, 13: 3, 14: 4, 15: 2, 16: 3 };
+
 /** Fall from one place to the next; g runs 0 to 1. Works upwards too. */
-export function fall(a, b, g, wide, walls, spin = 1) {
+export function fall(a, b, g, wide, walls, style = STYLE[b.k], spin = 1) {
+  const way = FALLS[style];
   const [ca, ta] = pose(a, wide), [cb, tb] = pose(b, wide), up = b.y > a.y;
   const lead = a.k === 1 && !up ? 0.24 : 0.06, gy = clamp((g - lead) / (1 - lead));
   const yy = gy * gy * (3 - 2 * gy) * 0.5 + 0.5 * (gy < 0.5 ? 4 * gy ** 3 : 1 - pow(-2 * gy + 2, 3) / 2);
@@ -64,7 +77,7 @@ export function fall(a, b, g, wide, walls, spin = 1) {
   const cam = [xz(0), mix(ca[1], cb[1], yy), xz(2)];
   const da = norm(sub(ta, ca)), db = norm(sub(tb, cb)), look = ss(0.02, 0.34, g) * (1 - ss(0.6, 0.98, g));
   let d = norm(mixv(da, db, ss(0.45, 0.95, g)));
-  d = norm(mixv(d, norm(up ? [-0.16, 1, -0.52] : [-0.06, -1, -0.42]), look));
+  d = norm(mixv(d, norm(up ? [-0.16, 1, -0.52] : way.look), look));
   const tr = ss(0.04, 0.3, g) * (1 - ss(0.7, 0.97, g)), c0 = 1 - ss(0, 0.25, g), c1 = ss(0.68, 1, g);
   const z = lerpZ(a.z, b.z, ss(0.1, 0.92, g));
   for (const k of ['off', 'poff']) z[k] = a.z[k].map((q, j) => q * c0 + b.z[k][j] * c1);
@@ -74,7 +87,7 @@ export function fall(a, b, g, wide, walls, spin = 1) {
   z.foc *= 1 - 0.45 * tr;
   return finish({
     ...blank(), A: a, B: b, m: clamp((g - 0.03) / 0.93), cam, tgt: cam.map((q, j) => q + d[j] * 40), z, walls, tr,
-    roll: sin(g * PI) * ss(0.05, 0.5, g) * 0.34 * spin, head: tr, up: up ? -1 : 1, motes: 0.05 + 0.5 * tr,
+    roll: sin(g * PI) * ss(0.05, 0.5, g) * way.roll * spin, style, side: way.side, glow: way.glow, lamp: way.lamp ?? -30, head: tr, up: up ? -1 : 1, motes: 0.05 + 0.2 * tr,
     grow: g < 0.5 ? 1 : 0,
   });
 }
@@ -126,7 +139,7 @@ export function landingFrame(x, wide, still) {
     r = finish({ ...blank(), A: DOWN[1], B: DOWN[1], cam: mixv(ca, cb, e), tgt: mixv(ta, tb, e), z, motes: 0.05 * ss(0.3, 1, g) });
     Object.assign(wire, { ly: HEIGHT * ss(0.1, 0.9, g), bend: ss(0.3, 1, g), voice: 1 - ss(0.02, 0.4, g), w: 1.5 });
   } else if (i < 6) {
-    r = g === 0 ? hold(DOWN[i], creep, wide) : fall(DOWN[i], DOWN[i + 1], g, wide, WALLS, i % 2 ? 1 : -1);
+    r = g === 0 ? hold(DOWN[i], creep, wide) : fall(DOWN[i], DOWN[i + 1], g, wide, WALLS, i);
     wire.mirror = i === 5 ? ss(0.9, 1, r.m) : 0;
   } else if (i === 6 && g === 0) {
     r = hold(DOWN[6], creep, wide);
@@ -150,7 +163,8 @@ export function landingFrame(x, wide, still) {
     });
     r = finish({
       ...blank(), A: DOWN[max(1, k - 1)], B: DOWN[max(1, k)], m: k > 1 ? 1 - m : 0, cam, tgt: cam.map((c, j) => c + d[j] * 40), z, walls: WALLS,
-      roll: -u * 0.25 * sin(g * PI), up: -1, head: 1.2 * s0 * (1 - ss(0.75, 0.92, g)), tr: s0 * (1 - fin), motes: 0.5 * s0 * (1 - fin),
+      roll: -u * 0.25 * sin(g * PI), up: -1, head: 1.2 * s0 * (1 - ss(0.75, 0.92, g)), tr: s0 * (1 - fin), motes: 0.25 * s0 * (1 - fin),
+      style: max(1, k - 1), side: FALLS[max(1, k - 1)].side, glow: 1.2,
     });
     r.hot[3] *= 0.3;
     Object.assign(wire, {

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import Demo from './Demo';
+import Grains from './Grains';
 
-const N = 2000, BINS = 40, MAX = 16;
+const N = 2000, BINS = 44, MAX = 16;
 const random = seed => () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -30,13 +31,14 @@ const Quarters = () => {
     q.forEach(v => bins[Math.min(BINS - 1, Math.floor((v / MAX) * BINS))]++);
     return { bars: bins, low: q[N * 0.1], mid: q[N / 2], high: q[N * 0.9], over: q.filter(v => v > limit).length };
   }, [mood, together, seed, limit]);
-  const top = Math.max(...bars);
   return (
-    <Demo title="Play the quarter 2,000 times" intro="Each column counts the quarters that ended there. Move the sliders and all 2,000 are played again in your browser." note="A simplified version with made-up numbers. The real one works account by account.">
-      <div className="hist" role="img" aria-label={`Most likely ${mid.toFixed(1)} percent of the fund asks to leave, between ${low.toFixed(1)} and ${high.toFixed(1)} percent in most quarters.`}>
-        {bars.map((b, i) => (
-          <i key={i} className={((i + 0.5) / BINS) * MAX > limit ? 'over' : ''} style={{ transform: `scaleY(${b / top})` }} />
-        ))}
+    <Demo title="Play the quarter 2,000 times" intro="Every grain is one quarter, dropped where it ended. Move the sliders and all 2,000 are played again in your browser." note="A simplified version with made-up numbers. The real one works account by account.">
+      <div className="hist">
+        <Grains
+          columns={bars}
+          limit={limit / MAX}
+          label={`Most likely ${mid.toFixed(1)} percent of the fund asks to leave, between ${low.toFixed(1)} and ${high.toFixed(1)} percent in most quarters.`}
+        />
         <span className="limit" style={{ left: `${(limit / MAX) * 100}%` }}>
           The fund can pay {limit}%
         </span>

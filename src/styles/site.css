@@ -129,6 +129,20 @@ html:not(.gl) .gl-only { display: none; }
 .tools button:hover { color: var(--snow); }
 .tools button:focus-visible { outline: 2px solid var(--snow); outline-offset: 5px; }
 
+/* phones have no ruler, so the first screen names every project */
+.straight { display: none; }
+@media (max-width: 999px), (max-height: 619px) {
+  .journey .straight { display: block; position: fixed; z-index: 1; left: var(--x); right: var(--x); bottom: 7.4rem; color: var(--dim); font-size: 0.9375rem; line-height: 2.05rem; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+  .journey .straight.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease 2.2s, visibility 0s; }
+  .straight a { color: var(--steel); text-decoration-color: var(--hair); white-space: nowrap; padding: 0.45rem 0; }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 999px) {
+  .journey .ask { top: 45vh; }
+}
+@media (max-height: 619px) and (min-aspect-ratio: 1/1) {
+  .journey .straight { bottom: 4rem; line-height: 1.7rem; }
+}
+
 /* ---- the top of every page ---- */
 .hero { min-height: 100svh; display: flex; align-items: center; padding: 6rem var(--x) 4rem; }
 .hero > div { width: min(31rem, 36vw); }

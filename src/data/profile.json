@@ -16,9 +16,9 @@
   "photo": "/assets/profile.jpg",
   "currentFocus": [
     "Multi-Tenant Async AI Microservices & Bounded Validation Graphs",
-    "Sub-350ms Cascaded Telephony Voice Agents & Zero-Trust Qdrant AuthZ",
+    "Cascaded Telephony Voice Agents (first words in under 350 ms) & Zero-Trust Qdrant AuthZ",
     "Bitemporal Financial Reconciliation & Dual-Workspace Evergreen Fund Engines",
-    "First-Principles SLM Compression (Shannon Entropy Patching + CSA2 KV-Cache)",
+    "First-Principles SLM Compression (Shannon Entropy Patching + KV-Cache Sharing)",
     "Regime-Conditioned Hierarchical Reinforcement Learning (HMM + PPO)"
   ],
   "skillCategories": [
@@ -30,7 +30,7 @@
       "skills": [
         "PyTorch",
         "From-Scratch Transformer Architecture (MHA, RoPE, BPE, KV-Cache)",
-        "CSA2 / MLA KV-Cache Compression",
+        "KV-Cache Compression (MLA)",
         "Shannon Conditional-Entropy Patching",
         "Teacher-Student Knowledge Distillation",
         "Fine-Tuning (LoRA / QLoRA)",
@@ -85,7 +85,7 @@
   ],
   "skills": [
     "PyTorch",
-    "From-Scratch Transformers (MHA, RoPE, BPE, KV-Cache, CSA2)",
+    "From-Scratch Transformers (MHA, RoPE, BPE, KV-Cache)",
     "FastAPI (Async / SSE / WebSockets)",
     "Multi-Tenant Architecture",
     "Qdrant (Dense HNSW + BM25 RRF)",
@@ -149,7 +149,7 @@
       "badge": "0-TO-1 PRODUCTION AI & ML RESEARCH",
       "highlights": [
         "Architected and delivered 15+ end-to-end production AI systems across enterprise hybrid RAG (Qdrant HNSW + BM25), institutional evergreen-fund & private-credit analytical engines (Reservoir, Altium, Cairn), unsupervised document layout clustering, and multi-provider LLM gateways (Claude, OpenAI, Mistral, DeepSeek) with 99.9% availability.",
-        "Engineered first-principles PyTorch Transformer checkpoints (21M BPE baseline with Shannon conditional-entropy patching & CSA2 KV-cache compression R&D) and hierarchical reinforcement learning (HMM + PPO) quantitative engines over TimescaleDB."
+        "Engineered first-principles PyTorch Transformer checkpoints (21M BPE baseline with Shannon conditional-entropy patching & KV-cache sharing R&D) and hierarchical reinforcement learning (HMM + PPO) quantitative engines over TimescaleDB."
       ],
       "technologies": [
         "PyTorch",
@@ -160,7 +160,7 @@
         "TimescaleDB",
         "Redis",
         "HMM + PPO",
-        "BPE / RoPE / CSA2",
+        "BPE / RoPE",
         "Docker"
       ],
       "summary": "Built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds. Trained small language models from scratch on the side."

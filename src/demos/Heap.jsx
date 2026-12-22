@@ -20,6 +20,12 @@ const Heap = () => {
       <button type="button" className="press" aria-pressed={sorted} onClick={() => setSorted(!sorted)}>
         {sorted ? 'Mix them up again' : 'Sort by shape'}
       </button>
+      <svg width="0" height="0" aria-hidden="true" className="sr">
+        <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6f8fa" />
+          <stop offset="1" stopColor="#a3adb4" />
+        </linearGradient>
+      </svg>
       <div className={`heap${sorted ? ' sorted' : ''}`} aria-hidden="true">
         {PAGES.map(p => (
           <svg

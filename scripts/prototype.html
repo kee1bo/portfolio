@@ -70,7 +70,7 @@ dialog .go:focus-visible{outline-color:#050607!important}
 @media(max-aspect-ratio:1/1){
  .gl .cap,.gl .cap.low{top:auto;bottom:max(7vh,3rem);width:auto;right:var(--x);transform:none}
  .gl #wrong{top:auto;bottom:16vh;transform:none;width:auto}
- #elapsed{top:52vh}
+ #ask{top:45vh}#elapsed{top:52vh}
  dialog>div{grid-template-columns:1fr}
  .gl #tools{flex-wrap:wrap;justify-content:flex-end;gap:.1rem 1.2rem;max-width:12.5rem}#tools button{font-size:.875rem}#dr{order:3}
 }
@@ -98,15 +98,15 @@ html:not(.gl) .gl-only{display:none}
 <p class="say" id="wrong" data-stop>What if it’s wrong?</p>
 <p class="say" id="answer" data-stop>“It left the warehouse this morning.”</p>
 <section class="cap low" id="voice" data-stop><h2>Phone agent for a US logistics company</h2><p>A caller asks. The line goes quiet for a moment. Then it answers.</p><button class="go" type="button" data-d="d-voice">Open it</button></section>
-<p class="say gl-only" id="elapsed" data-stop>You were in there for <span id="mins">a while</span>. The caller waited 350 milliseconds.</p>
-<section class="cap" id="notes" data-stop><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to replies in under 350 ms</b>Aug 2026</li></ul></section>
+<p class="say gl-only" id="elapsed" data-stop>You were in there for <span id="mins">a while</span>. The model found its first words in under 350 milliseconds.</p>
+<section class="cap" id="notes" data-stop><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to first words in under 350 ms</b>Aug 2026</li></ul></section>
 <section class="cap" id="end" data-stop><h2>That was the line. What are you working on?</h2><a class="go" href="mailto:neerudisaivikas@gmail.com">Email me</a></section>
 </main>
 <nav id="skip" aria-label="Jump to"></nav>
 <dialog id="d-slm" aria-labelledby="t1"><div><h2 id="t1">A language model, built from scratch</h2><p><strong>21M</strong>parameters, tokenizer included</p><div><p>Wrote and trained a GPT-style model in PyTorch, starting from nothing.</p><p>Now I use it to test ways to make small models cheaper: spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
 <dialog id="d-course" aria-labelledby="t2"><div><h2 id="t2">Course builder for an EdTech platform</h2><p><strong>70%</strong>less manual authoring time, roughly</p><div><p>It takes a company's raw documents and makes complete training courses: lessons, slides, quizzes and voiceovers.</p><p>Each client's data stays fully separate.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
 <dialog id="d-res" aria-labelledby="t3"><div><h2 id="t3">Reservoir: fund reconciliation you can audit</h2><p><strong>43 / 43</strong>audit checks passed, on a synthetic quarter of fund data</p><div><p>The AI reads messy fund reports. Plain code does all the math.</p><p>Ask any number where it came from, and it can show you.</p></div><button class="go" type="button">Back to the fall</button></div></dialog>
-<dialog id="d-voice" aria-labelledby="t4"><div><h2 id="t4">Phone agent for a US logistics company</h2><p><strong>2.5 s to 350 ms</strong>the silence before a reply, before and after</p><div><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div><button class="go" type="button">Back to the line</button></div></dialog>
+<dialog id="d-voice" aria-labelledby="t4"><div><h2 id="t4">Phone agent for a US logistics company</h2><p><strong>Under 350 ms</strong>until the model’s first words. The first version left callers with more than 2.5 seconds of silence.</p><div><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div><button class="go" type="button">Back to the line</button></div></dialog>
 <script>{{SCRIPT}}</script>
 </body>
 </html>

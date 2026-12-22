@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Demo from './Demo';
+import Wire from './Wire';
 import useTimers from './useTimers';
 
 const ASK = 'Hi, where’s my order?', REPLY = 'It left the warehouse this morning.';
@@ -11,19 +12,23 @@ const CALLERS = [
 ];
 
 const Silence = () => {
-  const { every, clear } = useTimers(), [run, setRun] = useState(null), [said, setSaid] = useState(0);
+  const { after, every, clear } = useTimers(), [run, setRun] = useState(null), [said, setSaid] = useState(0);
   const call = wait => {
     clear();
-    setRun({ wait, at: 0, done: false });
-    every(ms => {
-      const at = Math.min(ms, wait);
-      setRun({ wait, at, done: ms >= wait });
-      return ms < wait;
+    setRun({ wait, at: 0, phase: 'ask' });
+    // the caller speaks, then nothing, then the first words
+    after(1100, () => {
+      setRun({ wait, at: 0, phase: 'wait' });
+      every(ms => {
+        setRun({ wait, at: Math.min(ms, wait), phase: ms < wait ? 'wait' : 'answer' });
+        return ms < wait;
+      });
     });
+    after(1100 + wait + 2300, () => setRun(r => ({ ...r, phase: 'done' })));
   };
-  const c = CALLERS[said];
+  const c = CALLERS[said], answered = run?.phase === 'answer' || run?.phase === 'done';
   return (
-    <Demo title="Sit through the silence" intro="Ask the same question twice. The first wait is what callers used to get. It runs in real time." note="The call and the orders are made up. The waits are the real before and after, measured to the model’s first words.">
+    <Demo title="Sit through the silence" intro="Ask the same question twice. The first silence is what callers used to get. The second is how long the model now needs for its first words. Both run in real time." note="The call and the orders are made up. The second wait stops at the model’s first words; on a real call, speaking them aloud comes on top.">
       <div className="silence">
         <div className="row">
           <button type="button" className="press" onClick={() => call(2500)}>
@@ -34,12 +39,14 @@ const Silence = () => {
           </button>
         </div>
         <p className="line-said">{run ? `“${ASK}”` : 'Nobody has asked anything yet.'}</p>
-        <div className="gapbar" aria-hidden="true">
-          <span style={{ transform: `scaleX(${run ? run.at / 2500 : 0})` }} />
-        </div>
-        <p className="line-said reply" aria-live="polite">
-          {run && (run.done ? `“${REPLY}”` : <span className="mute">{Math.round(run.at)} ms</span>)}
-          {run?.done && <span className="mute"> after {run.wait === 2500 ? '2.5 seconds' : '350 milliseconds'}</span>}
+        <Wire phase={run?.phase || 'idle'} />
+        <p className="line-said reply">
+          {run?.phase === 'wait' && <span className="mute">{Math.round(run.at)} ms</span>}
+          {answered && `“${REPLY}”`}
+          {answered && <span className="mute"> {run.wait === 2500 ? '2.5 seconds later' : 'first words after 350 milliseconds'}</span>}
+        </p>
+        <p className="sr" aria-live="polite">
+          {answered ? `${REPLY} ${run.wait === 2500 ? 'After 2.5 seconds.' : 'After 350 milliseconds.'}` : ''}
         </p>
       </div>
       <div className="silence second">

@@ -138,7 +138,7 @@ export function createGap(canvas, hooks = {}) {
     if (goal && !still) {
       tween = min(1, tween + dt / tweenTime);
       const e = tween < 0.5 ? 2 * tween * tween : 1 - (-2 * tween + 2) ** 2 / 2;
-      F = fall(here, goal, e, engine.wide, [here.y, goal.y, 1e4, 1e4, 1e4, 1e4], goal.y > here.y ? -0.6 : 0.6);
+      F = fall(here, goal, e, engine.wide, [here.y, goal.y, 1e4, 1e4, 1e4, 1e4], undefined, 0.6);
       F.motes *= 0.7;
       if (tween >= 1) settle();
     }

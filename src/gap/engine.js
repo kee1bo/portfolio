@@ -1,5 +1,5 @@
 import {
-  GRAIN_V, GRAIN_F, LINE_V, LINE_F, MOTE_V, MOTE_F, QUAD_V, VOL_F, DOWN_F, UP_F, DOF_F, COMP_F,
+  GRAIN_V, GRAIN_F, LINE_V, LINE_F, MOTE_V, MOTE_F, QUAD_V, VOL_F, DOWN_F, UP_F, DOF_F, COMP_F, WALL_V, WALL_F,
 } from './shaders.js';
 
 const { min, max, abs, sin, cos, PI, hypot, tan, sqrt, round } = Math;
@@ -58,7 +58,7 @@ export function createEngine(canvas) {
     return p;
   };
   const P = {
-    grain: program(GRAIN_V, GRAIN_F), line: program(LINE_V, LINE_F), mote: program(MOTE_V, MOTE_F),
+    grain: program(GRAIN_V, GRAIN_F), line: program(LINE_V, LINE_F), mote: program(MOTE_V, MOTE_F), wall: program(WALL_V, WALL_F),
     vol: program(QUAD_V, VOL_F), down: program(QUAD_V, DOWN_F), up: program(QUAD_V, UP_F),
     dof: program(QUAD_V, DOF_F), comp: program(QUAD_V, COMP_F),
   };
@@ -184,7 +184,7 @@ export function createEngine(canvas) {
       set(P.grain, {
         uVP: VP, uSM: SM, uCam: cam, uL: L, uC: C, uOff: off, uYA: F.A.y, uYB: F.B.y, uM: F.m, uF: h / 2 / ty, uK: z.k, uFill: z.fill,
         uFog: z.fog, uAmp: max(0.0001, z.amp), uFlow: F.flow, uGrow: F.grow, uT: F.time, uSc: 1.6 * sqrt(1e6 / N), uMax: h * 0.018, uRad: z.rad,
-        uHot: F.hot, uHotC: WARM, uD: F.walls, uHead: [0, cam[1] - 15 * F.up, 0, F.head * 1.5], uUp: F.up, uBias: F.span * 0.0092, uAsp: max(0.62, tx * 1.38),
+        uHot: F.hot, uHotC: WARM, uHead: [0, cam[1] - 15 * F.up, 0, F.head * 0.8], uUp: F.up, uBias: F.span * 0.0092, uAsp: max(0.62, tx * 1.38),
       });
       seti(P.grain, { uA: F.A.k, uB: F.B.k, uS: 3, uPass: 1 });
       bind(3, null);
@@ -199,11 +199,16 @@ export function createEngine(canvas) {
     if (lit) {
       seti(P.grain, { uPass: 0 });
       gl.drawArrays(gl.POINTS, 0, N);
-      if (F.head > 0.01) {
-        seti(P.grain, { uA: 7, uB: 7 });
-        set(P.grain, { uM: 0, uYA: 0 });
-        gl.drawArrays(gl.POINTS, 0, (N * 0.45) | 0);
-      }
+    }
+    if (F.head > 0.01 && F.style) {
+      const cols = N > 5e5 ? 440 : 220;
+      gl.useProgram(P.wall);
+      set(P.wall, {
+        uVP: VP, uOff: off, uCam: cam, uUp: F.up, uCols: cols, uD: F.walls, uFog: 0.012, uSide: F.side, uZ: f,
+        uHead: [F.side[0] * -5, cam[1] + F.lamp * F.up, F.side[1] * -5, F.head * F.glow], uHot: F.hot, uHotC: WARM,
+      });
+      seti(P.wall, { uStyle: F.style });
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (cols + 1) * 2, 420);
     }
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
@@ -211,7 +216,7 @@ export function createEngine(canvas) {
     if (F.motes > 0.01) {
       gl.useProgram(P.mote);
       set(P.mote, { uVP: VP, uCam: cam, uOff: off, uV: F.vy, uI: F.motes, uT: F.time });
-      gl.drawArrays(gl.LINES, 0, N > 5e5 ? 9000 : 4000);
+      gl.drawArrays(gl.LINES, 0, N > 5e5 ? 5000 : 2400);
     }
     if (line && line.i > 0.005) {
       const n = 2600;
@@ -268,7 +273,7 @@ export function createEngine(canvas) {
     seti(P.dof, { uTex: 0 });
     set(P.dof, {
       uAsp: [w / h, 1], uVan: [(dot(vd, X) / vz / tx + off[0]) * 0.5 + 0.5, (dot(vd, Y) / vz / ty + off[1]) * 0.5 + 0.5],
-      uFoc: z.foc, uCoc: 0.17, uMot: F.still ? 0 : speed * 0.11,
+      uFoc: z.foc, uCoc: 0.17, uMot: F.still ? 0 : speed * 0.065,
     });
     into(T.dof.f, T.dof.w, T.dof.h);
     tri();

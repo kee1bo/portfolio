@@ -2,7 +2,7 @@
   "published": [
     {
       "id": "paper-slm-csa2",
-      "title": "Two-Axis SLM Compression: Shannon Conditional-Entropy Input Patching & CSA2 Cross-Layer KV Reuse",
+      "title": "Two-Axis SLM Compression: Shannon Conditional-Entropy Input Patching & Cross-Layer KV Reuse",
       "authors": ["Neerudi Sai Vikas"],
       "venue": "AI Systems & SLM Compression Technical Working Paper",
       "year": 2026,

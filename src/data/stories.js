@@ -258,8 +258,8 @@ export const STORIES = {
       ['The lock is outside the model', 'Who is calling is settled before the model hears a word. Search and tools only accept that caller’s id, so a clever sentence can’t open someone else’s order.'],
     ],
     numbers: [
-      ['2.5 s', 'or more of silence, before'],
-      ['350 ms', 'or less until the model’s first words, at the median. The voice follows right behind.'],
+      ['2.5 s', 'or more of silence on each turn, in the first version'],
+      ['350 ms', 'or less, at the median, until the model’s first words. Speaking them aloud comes on top, so this is not the caller’s whole wait.'],
       ['50 ms', 'or less to look something up'],
       ['40%', 'fewer tokens in a long call'],
     ],

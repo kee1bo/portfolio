@@ -26,6 +26,16 @@ input[type='range']::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border-
 /* silence, memory */
 .line-said { margin-top: 1.7rem; color: var(--snow); font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.25; letter-spacing: -0.022em; min-height: 1.25em; font-variant-numeric: tabular-nums; }
 .line-said .mute { font-size: 0.8em; }
+.wire { display: block; width: 100%; height: clamp(5.5rem, 11vw, 8.5rem); margin-top: 0.6rem; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.silence .reply { margin-top: 0.6rem; }
+.trip { position: relative; margin-top: 2.6rem; padding-top: 0.9rem; border-top: 1.5px solid var(--hair); height: 3.4rem; color: var(--dim); }
+.trip span { position: absolute; transition: color 0.2s; }
+.trip span:nth-of-type(2) { left: 18%; }
+.trip span:nth-of-type(3) { right: 0; }
+.trip span.on { color: var(--snow); }
+.trip span::before { content: ''; position: absolute; left: 0; bottom: calc(100% + 0.9rem - 4px); width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.trip span:nth-of-type(3)::before { left: auto; right: 0; }
+.trip i { position: absolute; top: -5px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 22px 6px rgb(220 235 250 / 0.55); }
 .gapbar { height: 2px; background: var(--hair); margin-top: 1.7rem; }
 .gapbar span { display: block; height: 100%; background: var(--snow); transform-origin: 0 50%; transform: scaleX(0); }
 .second { margin-top: 3.4rem; }
@@ -85,10 +95,8 @@ input[type='range']::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border-
 .clues li + li { margin-top: 0.7rem; }
 .clues b { color: var(--snow); font-weight: 540; }
 
-/* quarters */
-.hist { position: relative; height: clamp(12rem, 26vw, 19rem); display: flex; align-items: flex-end; gap: 2px; border-bottom: 1.5px solid var(--dim); }
-.hist > i { flex: 1; height: 100%; background: #6f7a82; transform-origin: 50% 100%; transition: transform 0.45s var(--out); }
-.hist > i.over { background: var(--snow); }
+.hist { position: relative; border-bottom: 1.5px solid var(--dim); }
+.grains { display: block; width: 100%; height: clamp(13rem, 27vw, 21rem); }
 .hist .limit { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--steel); padding-left: 0.8rem; color: var(--snow); line-height: 1.2; }
 .axis { display: flex; justify-content: space-between; margin: 0.5rem 0 1.8rem; color: var(--dim); font-size: 0.9688rem; }
 
@@ -117,7 +125,7 @@ input[type='range']::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border-
 .heap svg { position: absolute; left: calc(var(--c) * 20% + 5%); top: calc(var(--r) * 31%); width: var(--w); transform: rotate(var(--t)); transition: left 0.9s var(--out), top 0.9s var(--out), transform 0.9s var(--out), opacity 0.3s; }
 .heap.sorted svg { top: calc(var(--r) * 17%); margin-left: calc(var(--r) * 0.7rem); }
 .heap rect { fill: #5c666e; }
-.heap .sheet { fill: #dfe5e9; stroke: #000; stroke-width: 0.8; }
+.heap .sheet { fill: url(#lit); stroke: #000; stroke-width: 0.8; }
 .heap .dimmed { opacity: 0.22; }
 
 /* yard */
@@ -149,3 +157,21 @@ input[type='range']::-moz-range-thumb { width: 1.15rem; height: 1.15rem; border-
   .row { align-items: stretch; }
   .choice { width: 100%; }
 }
+
+/* The same matter as the picture: a fine grain and one light from the upper left, on everything solid. */
+.demo { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 0.56'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.day .stay, .track i { background: var(--grain), linear-gradient(100deg, #fff, #8f9aa2); box-shadow: 0 -14px 50px -14px rgb(214 232 248 / 0.3); }
+.track span { background: var(--grain), #353d44; }
+.statement { background: var(--grain), linear-gradient(118deg, #f4f7f9 25%, #bfc7cc); box-shadow: 26px 30px 60px -20px rgb(200 220 236 / 0.13); }
+.statement ul, .statement li { position: relative; }
+.piece i { background: linear-gradient(#aab4bb, #4a535a); }
+.piece .hot i { background: linear-gradient(#fff, #9aa5ad); box-shadow: 0 0 14px rgb(220 235 250 / 0.35); }
+.price { overflow: visible; filter: drop-shadow(0 0 9px rgb(214 232 248 / 0.28)); }
+.moods .on i b { box-shadow: 0 0 14px rgb(220 235 250 / 0.5); }
+.heap svg { filter: drop-shadow(5px 9px 9px rgb(0 0 0 / 0.75)) drop-shadow(0 0 16px rgb(214 232 248 / 0.07)); }
+.steps .kept { border-image: linear-gradient(90deg, #fff, #7e8991) 1; }
+.steps .working { box-shadow: 0 -16px 26px -22px rgb(220 235 250 / 0.9); }
+.cells .lit { background: linear-gradient(90deg, #100d09, #2a1f12); }
+.cells .lit input { text-shadow: 0 0 20px rgb(255 190 120 / 0.55); }
+.paper mark { text-shadow: 0 0 22px rgb(220 235 250 / 0.45); }
+.ranked .good b { text-shadow: 0 0 22px rgb(220 235 250 / 0.25); }

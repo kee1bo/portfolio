@@ -3,15 +3,17 @@ import Demo from './Demo';
 import useTimers from './useTimers';
 
 const Behind = () => {
-  const { every, after, clear } = useTimers(), cached = useRef(0), calls = useRef(3), [log, setLog] = useState([]), [wait, setWait] = useState(null);
+  const { every, after, clear } = useTimers(), cached = useRef(0), calls = useRef(3), [log, setLog] = useState([]), [wait, setWait] = useState(null), [near, setNear] = useState(false);
   const ask = remember => {
     clear();
     calls.current++;
     const have = remember && cached.current;
+    setNear(!!have);
     if (have) {
       setWait(null);
       setLog(l => [{ id: calls.current, ms: 2, text: `${have} calls this week` }, ...l].slice(0, 4));
       after(720, () => {
+        setNear(false);
         cached.current = calls.current;
       });
       return;
@@ -35,8 +37,11 @@ const Behind = () => {
           Ask the memory first
         </button>
       </div>
-      <div className="gapbar" aria-hidden="true">
-        <span style={{ transform: `scaleX(${wait === null ? 0 : wait / 720})` }} />
+      <div className="trip" aria-hidden="true">
+        <i style={{ left: `${wait === null ? 0 : (1 - Math.abs((wait / 720) * 2 - 1)) * 100}%`, opacity: wait === null ? 0 : 1 }} />
+        <span>You</span>
+        <span className={near ? 'on' : ''}>Memory</span>
+        <span className={wait === null ? '' : 'on'}>Database</span>
       </div>
       <ol className="answers" aria-live="polite">
         {log.length === 0 && <li className="mute">{wait === null ? 'No questions yet.' : 'Waiting.'}</li>}

@@ -113,10 +113,10 @@ export const DEPLOYMENT_REGISTRY: Record<string, DeploymentEntry> = {
     redirectPath: '/go/slm-csa2',
     tier: 'TIER_1_FLAGSHIP',
     title:
-      'First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + CSA2)',
+      'First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + KV-Cache Reuse)',
     status: 'REPO_CHECKPOINT',
     badgeLabel: 'CHECKPOINTED_REPO_AND_DEMO',
-    badgeSubtext: '21M BPE Baseline Shipped • CSA2 + Entropy R&D',
+    badgeSubtext: '21M BPE Baseline Shipped • KV Reuse + Entropy R&D',
     liveDemoUrl: '', // Populate with FastAPI inference container URL (e.g., https://slm.saivikas.work)
     githubUrl: 'https://github.com/kee1bo',
     caseStudyPath: '/projects/first-principles-slm-compression',

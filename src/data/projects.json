@@ -214,7 +214,7 @@
       "isLive": true,
       "plainTitle": "Phone agent for a US logistics company",
       "plainMeta": "Client work · 2026",
-      "plainSummary": "Answers live customer calls about orders and warehouse status. Replies start in under 350 ms, and callers can only ever reach their own data.",
+      "plainSummary": "Answers live customer calls about orders and warehouse status. The model’s first words come in under 350 ms, and callers can only ever reach their own data.",
       "pinned": true
     },
     {
@@ -431,7 +431,7 @@
       "slug": "first-principles-slm-compression",
       "tier": "TIER_1_FLAGSHIP",
       "domainCategory": "Foundational LLM & Compression R&D",
-      "title": "First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + CSA2)",
+      "title": "First-Principles 21M PyTorch Transformer & SLM Compression R&D (BPE vs. Entropy Patching + KV-Cache Reuse)",
       "redirectRoute": "/go/slm-csa2",
       "deploymentBadge": "CHECKPOINTED_REPO_AND_DEMO",
       "deploymentStatus": "REPO_CHECKPOINT",
@@ -444,12 +444,12 @@
         "RoPE",
         "KV-Cache",
         "Shannon Entropy Patching",
-        "CSA2 Compression",
+        "Cross-Layer KV Sharing",
         "FastAPI",
         "Docker"
       ],
-      "description": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse (CSA2).",
-      "oneLineHook": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse (CSA2).",
+      "description": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse.",
+      "oneLineHook": "Autoregressive GPT-style decoder trained from scratch in PyTorch (21M BPE checkpoint shipped), serving as a controlled testbed for two-axis compression toward a 100M–150M agentic SLM: Shannon conditional-entropy input patching and cross-layer KV-cache reuse.",
       "baselineProblem": "Standard autoregressive Transformers waste FLOPs on predictable subword sequences due to static frequency-based BPE merges while suffering from linear HBM KV-cache bottlenecks on long multi-turn agent trajectories.",
       "metrics": "21M BPE baseline checkpoint shipped • O(1) tuple-hashed BPE merges • Two-axis compression toward 100M–150M agentic SLM",
       "keyMetrics": [
@@ -469,7 +469,7 @@
           "detail": "Dynamic byte patching via conditional entropy"
         },
         {
-          "value": "CSA2",
+          "value": "KV sharing",
           "label": "Axis 2: KV Compression",
           "detail": "Full / Reindex / Reuse cross-layer KV sharing"
         }
@@ -486,43 +486,12 @@
           "detail": "Investigating dynamic byte/character patching guided by local Shannon conditional entropy H(X_t | X_{<t}) (inspired by Byte Latent Transformer) so model compute scales dynamically with information surprise rather than fixed frequency merges."
         },
         {
-          "title": "Active Axis 2 — Inference Memory (Cross-Layer KV & Sparse Index Reuse via CSA2)",
+          "title": "Active Axis 2 — Inference Memory (Cross-Layer KV & Sparse Index Reuse)",
           "tag": "KV_CACHE_COMPRESSION",
-          "detail": "Evaluating downscaled variants of DeepSeek-V4.1-Flash's Compressed Sparse Attention 2 (CSA2) across Full, Reindex, and Reuse layer modes plus teacher-student knowledge distillation to minimize per-token HBM KV footprint on long agent trajectories."
+          "detail": "Evaluating downscaled variants of cross-layer KV-cache sharing across Full, Reindex, and Reuse layer modes plus teacher-student knowledge distillation to minimize per-token HBM KV footprint on long agent trajectories."
         }
       ],
-      "architectureDiagram": "┌──────────────────────────────────────────────────────────────────────────────┐\n│ AXIS 1: INPUT REPRESENTATION (Static BPE vs. Shannon Entropy Patching)       │\n│                                                                              │\n│  • Shipped Baseline: Custom BPE Tokenizer (O(1) Tuple-Hashed Merge Table)    │\n│  • Active R&D: Local Entropy Model P(x_t | x_{<t})                           │\n│    Patch Boundary Triggered when H(X_t | X_{<t}) > τ_entropy (Surprise Gate) │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       │ Embeddings + Rotary Pos (RoPE θ_i)\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ AXIS 2: DECODER STACK & CSA2 CROSS-LAYER KV-CACHE COMPRESSION                │\n│                                                                              │\n│  ┌────────────────────────────────────────────────────────────────────────┐  │\n│  │ Layer l_0 [FULL MODE]:    Compute Latent KV + Top-k Sparse Indices I_0 │  │\n│  └───────────────────────────────────┬────────────────────────────────────┘  │\n│                                      ├──► Share Compressed KV + Reindex      │\n│  ┌───────────────────────────────────▼────────────────────────────────────┐  │\n│  │ Layer l_1 [REINDEX MODE]: Reuse Parent KV Cache • Recompute Sparse I_1 │  │\n│  └───────────────────────────────────┬────────────────────────────────────┘  │\n│                                      ├──► Zero New KV Allocation + Reuse I_1 │\n│  ┌───────────────────────────────────▼────────────────────────────────────┐  │\n│  │ Layer l_2 [REUSE MODE]:   Reuse Both Parent KV Cache & Sparse Indices  │  │\n│  └────────────────────────────────────────────────────────────────────────┘  │\n└──────────────────────────────────────┬───────────────────────────────────────┘\n                                       ▼\n┌──────────────────────────────────────────────────────────────────────────────┐\n│ FastAPI AUTOREGRESSIVE INFERENCE SERVER (KV-Cached Streaming Generation)     │\n└──────────────────────────────────────────────────────────────────────────────┘",
-      "unitEconomics": "By replacing uniform subword allocation with entropy-triggered byte patches and sharing latent KV representations across Full/Reindex/Reuse layer blocks (CSA2), target 100M–150M agentic SLMs can fit multi-turn tool trajectories in edge/single-GPU HBM with >60% lower KV memory footprint.",
-      "sandboxTrace": [
-        {
-          "step": "01",
-          "stage": "BPE_VS_ENTROPY_SEGMENT",
-          "latency": "1.8ms",
-          "status": "PATCHED",
-          "log": "Input sequence: 64 bytes → BPE emitted 19 tokens; Shannon Entropy H(X_t|X_<t) > 1.85 bits emitted 11 dynamic patches (-42% steps)."
-        },
-        {
-          "step": "02",
-          "stage": "ROPE_MHA_FORWARD",
-          "latency": "6.2ms",
-          "status": "COMPUTED",
-          "log": "Applied complex-plane RoPE rotation (d_model=512, n_heads=8) across causal attention mask."
-        },
-        {
-          "step": "03",
-          "stage": "CSA2_KV_REUSE_BLOCK",
-          "latency": "3.1ms",
-          "status": "COMPRESSED",
-          "log": "Layers [0,4,8]=FULL, [1,5,9]=REINDEX, [2,3,6,7,10,11]=REUSE → HBM KV allocation reduced by 66.7% across 12 layers."
-        },
-        {
-          "step": "04",
-          "stage": "FASTAPI_STREAM_DECODE",
-          "latency": "14.2ms/tok",
-          "status": "CHECKPOINT_21M",
-          "log": "21M PyTorch checkpoint streamed 128 completion tokens via FastAPI SSE endpoint."
-        }
-      ],
+      "unitEconomics": "By replacing uniform subword allocation with entropy-triggered byte patches and sharing latent KV representations across Full/Reindex/Reuse layer blocks, target 100M–150M agentic SLMs can fit multi-turn tool trajectories in edge/single-GPU HBM with >60% lower KV memory footprint.",
       "citations": [
         {
           "authors": "Sennrich et al.",
@@ -547,12 +516,6 @@
           "title": "DeepSeek-V2: Multi-Head Latent Attention (MLA)",
           "venue": "arXiv:2405.04434",
           "url": "https://arxiv.org/abs/2405.04434"
-        },
-        {
-          "authors": "DeepSeek-AI",
-          "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (CSA2)",
-          "venue": "arXiv:2609.19969",
-          "url": "https://arxiv.org/abs/2609.19969"
         }
       ],
       "featured": true,

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import profile from '../data/profile.json';
-import { essays, monthYear } from '../data/moments';
+import { essays, projects, monthYear } from '../data/moments';
 import { useGap, listen, release } from '../gap/stage';
 import { STOPS, LENGTH, AT, clockAt, middle } from '../gap/places';
 import { spokenTime } from '../gap/time';
@@ -71,6 +71,15 @@ const HomePage = () => {
         <span className="gl-only">Scroll to go into the pause</span>
       </p>
       <p className="intro">{`${profile.headline} ${profile.tagline}`}</p>
+      <nav className={cls('straight gl-only', 'ask')} aria-label="Go straight to a project">
+        <span>Or go straight to </span>
+        {projects.map((p, i) => (
+          <span key={p.slug}>
+            <Link to={`/projects/${p.slug}`}>{p.short}</Link>
+            {i < projects.length - 1 ? ', ' : ''}
+          </span>
+        ))}
+      </nav>
       <p className={cls('say one gl-only', 'one')} data-stop>
         One millisecond later.
       </p>
@@ -126,7 +135,7 @@ const HomePage = () => {
         </Link>
       </section>
       <p className={cls('say elapsed gl-only', 'elapsed')} data-stop>
-        You were in there for {time}. The caller waited 350 milliseconds.
+        You were in there for {time}. The model found its first words in under 350 milliseconds.
       </p>
       <section className={cls('cap', 'notes')} id="writing" data-stop>
         <h2>Things I wrote down</h2>

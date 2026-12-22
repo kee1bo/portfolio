@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Look closer</title>
+<meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900}
+:root{--x:max(6vw,1.5rem);--w:#f0ebe0;--s:#c4beb6;--r:#ff4a55}
+*{box-sizing:border-box}html{background:#020202;color:var(--s);font:400 1.0625rem/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;scrollbar-width:none}
+body{margin:0}body::-webkit-scrollbar{display:none}canvas{position:fixed;inset:0;width:100%;height:100%}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}h1,h2,b{color:var(--w)}a{color:var(--w)}
+header{position:fixed;z-index:3;top:0;left:0;right:0;padding:1.5rem var(--x);display:flex;justify-content:flex-end;gap:1.6rem;font-size:.97rem}
+header a{text-decoration:none;text-shadow:0 0 12px #000,0 0 4px #000}header a:hover{text-decoration:underline;text-underline-offset:.25em}
+.w{position:fixed;z-index:2;left:var(--x);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;text-shadow:0 0 18px rgb(0 0 0/.9)}
+.w.on{opacity:1;visibility:visible;transition:opacity .9s .1s}
+.cap{top:50%;transform:translateY(-50%);width:min(24rem,33vw)}
+.cap h1,.cap h2{font-size:clamp(1.8rem,3.1vw,3.2rem);font-weight:560;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.cap p,.cap ul{margin-top:1rem}.cap li+li{margin-top:.8rem}.cap b{display:block;font-weight:540}
+.go{display:inline-block;margin:1.2rem 1.4rem 0 0;padding:.4rem 0 .25rem;font-weight:540;text-decoration:none;border-bottom:1.5px solid var(--r)}.go:hover{border-color:var(--w)}
+.say{right:var(--x);text-align:center;color:var(--w);font-size:clamp(1.8rem,4vw,4.2rem);font-weight:520;line-height:1.08;letter-spacing:-.036em;text-wrap:balance}
+.low{bottom:11vh}.mid{top:50%;transform:translateY(-50%)}
+.hint{bottom:1.6rem;font-size:.95rem}
+@media(max-aspect-ratio:1/1){.cap{top:auto;bottom:9vh;transform:none;width:auto;right:var(--x)}.low{bottom:16vh}}
+.flat canvas,.flat .hint{display:none}.flat .w{position:static;opacity:1;visibility:visible;transform:none;width:auto;max-width:44rem;margin:5rem var(--x);text-align:left}
+@media(max-aspect-ratio:1/1){[data-id=check]{top:70%}}
+</style></head><body>
+<canvas aria-hidden="true"></canvas>
+<header><a href="https://saivikas.work/projects">Projects</a><a href="#writing" data-to="notes">Writing</a><a href="#contact" data-to="end">Contact</a></header>
+<main>
+<section class="w cap" data-id="eye"><h1>Neerudi Sai Vikas</h1><p>I build AI systems.</p><p>Look closer.</p></section>
+<p class="w say low" data-id="moon">Follow the crow.</p>
+<section class="w cap" data-id="p0"><h2>A language model, built from scratch</h2><p>It starts as noise and learns to find the pattern.</p><a class="go" href="https://saivikas.work/projects/first-principles-slm-compression">Open it</a></section>
+<section class="w cap" data-id="p1"><h2>Course builder for an EdTech platform</h2><p>Turns raw documents into lessons, one step at a time.</p><a class="go" href="https://saivikas.work/projects/autonomous-course-engine">Open it</a></section>
+<section class="w cap" data-id="p2"><h2>Reservoir: fund reconciliation you can audit</h2><p>Every number leads down to the exact cell it came from.</p><a class="go" href="https://saivikas.work/projects/reservoir-evergreen-analytics">Open it</a></section>
+<section class="w cap" data-id="p3"><h2>Phone agent for a US logistics company</h2><p>A caller asks. The line goes quiet for a moment. Then it answers.</p><a class="go" href="https://saivikas.work/projects/realtime-voice-cx-agent">Open it</a></section>
+<p class="w say mid" data-id="wrong">What if none of this is true?</p>
+<p class="w say mid" data-id="sure">A model that is wrong sounds exactly as sure as one that is right.</p>
+<p class="w say mid" data-id="check">So I build the part that checks.</p>
+<section class="w cap" data-id="me"><h2>Who built this</h2><ul><li><b>TechRAQ</b>Backend &amp; AI Systems Engineer, Apr 2026 to now</li><li><b>Independent work</b>AI systems and applied ML, Jul 2022 to Apr 2026</li><li><b>IIT Indore</b>Computer Science &amp; Engineering, 2022</li></ul><a class="go" href="https://saivikas.work/assets/resume.pdf">Read my resume</a></section>
+<section class="w cap" data-id="notes"><h2>Things I wrote down</h2><ul><li><a href="https://saivikas.work/blog/shannon-entropy-patching-and-csa2-kv-compression">Two ways to make small language models cheaper</a></li><li><a href="https://saivikas.work/blog/bitemporal-financial-reconciliation-neuro-symbolic-agents">Let the model read. Let code do the math.</a></li><li><a href="https://saivikas.work/blog/sub-350ms-cascaded-telephony-rag-zero-trust-authz">From 2.5 seconds of silence to first words in under 350 ms</a></li></ul></section>
+<section class="w cap" data-id="end"><h2>You can look away now.</h2><p>Or tell me what you are working on.</p><a class="go" href="https://saivikas.work/#contact">Contact me</a><a class="go" href="https://saivikas.work/projects">All projects</a></section>
+<p class="w hint" data-id="eye">Scroll to go in</p>
+</main><script type="module" src="main.js"></script></body></html>

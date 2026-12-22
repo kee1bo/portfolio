@@ -1,9 +1,9 @@
 {
   "name": "Neerudi Sai Vikas",
   "title": "Applied AI Engineer",
-  "headline": "I turn ambiguous problems into AI systems with real impact.",
-  "tagline": "I work directly with clients, from the first conversation to production: voice agents, document and search tools, and financial systems where every number has to be right.",
-  "bio": "Applied AI engineer from IIT Indore. I build voice agents, document and search tools, and financial systems, usually working directly with the client from first call to production.",
+  "headline": "I build AI systems, and I like the ones you can question.",
+  "tagline": "Voice agents, document and search tools, and financial systems where every number has to be right.",
+  "bio": "Backend and AI systems engineer from IIT Indore. I build voice agents, document and search tools, and financial systems, and I usually work directly with the people who will use them.",
   "currentRole": "Backend & AI Systems Engineer at TechRAQ",
   "affiliation": "TechRAQ • IIT Indore CSE '22",
   "location": "Hyderabad, India · Open to remote and relocation",
@@ -124,8 +124,8 @@
       "location": "Hyderabad, India",
       "badge": "CURRENT • FULL-TIME PRODUCT & FDE",
       "highlights": [
-        "Backend and AI systems architect for an enterprise multi-tenant EdTech SaaS platform, translating executive and client requirements into asynchronous FastAPI microservices, logical tenant isolation, and bounded LLM validation graphs.",
-        "Forward-Deployed AI Engineer for US-based logistics and enterprise clients, shipping real-time cascaded telephony CX agents (Twilio/Vapi/Deepgram + Qdrant), computer-vision automated billing MVPs, and document forensics pipelines."
+        "I design and build the backend and AI side of a course-building platform used by many companies, with each company's data kept separate.",
+        "For US logistics clients, I build phone agents that answer live calls, camera-based billing for truck parking, and checks for tampered documents."
       ],
       "technologies": [
         "Python",
@@ -148,8 +148,8 @@
       "location": "Hyderabad / Remote (US & Enterprise Clients)",
       "badge": "0-TO-1 PRODUCTION AI & ML RESEARCH",
       "highlights": [
-        "Architected and delivered 15+ end-to-end production AI systems across enterprise hybrid RAG (Qdrant HNSW + BM25), institutional evergreen-fund & private-credit analytical engines (Reservoir, Altium, Cairn), unsupervised document layout clustering, and multi-provider LLM gateways (Claude, OpenAI, Mistral, DeepSeek) with 99.9% availability.",
-        "Engineered first-principles PyTorch Transformer checkpoints (21M BPE baseline with Shannon conditional-entropy patching & CSA2 KV-cache compression R&D) and hierarchical reinforcement learning (HMM + PPO) quantitative engines over TimescaleDB."
+        "Built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds.",
+        "Trained a 21M-parameter language model from scratch in PyTorch, and researched trading agents that adapt to the market."
       ],
       "technologies": [
         "PyTorch",
@@ -163,7 +163,7 @@
         "BPE / RoPE / CSA2",
         "Docker"
       ],
-      "summary": "Built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds. Trained small language models from scratch on the side."
+      "summary": "Built AI systems for clients end to end, and trained small language models from scratch on the side."
     }
   ],
   "education": [

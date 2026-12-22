@@ -1,15 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource-variable/geist';
-import '@fontsource-variable/jetbrains-mono';
-import './styles/variables.css';
-import './styles/global.css';
-import './styles/theme.css';
+import './site.css';
+import './hands/hands.css';
 import App from './App.jsx';
+
+window.__started = true;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const container = document.getElementById('root');
 const app = (

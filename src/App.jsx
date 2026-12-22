@@ -1,43 +1,37 @@
-import { Routes, Route } from 'react-router-dom';
-import { SeasonProvider } from './context/SeasonContext';
-import Navigation from './components/common/Navigation/Navigation';
-import Footer from './components/common/Footer/Footer';
-import HomePage from './components/pages/HomePage';
-import AllProjectsPage from './components/pages/AllProjectsPage';
-import ProjectCaseStudyPage from './components/pages/ProjectCaseStudyPage';
-import DeploymentRedirectPage from './components/pages/DeploymentRedirectPage';
-import BlogPostPage from './components/pages/BlogPostPage';
-import NotFound from './components/pages/NotFound';
-import PageMeta from './components/common/PageMeta/PageMeta';
-import configData from './data/config.json';
-import profileData from './data/profile.json';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import HallProvider from './hall/HallProvider';
+import Arrive from './parts/Arrive';
+import Footer from './parts/Footer';
+import Nav from './parts/Nav';
+import PageMeta from './parts/PageMeta';
+import ArticlePage from './pages/ArticlePage';
+import GoPage from './pages/GoPage';
+import Landing from './pages/Landing';
+import NotFound from './pages/NotFound';
+import ProjectPage from './pages/ProjectPage';
+import ProjectsPage from './pages/ProjectsPage';
 
-function App() {
+const App = () => {
+  const { pathname } = useLocation();
+
   return (
-    <SeasonProvider>
+    <HallProvider>
       <PageMeta />
-      <Navigation sections={configData.sections} />
+      <Nav />
       <main>
-        <div
-          id="scroll-sentinel"
-          aria-hidden="true"
-          style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 24, pointerEvents: 'none' }}
-        />
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<AllProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
-          <Route
-            path="/go/:redirectSlug"
-            element={<DeploymentRedirectPage />}
-          />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/go/:redirectSlug" element={<GoPage />} />
+          <Route path="/blog/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer social={profileData.social} />
-    </SeasonProvider>
+      {pathname !== '/' && <Footer />}
+      <Arrive />
+    </HallProvider>
   );
-}
+};
 
 export default App;

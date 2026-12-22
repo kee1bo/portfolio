@@ -1,18 +1,13 @@
 import profile from '../data/profile.json';
 import config from '../data/config.json';
-import projectsData from '../data/projects.json';
-import blogData from '../data/blog.json';
+import { projects, posts } from '../data/words';
 
 export const SITE_URL = 'https://saivikas.work';
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.png`;
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const allProjects = [
-  ...(projectsData.featured || []),
-  ...(projectsData.tier2Builds || []),
-];
-export const posts = blogData.posts;
+export { projects as allProjects, posts };
 
 const suffix = title => `${title} · ${profile.name}`;
 
@@ -59,7 +54,7 @@ const graph = nodes => ({ '@context': 'https://schema.org', '@graph': nodes });
 export const listRoutes = () => [
   '/',
   '/projects',
-  ...allProjects.map(p => `/projects/${p.slug}`),
+  ...projects.map(p => `/projects/${p.slug}`),
   ...posts.map(p => `/blog/${p.slug}`),
 ];
 
@@ -96,7 +91,7 @@ export const getPageMeta = pathname => {
     return {
       path,
       title: suffix('Projects'),
-      description: `AI systems built by ${profile.name}, for clients and as independent work: voice agents, document and search tools, financial systems and model research.`,
+      description: `Things ${profile.name} has built, for clients and independently: voice agents, document and search tools, financial systems and model research.`,
       type: 'website',
       jsonLd: graph([
         personRef,
@@ -107,11 +102,11 @@ export const getPageMeta = pathname => {
           author: { '@id': PERSON_ID },
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: allProjects.map((p, i) => ({
+            itemListElement: projects.map((p, i) => ({
               '@type': 'ListItem',
               position: i + 1,
               url: `${SITE_URL}/projects/${p.slug}`,
-              name: p.plainTitle,
+              name: p.title,
             })),
           },
         },
@@ -124,30 +119,29 @@ export const getPageMeta = pathname => {
   }
 
   const projectMatch = path.match(/^\/projects\/([^/]+)$/);
-  const project = projectMatch && allProjects.find(p => p.slug === projectMatch[1]);
+  const project = projectMatch && projects.find(p => p.slug === projectMatch[1]);
   if (project) {
     return {
       path,
-      title: suffix(project.plainTitle),
-      description: project.plainSummary,
+      title: suffix(project.title),
+      description: project.summary,
       type: 'article',
       jsonLd: graph([
         personRef,
         {
           '@type': 'CreativeWork',
           url: `${SITE_URL}${path}`,
-          name: project.plainTitle,
-          alternateName: project.title,
-          description: project.plainSummary,
-          abstract: project.description,
+          name: project.title,
+          description: project.summary,
+          abstract: project.lead.join(' '),
           creator: { '@id': PERSON_ID },
-          keywords: (project.techStack || []).join(', '),
+          keywords: project.tools.join(', '),
           isPartOf: { '@id': WEBSITE_ID },
         },
         breadcrumbs([
           ['Home', '/'],
           ['Projects', '/projects'],
-          [project.plainTitle, path],
+          [project.title, path],
         ]),
       ]),
     };
@@ -159,7 +153,7 @@ export const getPageMeta = pathname => {
     return {
       path,
       title: suffix(post.title),
-      description: post.abstract,
+      description: post.line,
       type: 'article',
       jsonLd: graph([
         personRef,
@@ -167,10 +161,10 @@ export const getPageMeta = pathname => {
           '@type': 'BlogPosting',
           url: `${SITE_URL}${path}`,
           headline: post.title,
-          description: post.abstract,
+          description: post.line,
           datePublished: post.date,
           author: { '@id': PERSON_ID },
-          keywords: post.categories.join(', '),
+          keywords: post.keywords.join(', '),
           isPartOf: { '@id': WEBSITE_ID },
         },
         breadcrumbs([

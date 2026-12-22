@@ -93,9 +93,11 @@ export const createRenderer = canvas => {
 
   const programs = new Map();
   const programFor = keys => {
-    const id = keys.join();
-    if (!programs.has(id)) programs.set(id, compile(fragmentFor(keys)));
-    return programs.get(id);
+    // anything already compiled that can show these will do
+    for (const [known, program] of programs) if (keys.every(k => known.includes(k))) return program;
+    const program = compile(fragmentFor(keys));
+    programs.set(keys, program);
+    return program;
   };
   const post = compile(postSource.trim());
   gl.bindVertexArray(gl.createVertexArray());

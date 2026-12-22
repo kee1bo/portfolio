@@ -17,6 +17,11 @@ const norm = a => {
   const l = hypot(...a) || 1;
   return a.map(v => v / l);
 };
+// Springs run in small steps, so a slow frame never turns into slow motion.
+const steps = (dt, move) => {
+  const n = Math.ceil(dt / 0.02);
+  for (let i = 0; i < n; i++) move(dt / n);
+};
 const basis = d => {
   const right = norm(cross([0, 1, 0], d));
   return [right, cross(d, right)];
@@ -124,8 +129,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     if (calm) open = goal;
     else {
       const k = opening?.through ? 20 : 26;
-      openSpeed += ((goal - open) * k - openSpeed * 9.6) * dt;
-      open = clamp(open + openSpeed * dt);
+      steps(dt, h => {
+        openSpeed += ((goal - open) * k - openSpeed * 9.6) * h;
+        open = clamp(open + openSpeed * h);
+      });
     }
     if (opening?.through && open > 0.93 && opening.done) {
       const { done } = opening;
@@ -162,8 +169,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       lampSpeed = [0, 0, 0];
       trail = [];
     } else {
-      lampSpeed = lampSpeed.map((s, k) => s + ((want[k] - lamp[k]) * 70 - s * 14) * dt);
-      lamp = add(lamp, lampSpeed, dt);
+      steps(dt, h => {
+        lampSpeed = lampSpeed.map((s, k) => s + ((want[k] - lamp[k]) * 70 - s * 14) * h);
+        lamp = add(lamp, lampSpeed, h);
+      });
     }
     const past = trail.find(p => now - p.t <= 500) || { lamp, pos: v.pos };
     trail.push({ t: now, lamp: lamp.slice(), pos: v.pos.slice() });
@@ -171,6 +180,16 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     return { uv, past };
   };
 
+  // Under the words the lamp sinks to an ember, so it never sits behind text.
+  let ember = 1;
+  const settleEmber = (v, asp, side, amount, dt) => {
+    const [x, y] = lampUv(v).map((c, k) => c + v.sh[k]);
+    const under = side
+      ? asp > 1 ? smooth(0.02, -0.22, (x * -side) / asp) : smooth(-0.12, -0.32, y)
+      : 1 - smooth(0.24, 0.42, hypot(x, y));
+    ember = lerp(ember, 1 - 0.95 * under * amount, calm ? 1 : 1 - exp(-dt * 7));
+    return ember;
+  };
   const lampUv = v => {
     const l = sub(lamp, v.pos);
     const z = dot(l, v.d) / v.foc;
@@ -188,7 +207,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
   const base = v => ({
     uRo: v.pos, uF: v.d, uR: v.r, uU: v.up, uFoc: v.foc, uShift: v.sh, uT: T,
     uLamp: lamp, uRoLag: v.pos, uLampLag: lamp, uLampAhead: lamp, uAheadI: 0, uRed: [0, -20, 0],
-    uGaze: gaze, uLampUV: lampUv(v), uZE: HALL_END, uLit: 0, uPup: 1, uLid: 0, uZoom: 1, uReveal: 20, uEye: 0, uGlass: 1, uDeep: 0,
+    uGaze: gaze, uLampUV: lampUv(v), uZE: HALL_END, uLit: 0, uPup: 1, uLid: 0, uZoom: 1, uReveal: 20, uEye: 0, uGlass: 1, uDeep: 0, uEmber: ember,
     uSpillP: [0, -9, 0], uSpillN: [0, 1, 0], uSpillC: [0, 0, 0], uSide: 1, uSideAmt: 0, uB: 5,
   });
   const spill = (m, k) => ({ uSpillP: add(m.c, m.n, 0.25), uSpillN: m.n, uSpillC: [0.9 * k, 0.96 * k, k] });
@@ -211,8 +230,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       }
     } else {
       const k = 5.2;
-      speed = clamp(speed + ((goal - u) * k * k - speed * 2 * k) * dt, -1.7, 1.7);
-      u = clamp(u + speed * dt, 0, STOPS.length - 1);
+      steps(dt, h => {
+        speed = clamp(speed + ((goal - u) * k * k - speed * 2 * k) * h, -1.7, 1.7);
+        u = clamp(u + speed * h, 0, STOPS.length - 1);
+      });
       veil = min(1, veil + dt * 2);
     }
     moveOpen(dt);
@@ -227,6 +248,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     [v.r, v.up] = basis(v.d);
     const { uv, past } = moveLamp(v, stop.lamp, lerp(stop.deep || (stop.m && stop.side ? 2.15 : 3.2), 5, p.walk || 0), asp, dt, now);
     view = v;
+    settleEmber(v, asp, stop.side, smooth(0.5, 0.04, off) * (1 - open), dt);
 
     const lit = u > at.eye + 0.5 ? 1 : 0;
     let light = lerp(p.a.li, p.b.li, smooth(0.25, 0.85, p.f)) * 2.6 * (1 - open * 0.92);
@@ -235,6 +257,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       const flicker = out > 0.05 && out < 0.95 ? 0.55 + 0.45 * sin(T * 47) * sin(T * 31) : 1;
       light = lerp(2.6, 0, out) * flicker;
     }
+    light *= ember;
 
     // the lamp that has already gone on without you
     leaving = abs(u - at.ahead) < 0.2 ? leaving + dt : max(0, leaving - dt * 6);
@@ -316,7 +339,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
   /* ---------- one mirror, for the pages ---------- */
   const page = (now, dt) => {
     const gonePast = clamp(scene.progress ? scene.progress() : 0, 0, 1.2);
-    const opacity = 1 - smooth(0.3, 0.92, gonePast);
+    const opacity = 1 - (aspect() > 1 ? smooth(0.3, 0.88, gonePast) : smooth(0.08, 0.5, gonePast));
     veil = min(1, veil + dt * 2.2);
     canvas.style.opacity = opacity * veil;
     if (opacity <= 0) return;
@@ -330,17 +353,18 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     const wide = asp > 1;
     const empty = shown === 'void';
     const m = { ...PAGE_MIRROR, k: empty ? 6 : kindOf(shown) };
-    const { size = 0.74, shift = 0.42, rise = 0, phoneSize = 0.9, phoneRise = 0.42 } = scene.frame || {};
+    const { size = 0.74, shift = 0.42, rise = 0, phoneSize = 0.9, phoneRise = 0.4 } = scene.frame || {};
     const at_ = add(m.c, [0, -0.06, 0]);
     let v = {
       pos: add(at_, m.n, 4.5),
       d: [1, 0, 0],
       foc: ((wide ? size * min(1, asp / 1.5) : min(0.56, asp * phoneSize)) * 4.5) / m.r,
-      sh: wide ? [asp * shift, rise + gonePast * 1.05] : [0, phoneRise + gonePast * 1.1],
+      sh: wide ? [asp * shift, rise + gonePast * 2] : [0, phoneRise + gonePast * 2],
     };
     v = approach(breathe(v), m, asp, true);
     [v.r, v.up] = basis(v.d);
     moveLamp(v, wide ? [0.12, 0.6] : [-0.55, 0.62], 2.15, asp, dt, now);
+    settleEmber(v, asp, -1, (wide ? 1 : 0) * (1 - open), dt);
     view = { ...v, mirror: m };
 
     const time = calm ? (STILL[shown] ?? 5) : T;
@@ -349,10 +373,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
       ...spill(m, 0.42 * glass),
       ...pack([m]),
       uPT: time,
-      uLampI: (empty ? 3 : 1.9) * (1 - open),
+      uLampI: (empty ? 3 : 1.9) * (1 - open) * (0.35 + 0.65 * ember),
       uGlass: glass,
       uSide: 1,
-      uSideAmt: wide ? 1 - open : 0,
+      uSideAmt: 1 - open,
       uB: 4,
     }, quality);
   };
@@ -383,7 +407,7 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     let ms = now - then;
     then = now;
     if (ms > 250 || ms <= 0) ms = 16;
-    const dt = min(0.04, ms / 1000);
+    const dt = min(0.12, ms / 1000);
     if (!calm) T += dt;
     adapt(ms);
     if (calm) {
@@ -459,9 +483,10 @@ export const createEngine = (canvas, { calm = false } = {}) => {
         canvas.style.opacity = 0;
         return;
       }
-      if (next.type !== before?.type || next.type === 'journey') {
-        lamp = null;
+      const browsing = next.keys && next.keys === before?.keys;
+      if (!browsing) {
         const arriving = open > 0.9 && next.type === 'page';
+        lamp = null;
         if (!arriving) {
           veil = 0;
           open = openSpeed = 0;
@@ -478,13 +503,19 @@ export const createEngine = (canvas, { calm = false } = {}) => {
     },
     /** Step into the mirror in front of you. */
     enter(through = true) {
-      if (calm && through) return Promise.resolve();
+      const outOfSight = !scene || (scene.progress?.() ?? 0) > 0.4;
+      if (through && (calm || lost || document.hidden || outOfSight)) return Promise.resolve();
       return new Promise(done => {
         opening = { through, done };
       });
     },
     leave() { opening = null; },
     jump() { jumping = true; },
+    /** The project whose mirror you are standing at, if any. */
+    get facing() {
+      const stop = STOPS[round(u)];
+      return abs(u - round(u)) < 0.085 && stop.project ? stop.id : null;
+    },
     /** Is this point on the glass of the mirror we have stopped at? */
     onGlass(x, y) {
       if (!view || !scene || open > 0.05) return false;

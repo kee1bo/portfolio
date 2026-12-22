@@ -5,7 +5,7 @@ out vec4 O;
 #define NM 9
 uniform vec2 uRes, uShift, uGaze, uLampUV;
 uniform vec3 uRo, uF, uR, uU, uLamp, uRoLag, uLampLag, uLampAhead, uRed, uSpillP, uSpillN, uSpillC;
-uniform float uFoc, uT, uLampI, uLit, uZE, uPup, uLid, uZoom, uReveal, uSide, uSideAmt, uAheadI, uPT, uGlass, uDeep;
+uniform float uFoc, uT, uLampI, uLit, uZE, uPup, uLid, uZoom, uReveal, uSide, uSideAmt, uAheadI, uPT, uGlass, uDeep, uEmber;
 uniform int uB, uEye, uN;
 uniform vec4 uM[NM];   // centre, radius
 uniform vec4 uMn[NM];  // normal, kind
@@ -114,7 +114,7 @@ vec3 eye(vec2 uv){
 
 /* ---- the hall ---- */
 vec3 trace(vec3 ro,vec3 rd){
-  vec3 col=vec3(0),thr=vec3(1);vec3 L=uLamp;float LI=uLampI,lit=uLit,redI=0.,ze=uZE;int last=-1;float dist=0.;bool prim=true;
+  vec3 col=vec3(0),thr=vec3(1);vec3 L=uLamp;float LI=uLampI,lit=uLit,redI=0.,ze=uZE;int last=-1;float dist=0.;bool prim=true;vec3 orb=vec3(0);
   for(int b=0;b<uB;b++){
     float t=1e5;vec3 n=vec3(0,1,0);vec2 uv=vec2(0);int kind=0;// 0 wall 1 floor 2 frame 3 glass 4 back 5 rim
     {float tx=(sign(rd.x)*W-ro.x)/(abs(rd.x)<1e-5?1e-5:rd.x);float y=ro.y+rd.y*tx;
@@ -132,7 +132,7 @@ vec3 trace(vec3 ro,vec3 rd){
     }
     // air
     if(LI>.001){col+=thr*STEEL*LI*.0021*scat(ro,rd,t,L);
-      vec3 q=L-ro;float s=dot(q,rd);if(s>0.&&s<t+.02){float d=length(q-rd*s);col+=thr*STEEL*(LI*.10+.25*step(.05,LI))*smoothstep(.034,.022,d);}}
+      vec3 q=L-ro;float s=dot(q,rd);if(s>0.&&s<t+.02){float d=length(q-rd*s);vec3 o=thr*STEEL*(LI*.10+.25*step(.05,LI)*uEmber)*(smoothstep(.034,.022,d)+.0006/(d*d+.0012));if(prim)orb=o;col+=o;}}
     if(redI>.001){col+=thr*vec3(1.,.020,.012)*redI*.026*scat(ro,rd,t,uRed);vec3 q=uRed-ro;float s=dot(q,rd);if(s>0.&&s<t){float d=length(q-rd*s);col+=thr*vec3(1.,.03,.02)*redI*1.1*smoothstep(.15,.05,d);}}
     dist+=t;
     if(lit>.001){float f=1.-exp(-t*.017);col+=thr*lit*f*vec3(.92,.94,.95);thr*=1.-f*lit;}
@@ -143,7 +143,7 @@ vec3 trace(vec3 ro,vec3 rd){
       float fd=exp(-dist*.10);vec2 w=p.xz;vec2 g=vec2(nz(w*.045+vec2(uT*.0045,uT*.003),1.).r-.5,nz(w*.045+.5-vec2(uT*.0035,-uT*.004),1.).b-.5);
       g+=.35*vec2(nz(w*.17+vec2(-uT*.009,uT*.006),1.).r-.5,nz(w*.17+.4+vec2(uT*.007,uT*.008),1.).b-.5);
       vec3 N=normalize(vec3(g.x*.085*fd,1.,g.y*.085*fd));
-      float fr=.10+.90*pow(1.-max(-dot(rd,N),0.),4.);
+      float fr=.17+.83*pow(1.-max(-dot(rd,N),0.),4.);
       vec3 base=lit*vec3(.15,.165,.175);if(lit>.001){vec3 sd=normalize(vec3(.62,.80,-.18));vec2 sq=p.xz+sd.xz*(5.9/sd.y);sq.y-=7.*(floor((sq.y-7.)/7.+.5))+7.;base+=lit*.35*smoothstep(1.2,1.,length(sq-vec2(1.9,0.)));}if(LI>.001)base+=STEEL*.010*LI*lampLight(p,vec3(0,1,0),L,false);
       col+=thr*base*(1.-fr);thr*=fr;ro=p+vec3(0,2e-3,0);rd=reflect(rd,N);rd.y=abs(rd.y);last=-1;prim=false;
       if(max(thr.r,thr.g)<.012)break;continue;}
@@ -164,13 +164,13 @@ vec3 trace(vec3 ro,vec3 rd){
     if(K>9.5||(K>5.5&&K<6.5)){
       vec3 f=-mn,e1=normalize(cross(vec3(0,1,0),f)),e2=cross(f,e1);vec2 q=vec2(dot(mp,e1),dot(mp,e2))/R;
       vec3 c=vec3(0);
-      if(K<9.5){if(prim)col*=mix(1.,.10,edge);if(uPup<.995)c=iris(q,uPup,uLampUV*.8)*(1.-smoothstep(.95,1.,uPup));}
+      if(K<9.5){if(prim)col=mix(col,(col-orb)*.10+orb,edge);if(uPup<.995)c=iris(q,uPup,uLampUV*.8)*(1.-smoothstep(.95,1.,uPup));}
       else{
         c=reflection(K,q)*uGlass;
         float r=length(q);c*=mix(.10,1.,smoothstep(1.,.80,r+.10*q.y));
         // a little of the room on the glass
         vec3 rr=reflect(rd,mn);vec3 q2=L-p;float s=dot(q2,rr);if(s>0.){float d=length(q2-rr*s);c+=STEEL*LI*(.010*smoothstep(.045,.03,d)+.00035/(d*d+.01));}
-        if(!prim)c*=.8;}
+        c*=exp(-max(dist-5.,0.)*(prim?.075:.13));}
       col+=thr*c*edge;break;}
     if(K>1.5&&K<2.5&&b>=uB-1&&uB>8)col+=thr*vec3(1.,.02,.012)*1.6*uDeep;
     thr*=(K>1.5&&K<2.5?vec3(.93,.95,.96):mix(vec3(.90,.925,.935),vec3(.74,.77,.79),lit))*mix(.35,1.,edge);

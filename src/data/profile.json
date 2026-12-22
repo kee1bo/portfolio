@@ -1,11 +1,10 @@
 {
   "name": "Neerudi Sai Vikas",
   "title": "Applied AI Engineer",
-  "headline": "I turn ambiguous problems into AI systems with real impact.",
-  "tagline": "I work directly with clients, from the first conversation to production: voice agents, document and search tools, and financial systems where every number has to be right.",
-  "bio": "Applied AI engineer from IIT Indore. I build voice agents, document and search tools, and financial systems, usually working directly with the client from first call to production.",
+  "headline": "I build AI systems that have to be right.",
+  "tagline": "Voice agents, document and search tools, and financial software where every number can be traced. I usually work directly with the client, from the first conversation to production.",
+  "bio": "Applied AI engineer from IIT Indore. I build voice agents, document and search tools, and financial software, usually working directly with the client from the first conversation to production.",
   "currentRole": "Backend & AI Systems Engineer at TechRAQ",
-  "affiliation": "TechRAQ • IIT Indore CSE '22",
   "location": "Hyderabad, India · Open to remote and relocation",
   "credential": "IIT Indore, Computer Science, 2022",
   "email": "neerudisaivikas@gmail.com",
@@ -14,91 +13,6 @@
   "topmateUrl": "https://topmate.io/neerudi_sai_vikas",
   "calendarLink": "https://topmate.io/neerudi_sai_vikas",
   "photo": "/assets/profile.jpg",
-  "currentFocus": [
-    "Multi-Tenant Async AI Microservices & Bounded Validation Graphs",
-    "Sub-350ms Cascaded Telephony Voice Agents & Zero-Trust Qdrant AuthZ",
-    "Bitemporal Financial Reconciliation & Dual-Workspace Evergreen Fund Engines",
-    "First-Principles SLM Compression (Shannon Entropy Patching + CSA2 KV-Cache)",
-    "Regime-Conditioned Hierarchical Reinforcement Learning (HMM + PPO)"
-  ],
-  "skillCategories": [
-    {
-      "id": "ai-llms",
-      "category": "AI, LLMs & Post-Training",
-      "tag": "FOUNDATIONAL_MODELS",
-      "description": "First-principles neural architectures, two-axis inference compression, and resilient multi-provider orchestration.",
-      "skills": [
-        "PyTorch",
-        "From-Scratch Transformer Architecture (MHA, RoPE, BPE, KV-Cache)",
-        "CSA2 / MLA KV-Cache Compression",
-        "Shannon Conditional-Entropy Patching",
-        "Teacher-Student Knowledge Distillation",
-        "Fine-Tuning (LoRA / QLoRA)",
-        "Multi-Provider LLM Gateways (Anthropic Claude, OpenAI, Mistral, DeepSeek)",
-        "Model Context Protocol (MCP)",
-        "LangGraph / Bounded Agentic State Machines"
-      ]
-    },
-    {
-      "id": "retrieval-voice-multimodal",
-      "category": "Retrieval, Voice & Multimodal Systems",
-      "tag": "REALTIME_PERCEPTION",
-      "description": "Sub-second telephony voice streams, hybrid dense/sparse vector search, and hierarchical layout trees.",
-      "skills": [
-        "Hybrid RAG (Qdrant Dense HNSW + BM25 Sparse, Reciprocal Rank Fusion)",
-        "ChromaDB & pgvector",
-        "Cascaded Telephony Voice Agents (Twilio, Vapi, Deepgram STT/TTS)",
-        "PageIndex Flash Hierarchical Layout Trees",
-        "Computer Vision & Document Intelligence (OpenCV, Unsupervised Layout Clustering)",
-        "Local Whisper STT & Kokoro ONNX Streaming TTS"
-      ]
-    },
-    {
-      "id": "evals-rl-reliability",
-      "category": "Evals, RL & Financial Reliability",
-      "tag": "VERIFICATION_AND_CONTROL",
-      "description": "Deterministic financial invariants, automated pedagogical/citation critics, and zero-trust security boundaries.",
-      "skills": [
-        "Automated Eval Harnesses (Ragas, LLM-as-a-Judge, Two-Pass Paraphrase Critics)",
-        "Deterministic Schema & 28-Digit Decimal Validation (Pydantic, JSON Schema)",
-        "Bitemporal Knowledge-Cutoff & Cell-Level Lineage Engines",
-        "Reinforcement Learning Environments (PPO, Hidden Markov Models)",
-        "2,000-Trial Broker-Correlated Monte Carlo Demand Simulation",
-        "Zero-Trust Retrieval AuthZ / RBAC & Maker-Checker Governance"
-      ]
-    },
-    {
-      "id": "backend-data-infra",
-      "category": "Backend, Data & Infrastructure",
-      "tag": "DISTRIBUTED_SYSTEMS",
-      "description": "High-concurrency async event loops, logical tenant isolation, and production container orchestration.",
-      "skills": [
-        "Python (asyncio) & TypeScript (Node.js)",
-        "FastAPI (Streaming SSE / WebSockets) & Flask",
-        "Multi-Tenant Microservice Architecture",
-        "PostgreSQL, Alembic & TimescaleDB Hypertables",
-        "Redis (Active Context Caching, Pruning & Worker Queues)",
-        "Stale-While-Revalidate (SWR) Read-Through Caching & Lease-Token Fencing",
-        "Docker, Linux (Wayland / D-Bus), Playwright & CI/CD Release Gates"
-      ]
-    }
-  ],
-  "skills": [
-    "PyTorch",
-    "From-Scratch Transformers (MHA, RoPE, BPE, KV-Cache, CSA2)",
-    "FastAPI (Async / SSE / WebSockets)",
-    "Multi-Tenant Architecture",
-    "Qdrant (Dense HNSW + BM25 RRF)",
-    "PostgreSQL & TimescaleDB",
-    "Redis Context Pruning",
-    "Twilio / Vapi / Deepgram Voice AI",
-    "Anthropic Claude / OpenAI / Mistral / DeepSeek",
-    "Bitemporal Financial Engines (Reservoir & Altium)",
-    "Reinforcement Learning (HMM + PPO)",
-    "Ragas & LLM-as-a-Judge Evals",
-    "OpenCV & Layout Clustering",
-    "Docker & CI/CD Release Gates"
-  ],
   "knowsAbout": [
     "Applied AI engineering",
     "Forward-deployed engineering",
@@ -122,11 +36,6 @@
       "role": "Backend & AI Systems Engineer",
       "organization": "TechRAQ",
       "location": "Hyderabad, India",
-      "badge": "CURRENT • FULL-TIME PRODUCT & FDE",
-      "highlights": [
-        "Backend and AI systems architect for an enterprise multi-tenant EdTech SaaS platform, translating executive and client requirements into asynchronous FastAPI microservices, logical tenant isolation, and bounded LLM validation graphs.",
-        "Forward-Deployed AI Engineer for US-based logistics and enterprise clients, shipping real-time cascaded telephony CX agents (Twilio/Vapi/Deepgram + Qdrant), computer-vision automated billing MVPs, and document forensics pipelines."
-      ],
       "technologies": [
         "Python",
         "FastAPI",
@@ -138,19 +47,14 @@
         "OpenCV",
         "Docker"
       ],
-      "summary": "I lead backend and AI work for a multi-tenant course-building platform, and build voice and computer-vision tools for US logistics clients."
+      "summary": "I lead backend and AI work on a platform that builds training courses, and build voice and computer-vision tools for US logistics clients."
     },
     {
       "id": "independent-ai-systems",
       "period": "Jul 2022 - Apr 2026",
-      "role": "AI Systems Engineer & Applied ML Researcher",
-      "organization": "Independent AI Systems Engineering & R&D",
+      "role": "AI systems and applied machine learning",
+      "organization": "Independent work",
       "location": "Hyderabad / Remote (US & Enterprise Clients)",
-      "badge": "0-TO-1 PRODUCTION AI & ML RESEARCH",
-      "highlights": [
-        "Architected and delivered 15+ end-to-end production AI systems across enterprise hybrid RAG (Qdrant HNSW + BM25), institutional evergreen-fund & private-credit analytical engines (Reservoir, Altium, Cairn), unsupervised document layout clustering, and multi-provider LLM gateways (Claude, OpenAI, Mistral, DeepSeek) with 99.9% availability.",
-        "Engineered first-principles PyTorch Transformer checkpoints (21M BPE baseline with Shannon conditional-entropy patching & CSA2 KV-cache compression R&D) and hierarchical reinforcement learning (HMM + PPO) quantitative engines over TimescaleDB."
-      ],
       "technologies": [
         "PyTorch",
         "FastAPI",
@@ -163,7 +67,7 @@
         "BPE / RoPE / CSA2",
         "Docker"
       ],
-      "summary": "Built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds. Trained small language models from scratch on the side."
+      "summary": "I built AI systems for clients end to end: search over company documents, document processing, and analysis tools for investment funds. On the side I trained small language models from scratch."
     }
   ],
   "education": [
@@ -173,8 +77,7 @@
       "institution": "Indian Institute of Technology (IIT) Indore",
       "location": "Indore, India",
       "period": "Graduated Jul 2022",
-      "status": "Completed",
-      "highlights": "Core coursework and research in algorithms, distributed systems, deep learning, and reinforcement learning."
+      "status": "Completed"
     }
   ],
   "social": {

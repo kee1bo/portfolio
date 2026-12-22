@@ -1,20 +1,11 @@
-import profile from '../data/profile.json';
-import { SITE_URL, allProjects, posts, listRoutes } from './meta';
+import { posts, profile, projects } from '../content';
+import { SITE_URL, listRoutes } from './meta';
 
-const pinned = allProjects.filter(p => p.pinned);
-const others = allProjects.filter(p => !p.pinned);
+const pinned = projects.filter(p => p.station);
+const others = projects.filter(p => !p.station);
 
-const htmlToText = html =>
-  html
-    .replace(/<h2>(.*?)<\/h2>/g, '\n### $1\n\n')
-    .replace(/<li>(.*?)<\/li>/g, '- $1\n')
-    .replace(/<\/p>/g, '\n\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+const sectionText = sections =>
+  sections.map(s => [s.title && `#### ${s.title}`, ...s.body].filter(Boolean).join('\n\n')).join('\n\n');
 
 const keyFacts = () => {
   const [current, ...previous] = profile.experience;
@@ -38,7 +29,7 @@ const intro = () => `# ${profile.name}
 
 > ${profile.title} in Hyderabad, India. ${profile.headline} ${profile.tagline}`;
 
-const projectLine = p => `- [${p.plainTitle}](${SITE_URL}/projects/${p.slug}): ${p.plainSummary}`;
+const projectLine = p => `- [${p.name}](${SITE_URL}/projects/${p.slug}): ${p.summary}`;
 
 /** llms.txt: a short, link-rich map of the site for AI agents (llmstxt.org). */
 export const buildLlmsTxt = () => `${intro()}
@@ -59,35 +50,17 @@ ${others.map(projectLine).join('\n')}
 - [Full profile in one file](${SITE_URL}/llms-full.txt): experience, every project in detail, and all writing
 `;
 
-const projectDetail = p => {
-  const results = p.keyMetrics?.length
-    ? p.keyMetrics.map(m => `- ${m.value} ${m.label}${m.detail ? `: ${m.detail}` : ''}`)
-    : (p.metrics || '').split('•').map(m => m.trim()).filter(Boolean).map(m => `- ${m}`);
-  const decisions = (p.architecturePillars || []).map(d => `- ${d.title}: ${d.detail}`);
-  return [
-    `### ${p.plainTitle}`,
-    '',
-    `URL: ${SITE_URL}/projects/${p.slug}`,
-    `Technical name: ${p.title}`,
-    p.role && `Role: ${p.role}`,
-    p.plainMeta && `Context: ${p.plainMeta}`,
-    p.techStack?.length && `Built with: ${p.techStack.join(', ')}`,
-    '',
-    p.plainSummary,
-    '',
-    p.baselineProblem && `Problem: ${p.baselineProblem}`,
-    p.baselineProblem && '',
-    `Details: ${p.description}`,
-    results.length && '',
-    results.length && 'Results:',
-    ...results,
-    decisions.length && '',
-    decisions.length && 'Key decisions:',
-    ...decisions,
+const projectDetail = p =>
+  [
+    `### ${p.name}`,
+    `URL: ${SITE_URL}/projects/${p.slug}\nTechnical name: ${p.technicalTitle}\nContext: ${p.when}\nRole: ${p.role}\nBuilt with: ${p.stack.join(', ')}`,
+    p.summary,
+    p.lead,
+    p.facts.length && p.facts.map(f => `- ${f.value}: ${f.text}`).join('\n'),
+    sectionText(p.sections),
   ]
-    .filter(line => line !== undefined && line !== false && line !== 0 && line !== null)
-    .join('\n');
-};
+    .filter(Boolean)
+    .join('\n\n');
 
 /** llms-full.txt: the whole profile as plain text, so an agent needs one fetch. */
 export const buildLlmsFullTxt = () => `${intro()}
@@ -97,7 +70,7 @@ ${keyFacts()}
 ## Experience
 
 ${profile.experience
-  .map(job => `### ${job.role}, ${job.organization} (${job.period})\n\n${job.summary}\n\n${job.highlights.map(h => `- ${h}`).join('\n')}`)
+  .map(job => `### ${job.role}, ${job.organization} (${job.period})\n\n${job.summary}`)
   .join('\n\n')}
 
 ## Education
@@ -106,12 +79,12 @@ ${profile.education.map(e => `- ${e.degree}, ${e.field}, ${e.institution} (${e.p
 
 ## Projects
 
-${allProjects.map(projectDetail).join('\n\n')}
+${projects.map(projectDetail).join('\n\n')}
 
 ## Writing
 
 ${posts
-  .map(p => `### ${p.title}\n\nURL: ${SITE_URL}/blog/${p.slug}\nPublished: ${p.date}\n\n${htmlToText(p.content)}`)
+  .map(p => `### ${p.title}\n\nURL: ${SITE_URL}/blog/${p.slug}\nPublished: ${p.date}\n\n${p.abstract}\n\n${sectionText(p.sections)}`)
   .join('\n\n')}
 `;
 

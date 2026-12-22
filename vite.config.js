@@ -1,9 +1,28 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// `vite preview` normally answers unknown addresses with the home page. Do what
+// netlify.toml does instead: /go/* gets the empty shell, the rest a real 404.
+const likeNetlify = () => ({
+  name: 'like-netlify',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [path, query] = req.url.split('?');
+      const file = join(server.config.root, 'dist', decodeURIComponent(path));
+      if (path.startsWith('/go/')) req.url = `/app.html${query ? `?${query}` : ''}`;
+      else if (path !== '/' && !existsSync(file) && !existsSync(`${file}.html`)) req.url = '/404.html';
+      next();
+    });
+  },
+});
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
+  plugins: [react(), likeNetlify()],
+  // node_modules may be shared between worktrees, so keep Vite's cache local.
+  cacheDir: '.cache/vite',
   css: {
     modules: {
       localsConvention: 'camelCase',
@@ -20,7 +39,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: {
             manualChunks: {
               vendor: ['react', 'react-dom'],
-              motion: ['framer-motion'],
               router: ['react-router-dom'],
             },
           },
@@ -35,6 +53,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   optimizeDeps: {
-    include: ['react', 'react-dom', 'framer-motion'],
+    include: ['react', 'react-dom'],
   },
 }));

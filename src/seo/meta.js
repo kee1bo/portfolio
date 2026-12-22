@@ -1,18 +1,10 @@
-import profile from '../data/profile.json';
-import config from '../data/config.json';
-import projectsData from '../data/projects.json';
-import blogData from '../data/blog.json';
+import { config, posts, profile, projects as allProjects } from '../content';
 
 export const SITE_URL = 'https://saivikas.work';
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.png`;
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const allProjects = [
-  ...(projectsData.featured || []),
-  ...(projectsData.tier2Builds || []),
-];
-export const posts = blogData.posts;
 
 const suffix = title => `${title} · ${profile.name}`;
 
@@ -111,7 +103,7 @@ export const getPageMeta = pathname => {
               '@type': 'ListItem',
               position: i + 1,
               url: `${SITE_URL}/projects/${p.slug}`,
-              name: p.plainTitle,
+              name: p.name,
             })),
           },
         },
@@ -128,26 +120,26 @@ export const getPageMeta = pathname => {
   if (project) {
     return {
       path,
-      title: suffix(project.plainTitle),
-      description: project.plainSummary,
+      title: suffix(project.name),
+      description: project.summary,
       type: 'article',
       jsonLd: graph([
         personRef,
         {
           '@type': 'CreativeWork',
           url: `${SITE_URL}${path}`,
-          name: project.plainTitle,
-          alternateName: project.title,
-          description: project.plainSummary,
-          abstract: project.description,
+          name: project.name,
+          alternateName: project.technicalTitle,
+          description: project.summary,
+          abstract: project.lead,
           creator: { '@id': PERSON_ID },
-          keywords: (project.techStack || []).join(', '),
+          keywords: project.stack.join(', '),
           isPartOf: { '@id': WEBSITE_ID },
         },
         breadcrumbs([
           ['Home', '/'],
           ['Projects', '/projects'],
-          [project.plainTitle, path],
+          [project.name, path],
         ]),
       ]),
     };

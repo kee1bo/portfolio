@@ -1,55 +1,150 @@
 {
   "posts": [
     {
-      "id": "post-slm-csa2",
-      "slug": "shannon-entropy-patching-and-csa2-kv-compression",
-      "title": "Two ways to make small language models cheaper",
-      "abstract": "Spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.",
-      "date": "2026-09-28",
-      "categories": [
-        "SLM Compression",
-        "PyTorch",
-        "Systems R&D"
-      ],
-      "readTime": 11,
-      "content": "<h2>1. The Dual Bottleneck in Agentic Small Language Models</h2><p>Deploying small language models (21M to 150M parameters) for multi-turn tool and code execution exposes two orthogonal bottlenecks: <strong>compute inefficiency during prefill</strong> caused by static subword tokenization, and <strong>HBM memory bandwidth saturation during decoding</strong> caused by linear KV-cache growth across long agent trajectories.</p><h2>2. Axis 1: From Tuple-Hashed BPE to Shannon Conditional-Entropy Patching</h2><p>In our shipped 21M PyTorch baseline, we implemented a custom Byte-Pair Encoding (BPE) tokenizer from scratch using O(1) tuple-hashed pair counting paired with Rotary Position Embeddings (RoPE). While static BPE compresses frequent substrings, it allocates identical transformer layer FLOPs to highly predictable tokens (e.g., boilerplate JSON keys) and high-surprise decision tokens.</p><p>Following the Byte Latent Transformer formulation (Pagnoni et al., arXiv:2412.09871), our active Axis-1 R&D models local conditional entropy <code>H(X_t | X_{&lt;t})</code> over raw bytes/characters and triggers patch boundaries only when information surprise exceeds a threshold <code>τ_entropy</code>. Compute scales dynamically with semantic uncertainty rather than corpus frequency.</p><h2>3. Axis 2: Cross-Layer KV & Sparse Index Reuse (CSA2)</h2><p>To compress inference memory without degrading long-horizon retrieval, we evaluate downscaled variants of Compressed Sparse Attention 2 (CSA2, arXiv:2609.19969) across three layer execution modes:</p><ul><li><strong>Full Mode:</strong> Computes latent compressed KV projections and selects top-k sparse attention indices.</li><li><strong>Reindex Mode:</strong> Reuses the parent layer's KV cache directly from HBM while recomputing layer-specific sparse routing indices.</li><li><strong>Reuse Mode:</strong> Reuses both the parent KV cache and sparse attention indices, incurring zero additional KV HBM footprint.</li></ul><h2>4. Empirical Takeaways</h2><p>Pairing dynamic entropy patching with periodic Full/Reindex/Reuse layer blocks cuts HBM KV allocation by over 60% across 12-layer decoders while preserving structural JSON and tool-calling fidelity under teacher-student distillation.</p>"
-    },
-    {
       "id": "post-bitemporal-financial-agents",
       "slug": "bitemporal-financial-reconciliation-neuro-symbolic-agents",
-      "title": "Let the model read. Let code do the math.",
-      "abstract": "Why an AI system for fund operations should never do arithmetic itself, and how Reservoir keeps reading evidence separate from computing numbers.",
       "date": "2026-10-04",
       "categories": [
         "Institutional FinTech",
         "Agentic Systems",
         "Reliability"
       ],
-      "readTime": 9,
-      "content": "<h2>1. The Failure Mode of End-to-End LLM Financial Math</h2><p>In institutional fund operations—such as quarterly tender offers for interval funds and non-traded BDCs—a single rounding discrepancy or post-cutoff data leak invalidates an entire board pack. Allowing an LLM to emit final dollar schedules or leverage ratios directly in prose guarantees silent errors.</p><h2>2. The Neuro-Symbolic Split in Reservoir</h2><p>In <strong>Reservoir</strong>, the model-backed agent (<code>analyze_repurchase_funding</code>) never performs arithmetic. Instead, it discovers multi-channel deliveries, resolves exact cell/bounding-box locators (e.g., <code>sheet:'SOAL'/cell:B6</code>), records supersession decisions, and populates a typed <code>AnalysisRequest</code> contract. A deterministic Python engine then executes all cash/equity bridges (<code>1 + investments_factor + receivables_factor - liabilities_factor - equity_factor = 0</code>), borrowing-base headroom checks, and <code>0.001</code>-share proration in 28-digit <code>Decimal</code> arithmetic, rejecting binary floating-point inputs at the API boundary.</p><h2>3. Bitemporal Knowledge Cutoffs & Evidence-Gap Protocols</h2><p>Every financial case freezes an offset-aware <code>as_known_at</code> cutoff. If a credit facility borrowing base is ambiguous or missing at that timestamp, the agent cannot gloss over the gap in prose notes—it must invoke <code>record_evidence_gap</code>, transition the case to <code>waiting_input</code>, and await an authenticated clarification linked by ID before completion guards allow finalization.</p>"
+      "title": "Let the model read. Let code do the math.",
+      "drawing": "readCompute",
+      "toy": "trace",
+      "project": "reservoir-evergreen-analytics",
+      "abstract": "Why an AI system for fund operations should never do arithmetic itself, and how Reservoir keeps reading evidence separate from computing numbers.",
+      "sections": [
+        {
+          "title": "",
+          "body": [
+            "Ask a language model to add a long column of numbers and it will usually give you something that looks right. In most settings, looking right is fine. In fund operations, one rounding difference or one file that arrived after the deadline can spoil an entire board pack, and nobody will know until someone checks.",
+            "So when I built Reservoir, a system that helps fund teams reconcile their quarterly buybacks, I started from one rule. The model may read. It may not calculate."
+          ]
+        },
+        {
+          "title": "What the model is good at",
+          "body": [
+            "A fund’s quarter arrives as a pile: registers from the transfer agent, cash books from the custodian, certificates from the lender, attachments in email. The layouts differ and the names differ. This is reading work, and models are good at it.",
+            "In Reservoir the model looks through the pile and finds the values the analysis needs. It cannot simply state a value. It has to say where it found it, down to the sheet and cell, the line, or the box on the page. It also has to say which version it chose, if there was more than one."
+          ]
+        },
+        {
+          "title": "What code is good at",
+          "body": [
+            "Everything the model finds goes into a typed form. From that point on there is no model involved. Ordinary Python does the work: the bridge between cash and equity, the room left under the credit facility, and how shares are divided when more investors ask to leave than the fund can pay, down to a thousandth of a share.",
+            "One of the checks is simple enough to write here. Expressed as fractions, the pieces must cancel out exactly: 1 + investments + receivables − liabilities − equity = 0. The arithmetic uses decimals with 28 digits. A binary floating-point number is rejected as soon as it arrives, because 0.1 + 0.2 is not quite 0.3 in that world."
+          ],
+          "toyAfter": true
+        },
+        {
+          "title": "Time is an input too",
+          "body": [
+            "There is a second way to be wrong. You can use the right formula on a number nobody had yet. A lender corrects a certificate on Thursday, someone re-runs Tuesday’s analysis, and the answer changes without a trace.",
+            "Each case in Reservoir therefore has a cutoff: what was known at this moment. A file that came later does not exist for that case. A correction that had already arrived cannot be ignored."
+          ]
+        },
+        {
+          "title": "Let it be stuck",
+          "body": [
+            "The part I care about most is what happens when something is missing. A helpful model will write “the borrowing base was not available, so we assume…” and move on. It reads well, and it is dangerous.",
+            "Here the model must record the gap as a gap. The case stops and waits for a person. The answer is linked to the question it answers, and only then can the work finish. A system that can say “I am stuck” is one whose finished answers you can believe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-slm-csa2",
+      "slug": "shannon-entropy-patching-and-csa2-kv-compression",
+      "date": "2026-09-28",
+      "categories": [
+        "SLM Compression",
+        "PyTorch",
+        "Systems R&D"
+      ],
+      "title": "Two ways to make small language models cheaper",
+      "drawing": "patches",
+      "toy": "surprise",
+      "project": "first-principles-slm-compression",
+      "abstract": "Spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.",
+      "sections": [
+        {
+          "title": "",
+          "body": [
+            "Small language models, from about 20 to 150 million parameters, are attractive for work that has many steps: calling a tool, reading the result, deciding what to do next. They are cheap to run and fit on one GPU. But two costs do not shrink as nicely as the model does. One is reading. The other is remembering.",
+            "I have a 21-million-parameter model that I wrote from scratch, and I use it to test an idea for each."
+          ]
+        },
+        {
+          "title": "Reading: pay for surprise, not for length",
+          "body": [
+            "Before a model reads anything, a tokenizer cuts the text into pieces. Mine uses byte-pair encoding, which merges the pairs of symbols that occur together most often. It works, but it is decided in advance. Every piece then gets the same amount of compute, whether it is the fifth identical key in a JSON list or the one value that changes the answer.",
+            "Information theory has a measure for this. The conditional entropy H(Xₜ | X₍<ₜ₎) says how uncertain the next symbol is, given everything before it. Most characters in ordinary text are nearly certain. The surprise sits at the start of words, at names, at numbers.",
+            "So instead of cutting by frequency, cut by surprise: start a new piece only when the uncertainty passes a threshold. This follows the Byte Latent Transformer (Pagnoni et al., 2024). Easy stretches collapse into one piece, and the compute goes where the text is hard."
+          ],
+          "toyAfter": true
+        },
+        {
+          "title": "Remembering: let layers share",
+          "body": [
+            "While generating, every layer keeps keys and values for all the text so far. In a long session this cache grows with every token until it, and not the model, decides how much fits in memory.",
+            "Neighbouring layers often store similar things. I am evaluating small variants of Compressed Sparse Attention 2, in which a layer works in one of three modes. In full mode it computes its own compressed keys and values and chooses which positions to look at. In reindex mode it borrows the cache of an earlier layer and only chooses its own positions. In reuse mode it borrows both, and adds nothing to memory."
+          ]
+        },
+        {
+          "title": "What I expect, and what I know",
+          "body": [
+            "If a stack repeats full, reindex and reuse layers, most layers stop paying for their own memory. My target is more than 60% less cache in a 12-layer model. The open question is quality: the model still has to produce valid JSON and correct tool calls after being trained by a larger teacher.",
+            "That target is a goal for the experiment, not a finished result."
+          ]
+        }
+      ]
     },
     {
       "id": "post-sub350ms-voice-rag",
       "slug": "sub-350ms-cascaded-telephony-rag-zero-trust-authz",
-      "title": "From 2.5 seconds of silence to replies in under 350 ms",
-      "abstract": "How we made a phone agent fast enough for natural conversation, and kept each caller locked to their own data.",
       "date": "2026-08-19",
       "categories": [
         "Voice AI",
         "Hybrid RAG",
         "Zero-Trust Security"
       ],
-      "readTime": 8,
-      "content": "<h2>1. Cascaded Streaming vs. Speech-to-Speech Black Boxes</h2><p>While end-to-end speech-to-speech models offer expressive prosody, enterprise logistics deployments require deterministic tool execution guards and strict database multi-tenancy. However, naive sequential pipelines (Twilio PSTN → STT → RAG → LLM → TTS) routinely exceed 2.5 seconds of silence per turn.</p><h2>2. Sub-350ms TTFT via Clause-Boundary Piping & Redis Pruning</h2><p>By orchestrating Deepgram streaming ASR events into an asynchronous FastAPI pipeline with pre-warmed connection pools, we execute collection-level Qdrant HNSW lookups in under 50ms. Simultaneously, Redis active session memory prunes stale multi-turn passages, cutting median prompt token volume by 40% and bringing LLM Time-to-First-Token (TTFT) below 350ms. Token streams are segmented at clause boundaries and piped immediately into streaming TTS.</p><h2>3. Zero-Trust Retrieval Outside the Prompt</h2><p>Prompt instructions like <em>'Only answer questions for customer X'</em> are trivially bypassed via prompt injection. We bind verified caller session claims (<code>org_id</code>, <code>customer_id</code>, <code>order_scope</code>) directly into Qdrant mandatory payload filters and tool-call execution middleware—achieving zero cross-tenant unauthorized exposures in production.</p>"
+      "title": "From 2.5 seconds of silence to a first word in under 350 ms",
+      "drawing": "wait",
+      "toy": "silence",
+      "project": "realtime-voice-cx-agent",
+      "abstract": "How we made a phone agent fast enough for natural conversation, and kept each caller locked to their own data.",
+      "sections": [
+        {
+          "title": "",
+          "body": [
+            "On a phone call, silence means something. Half a second is thinking. Two seconds is a dropped line. Built the simple way, a phone agent takes more than 2.5 seconds to answer, and that is long enough for people to say “hello?” and break everything. This is how we brought it down for a US logistics company."
+          ]
+        },
+        {
+          "title": "Why not one model that does it all",
+          "body": [
+            "There are models that take speech in and give speech out. They sound natural. But this agent looks up orders, and we needed to control exactly which tool it calls and which rows of the database it can see. That is hard to guarantee inside one closed model.",
+            "So we kept separate stages: speech to text, search, language model, text to speech. Separate stages are easier to control. Run one after another, they are also slow."
+          ]
+        },
+        {
+          "title": "Overlap everything",
+          "body": [
+            "The fix was to stop waiting. Transcription streams while the caller is speaking. Connections to every service are opened before they are needed. The search over orders and warehouse data returns in under 50 ms. Between turns, passages that no longer matter are dropped from the conversation, which cut the median prompt by 40%, and a shorter prompt starts faster.",
+            "Together these brought the median time to the model’s first words below 350 ms. We also do not wait for the full answer. As soon as there is a complete clause, it goes to the voice.",
+            "That number is the model’s part of the wait. Generating the voice adds a little on top."
+          ],
+          "toyAfter": true
+        },
+        {
+          "title": "The prompt is not a lock",
+          "body": [
+            "The other half of the work is invisible when it goes well. A caller should only ever hear about their own orders. Writing that in the prompt is a request, and requests can be argued with.",
+            "So the caller’s verified identity never passes through the prompt at all. The company, the customer and the orders they may ask about are attached to every search and every tool call by ordinary code. If a caller talks the model into asking for someone else’s shipment, the search comes back empty."
+          ]
+        }
+      ]
     }
-  ],
-  "categories": [
-    "SLM Compression",
-    "Institutional FinTech",
-    "Voice AI",
-    "Hybrid RAG",
-    "PyTorch",
-    "Agentic Systems",
-    "Zero-Trust Security"
   ]
 }

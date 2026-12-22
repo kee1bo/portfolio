@@ -73,7 +73,6 @@ const Retry = () => {
       if (i < N - 1) for (let k = 1; k <= 6; k++) put(X(i + 1), mix(Y(i), Y(i + 1), up * k / 6), 2.8);
       else for (let k = 1; k <= 8; k++) put(mix(X(N), put.w + 20, up * k / 8), Y(i), 2.6);
     }
-    void sin;
   };
   useToy(box, draw);
 

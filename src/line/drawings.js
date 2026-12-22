@@ -14,9 +14,9 @@ const pour = () => {
   pen.curve(t => {
     const a = t * TAU * loops - PI / 2;
     const R = mix(16, 176, Math.pow(t, 0.66)) + 6 * sin(a * 0.31);
-    const y = top + 122 * Math.pow(t, 1.12);
+    const y = top + 98 * Math.pow(t, 1.1);
     const [x, yy, z] = r(R * cos(a) * smooth(0, 0.05, t), y, R * sin(a) * smooth(0, 0.05, t));
-    return [x, yy, z, mix(5.4, 7.4, t) * mix(1.1, 0.8, smooth(-160, 160, z)), near(z, 190, 1, 0.7)];
+    return [x, yy, z, mix(6.2, 10.4, Math.pow(t, 0.7)) * mix(1.08, 0.8, smooth(-160, 160, z)), near(z, 190, 1, 0.62)];
   }, 1500);
   const e = pen.end;
   pen.flow(e[0] + 330, e[1] + 26, 1, 0.02, { k: 0.5, w: 4.2, b: 1 });
@@ -58,8 +58,8 @@ const model = () => {
 
 /** A spiral staircase: each lesson stands on the one before. */
 const stairs = () => {
-  const N = 21, turn = 1.42, r0 = 40, r1 = 250, rise = 34, start = 2.25;
-  const cam = rotate(0, 0.40), H = N * rise;
+  const N = 21, turn = 1.42, r0 = 40, r1 = 250, rise = 37, start = 2.25;
+  const cam = rotate(0, 0.21), H = N * rise;
   const at = (r, i, h) => {
     const a = start - (i / N) * TAU * turn;
     const [x, y, z] = cam(r * cos(a), H / 2 - h, -r * sin(a));
@@ -143,10 +143,8 @@ const well = (fall = 330) => {
     if (c > 0) go(c, l ? 0 : rows, c - 1, l ? 0 : rows);
   }
   pen.mark('sheet');
-  const f = at(0, rows);
   go(0, 0 + (cols % 2 ? rows : 0), 0, 0);
   go(0, 0, cols, 0);
-  void f;
   pen.flow(860, floorY + 70, 1, 0, { k: 0.4, w: 2.6, out: [1, 0.35] });
   return pen;
 };
@@ -510,7 +508,7 @@ const eye = () => {
   const W = 1000, rnd = seeded(23), pen = new Pen(-900, 150);
   const lid = t => [-W / 2 + W * t, 70 - 300 * Math.pow(sin(PI * Math.pow(t, 0.86)), 0.86) + 26 * t * -1, 0];
   const low = t => [-W / 2 + W * t, 70 + 168 * Math.pow(sin(PI * Math.pow(t, 1.12)), 1.12) - 26 * t, 0];
-  const I = 208, ix = -4, iy = -8, P = 84;
+  const I = 232, ix = -4, iy = -18, P = 90;
   const topAt = x => lid(clamp((x + W / 2) / W))[1] + 5;
   const botAt = x => low(clamp((x + W / 2) / W))[1] - 3;
   pen.flow(-W / 2, 70, 0.7, 0.35, { k: 0.4, w: 3.4 });
@@ -536,7 +534,7 @@ const eye = () => {
     const a = 1 - i / 26, b = 1 - (i + 1) / 26;
     pen.curve(t => [...low(mix(a, b, t)), 2.6, 1], 9);
     if (i > 1 && i < 21) {
-      const [x, y] = low(b), l = rnd(15, 34) * smooth(0.1, 0.4, b), o = b * 2 - 1 + 0.15;
+      const [x, y] = low(b), l = rnd(6, 40) * smooth(0.1, 0.4, b), o = b * 2 - 1 + 0.15;
       const hair = u => [x + l * (o * u + 0.25 * u * u), y + l * (0.9 * u - 0.25 * u * u), -20 * u, mix(1.9, 0.3, u), 0.75];
       pen.curve(hair, 9);
       pen.curve(u => hair(1 - u), 9);
@@ -622,10 +620,10 @@ const sunrise = () => {
   pen.curve(t => [mix(0, -R, t), 58, 0, 4.4, 1, 1], 40);
   pen.curve(t => [mix(-R, R, t), 58, 0, 4.4, 1, 1], 80);
   pen.line(R + 30, 60, 0, 3, 1);
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 5; i++) {
     const r = R + 30 + i * (24 + i * 7), l = i % 2 === 0, next = R + 30 + (i + 1) * (24 + (i + 1) * 7), b = 0.8 * Math.pow(0.70, i);
     pen.curve(t => { const a = l ? -PI * t : -PI + PI * t; return [r * cos(a), 60 + r * sin(a), 0, mix(2.3, 0.9, i / 6), b]; }, floor(r * PI / 6));
-    if (i < 5) pen.curve(t => [(l ? -1 : 1) * mix(r, next, t), 60, 0, 1.4, b], 8);
+    if (i < 4) pen.curve(t => [(l ? -1 : 1) * mix(r, next, t), 60, 0, 1.4, b], 8);
   }
   pen.line(R, 60, 0, 3, 1);
   pen.line(760, 60, 0, 2.6, 1);
@@ -650,13 +648,6 @@ const sunrise = () => {
 /** 4 0 4, and the line runs out. */
 const lost = () => {
   const pen = new Pen(-880, 60);
-  const four = x => {
-    pen.flow(x - 100, 60, 1, 0, { k: 0.3, w: 4 });
-    pen.line(x + 62, 60, 0, 4.4, 1);
-    pen.flow(x + 30, -170, -0.1, -1, { k: 0.9, w: 4.4, out: [1, 0.05] });
-    pen.line(x + 24, 180, 0, 4.4, 1);
-    pen.flow(x + 130, 190, 0.8, -0.7, { k: 0.5, w: 3.6 });
-  };
   pen.flow(-440, -170, 0.3, -1, { k: 0.5, w: 4.4 });
   pen.flow(-530, 60, 0.4, 0.8, { k: 0.4, w: 4.4, out: [-0.45, 0.9] });
   pen.line(-330, 60, 0, 4.4, 1);
@@ -670,7 +661,6 @@ const lost = () => {
   pen.flow(385, -60, 0, -1, { k: 0.8, w: 4.4, out: [1, -0.1] });
   pen.line(385, 150, 0, 4.4, 1);
   pen.curve(t => [385, 150 + 130 * t, 0, 4.4 - 2.4 * sin(t * PI * 0.5) + 15 * smooth(0.72, 1, t), 1, 0, t], 60);
-  void four;
   return pen;
 };
 
@@ -683,7 +673,7 @@ const MAKERS = {
 const FRAMES = {
   pour: [-215, -330, 560, 250],
   model: [-560, -260, 640, 260],
-  stairs: [-330, -420, 330, 420],
+  stairs: [-330, -425, 330, 465],
   well: [-380, -470, 430, 650],
   voice: [-660, -230, 690, 230],
   forecast: [-420, -330, 560, 330],

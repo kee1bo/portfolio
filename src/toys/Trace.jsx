@@ -40,7 +40,7 @@ const Trace = () => {
     q.t = put.still ? 1 : Math.min(1, q.t + dt / span);
     if (q.t < 1) wake();
     // out of the number, down the side of the sheet, and into each cell in turn
-    const pts = [], X = b.left + b.width / 2, Y = b.bottom + 3;
+    const pts = [], Y = b.bottom + 3;
     const bez = (a, c1, c2, d, n) => {
       for (let i = 1; i <= n; i++) {
         const t = i / n, u = 1 - t;
@@ -53,12 +53,11 @@ const Trace = () => {
     const stops = [];
     spots.forEach((s, i) => {
       const side = s.right + 1, to = [side - 6, s.top + s.height / 2], out = i ? 34 : 46;
-      if (!i) bez(from, [b.right + 70, Y + 4], [side + 90, to[1] - 40], to, 46);
+      if (!i) bez(from, [Math.max(b.right + 70, side + (r.width < 500 ? 46 : 0)), Y - (r.width < 500 ? 8 : -4)], [side + (r.width < 500 ? 22 : 90), to[1] - 40], to, 46);
       else bez(from, [from[0] + out, from[1] + 2], [to[0] + out, to[1] - 2], to, 22);
       stops.push(pts.length);
       from = to;
     });
-    void X;
     const head = pts.length * (q.t < 1 ? 1 - Math.pow(1 - q.t, 2.2) : 1);
     const reached = stops.filter(s => head >= s - 1).length;
     if (reached !== q.lit) {

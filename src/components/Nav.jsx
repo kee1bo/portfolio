@@ -6,6 +6,7 @@ const Nav = () => {
   const { pathname, key } = useLocation();
   const dialog = useRef(null);
   const [away, setAway] = useState(false);
+  const [opening, setOpening] = useState(true);
   const home = pathname === '/';
   const project = projects.find(p => pathname === projectPath(p));
 
@@ -16,8 +17,12 @@ const Nav = () => {
   // Inside pages the bar leaves while reading and returns on the way up.
   useEffect(() => {
     if (home) {
+      // the first screen already says the name, large
       setAway(false);
-      return undefined;
+      const check = () => setOpening(window.scrollY < window.innerHeight * 0.6);
+      check();
+      window.addEventListener('scroll', check, { passive: true });
+      return () => window.removeEventListener('scroll', check);
     }
     let last = window.scrollY;
     const onScroll = () => {
@@ -31,7 +36,7 @@ const Nav = () => {
   }, [home]);
 
   return (
-    <header className={`bar${away ? ' away' : ''}${home ? ' home' : ''}`}>
+    <header className={`bar${away ? ' away' : ''}${home && opening ? ' opening' : ''}${home ? ' home' : ''}`}>
       <Link className="who" to="/">{profile.name}</Link>
       <nav aria-label="Main">
         {!home && (

@@ -145,7 +145,7 @@ void main() {
   float rim = pow(max(0., dot(n, normalize(vec3(.55, -.7, .25)))), 2.);
   float spec = pow(max(0., dot(n, normalize(L + vec3(0., 0., 1.)))), 38.);
   float body = smoothstep(1.7, 7., r) * (1. - clamp(f.a, 0., 1.));
-  float lit = .50 + .52 * dif + .30 * rim + .5 * spec;
+  float lit = .57 + .48 * dif + .30 * rim + .5 * spec;
   float v = mix(1., min(1., lit), body * .92);
   float b = clamp(f.g, 0., 1.);
   // fillets sit just outside the strokes, where stored brightness has faded

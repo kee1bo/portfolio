@@ -25,10 +25,10 @@ const read = day => {
 
 const Regime = () => {
   const box = useRef(null);
-  const [day, setDay] = useState(118);
+  const [day, setDay] = useState(176);
   const seen = useMemo(() => PRICE.map((_, i) => (i < LOOK ? { name: 'calm', risk: 0.5 } : read(i))), []);
   const lo = Math.min(...PRICE) - 4, hi = Math.max(...PRICE) + 4, now = seen[day];
-  const head = useRef(118);
+  const head = useRef(176);
 
   const draw = useRef(null);
   draw.current = (put, r, time, dt) => {

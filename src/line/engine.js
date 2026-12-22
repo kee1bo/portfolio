@@ -417,7 +417,7 @@ export class LineEngine {
     const from = lim(e), to = lim(b);
     const pen = new Pen(from[0], from[1], 0, e[3], e[4]);
     // crossing the whole screen? go round below it, not through the words
-    if (from[0] > this.w * 0.75 && to[0] < this.w * 0.25) pen.flow(this.w * 0.5, this.h + 160, -1, 0, { k: 0.5, w: 2.4, out: [1, 0.2] });
+    if (from[0] > this.w * 0.75 && to[0] < this.w * 0.25) pen.flow(this.w * 0.5, this.h + 160, -1, 0, { k: 0.5, w: 2.4, out: [(e[0] - q[0]) / la, (e[1] - q[1]) / la] });
     pen.flow(to[0], to[1], (c[0] - b[0]) / lb, (c[1] - b[1]) / lb, { k: 0.5, w: max(2.4, b[3]), b: 1, out: pen.p.length > 1 ? undefined : [(e[0] - q[0]) / la, (e[1] - q[1]) / la] });
     const join = pen.finish(6, 0).p;
     const all = [...a, ...join, ...into], k = pack(all);
@@ -543,7 +543,7 @@ export class LineEngine {
         // hold the finished drawing nearest to the reader
         const { order, stations } = s.world;
         let best = order[0];
-        for (const id of order) if (stations[id].start - 200 < goal) best = id;
+        for (const id of order) if (stations[id].start + 20 < goal) best = id;
         if (s.best !== best) {
           s.best = best;
           this.fadeIn = 0;

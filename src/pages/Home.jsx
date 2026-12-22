@@ -35,11 +35,18 @@ const useCaptions = () => {
       }
     };
     const ask = () => { queued ||= requestAnimationFrame(update); };
+    // reaching a caption by keyboard brings its drawing to rest as well
+    const focus = e => {
+      const el = e.target.closest?.('[data-station]');
+      if (el && !el.classList.contains('on')) window.scrollTo(0, el.offsetTop + window.innerHeight * 0.12);
+    };
+    document.addEventListener('focusin', focus);
     update();
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     return () => {
       cancelAnimationFrame(queued);
+      document.removeEventListener('focusin', focus);
       window.removeEventListener('scroll', ask);
       window.removeEventListener('resize', ask);
     };

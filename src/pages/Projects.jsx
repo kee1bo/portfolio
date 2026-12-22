@@ -17,6 +17,7 @@ const Projects = () => {
     let queued = 0, pointed = 0;
     const update = () => {
       queued = 0;
+      if (!el.isConnected) return;
       const narrow = window.innerWidth <= 860, stage = document.querySelector('.index-stage').getBoundingClientRect();
       el.style.setProperty('--cut', `${narrow ? Math.max(0, stage.bottom - el.getBoundingClientRect().top) : 0}px`);
       if (performance.now() - pointed < 400) return;

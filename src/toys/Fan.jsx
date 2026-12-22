@@ -3,7 +3,7 @@ import Frame from './Frame';
 import { useToy, wake } from '../line';
 import { seeded, mix, clamp, smooth } from '../line/pen';
 
-const RUNS = 2000, SHOWN = 27, LO = 2.5, HI = 7.5;
+const RUNS = 2000, SHOWN = 21, LO = 2.8, HI = 6.8;
 const SHARE = [0.44, 0.24, 0.16, 0.10, 0.06];
 // each quarter, each of five brokers has a mood between 0.7 and 1.8 times normal
 const moods = (() => {
@@ -40,7 +40,8 @@ const Fan = () => {
     const order = goal.map((_, i) => i).sort((a, b) => Math.abs(b - SHOWN / 2) - Math.abs(a - SHOWN / 2));
     order.forEach((i, n) => {
       const mid = 1 - Math.abs(i / (SHOWN - 1) * 2 - 1), y1 = Y(s[i]);
-      const p = t => put(mix(x0, x1, t), mix(y0, y1, Math.pow(t, 1.5) * (3 - 2 * t) / 1) + r.height * 0.075 * Math.sin(t * 7 + i * 2.4) * t * (1 - t) * (0.25 + together / 130), mix(3.2, mix(0.8, 1.7, mid), smooth(0, 0.35, t)), mix(1, mix(0.32, 0.95, mid * mid), smooth(0, 0.35, t)));
+      const far = 0.86 + 0.14 * Math.abs(Math.sin(i * 12.9));
+      const p = t => put(mix(x0, x1, t * far), mix(y0, y1, Math.pow(t, 1.35)) + r.height * 0.075 * Math.sin(t * 7 + i * 2.4) * t * (1 - t) * (0.25 + together / 130), mix(3.2, mix(0.75, 1.5, mid), smooth(0, 0.35, t)), mix(1, mix(0.32, 0.95, mid * mid), smooth(0, 0.35, t)));
       for (let k = 0; k <= 22; k++) p(k / 22);
       if (n < SHOWN - 1) for (let k = 22; k >= 0; k -= 2) p(k / 22);
     });
@@ -62,7 +63,7 @@ const Fan = () => {
       }
     >
       <div className="toy-box fan" ref={box}>
-        {[3, 4, 5, 6, 7].map(v => <span key={v} className="tick" style={{ bottom: `calc(16px + (100% - 32px) * ${(v - LO) / (HI - LO)})` }}>{v}%</span>)}
+        {[3, 4, 5, 6].map(v => <span key={v} className="tick" style={{ bottom: `calc(16px + (100% - 32px) * ${(v - LO) / (HI - LO)})` }}>{v}%</span>)}
       </div>
     </Frame>
   );

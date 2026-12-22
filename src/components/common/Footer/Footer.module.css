@@ -1,12 +1,12 @@
 .footer {
-  border-top: 1px solid var(--color-border-subtle);
-  padding: var(--space-8) 0;
+  padding: var(--space-8) 0 var(--space-10);
+  background: transparent;
 }
 
 .container {
-  max-width: 760px;
+  max-width: var(--rail-max);
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding: 0 var(--gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -14,28 +14,44 @@
   flex-wrap: wrap;
 }
 
+.brandGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mark {
+  color: var(--accent-primary);
+}
+
 .copyright {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   margin: 0;
 }
 
 .social {
   display: flex;
+  align-items: center;
   gap: var(--space-6);
 }
 
-.social a {
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
   font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-medium);
+  color: var(--ink-secondary);
+  transition: color var(--transition-fast);
 }
 
-.social a:hover {
-  color: var(--color-text-primary);
+.footerLink:hover {
+  color: var(--accent-primary);
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 0 var(--space-4);
+  .footer {
+    padding: var(--space-6) 0 var(--space-8);
   }
 }

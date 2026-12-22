@@ -1,0 +1,30 @@
+.pageStage {
+  position: relative;
+  width: 100%;
+  background-color: #050505;
+  overflow-x: clip;
+}
+
+.riverRealm {
+  position: relative;
+  width: 100%;
+  background: var(--river-body-bg);
+  isolation: isolate;
+}
+
+.ambientCanvasWrap {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  margin-bottom: -100dvh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.realmContent {
+  position: relative;
+  z-index: 1;
+}

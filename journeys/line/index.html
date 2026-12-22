@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Line, sample</title>
+<style>html{background:#000;color:#f6f9fb;font-family:'Geist Variable',Geist,system-ui,sans-serif}body{margin:0;height:2100vh}canvas{position:fixed;inset:0;width:100%;height:100%}#q{filter:blur(1.7px) brightness(1.25) contrast(8);mix-blend-mode:screen;pointer-events:none}
+.c{position:fixed;left:6vw;top:50%;width:min(23rem,31vw);transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.c.on{opacity:1;visibility:visible}
+h2{margin:0 0 .7rem;font-weight:560;font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}p,li{margin:0 0 1rem;color:#c3cbd1;line-height:1.55;font-size:1.05rem}ul{list-style:none;padding:0;margin:0}li b{display:block;color:#f6f9fb;font-weight:560}
+button,.c a{all:unset;cursor:pointer;color:#f6f9fb;font-weight:560;padding:.45rem 0;border-bottom:2px solid #f6f9fb}button:hover,.c a:hover{border-bottom-width:5px}button:focus-visible,.c a:focus-visible{outline:2px solid #f6f9fb;outline-offset:5px}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:86vh;background:#f6f9fb;color:#050607;border-radius:0}dialog::backdrop{background:#000b}dialog div{max-width:62rem;margin:auto;padding:clamp(2rem,6vw,5rem) 6vw;display:grid;grid-template-columns:1fr 1.5fr;gap:1.5rem 4rem}dialog h2{grid-column:1/-1;font-size:clamp(2rem,4.5vw,3.8rem)}dialog p{color:#22282c;font-size:1.12rem}dialog strong{display:block;font-size:clamp(2.2rem,4.5vw,3.6rem);letter-spacing:-.04em;line-height:1;color:#050607}dialog button{color:#050607;border-color:#050607;justify-self:start}dialog[open]{animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(100%)}}
+@media(max-aspect-ratio:1/1){.c{top:auto;bottom:6vh;width:88vw;transform:none}dialog div{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}</style>
+<canvas role="img" aria-label="One pencil line that becomes a tangle, stairs, a well, an eye, a voice and a sunrise"></canvas>
+<canvas id="q" aria-hidden="true"></canvas><main id="m"></main><dialog aria-labelledby="dt"><div></div></dialog><script>
+const INFO={slm:{t:'A language model, built from scratch',s:'It starts as noise and learns to find the pattern.',n:'21M',nl:'parameters, tokenizer included',d:['Wrote and trained a GPT-style model in PyTorch, starting from nothing.','Now I use it to test ways to make small models cheaper: spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.']},
+course:{t:'Course builder for an EdTech platform',s:'Turns raw documents into lessons, one step at a time.',n:'70%',nl:'less manual authoring time, roughly',d:["It takes a company's raw documents and makes complete training courses: lessons, slides, quizzes and voiceovers.","Each client's data stays fully separate."]},
+res:{t:'Reservoir: fund reconciliation you can audit',s:'Every number leads down to the exact cell it came from.',n:'43 / 43',nl:'audit checks passed, on a synthetic quarter of fund data',d:['The AI reads messy fund reports. Plain code does all the math.','Ask any number where it came from, and it can show you.']},
+me:{t:'Neerudi Sai Vikas',h:'<ul><li><b>TechRAQ</b>Backend & AI Systems Engineer, Apr 2026 to now</li><li><b>Independent work</b>AI systems and applied ML, Jul 2022 to Apr 2026</li><li><b>IIT Indore</b>Computer Science & Engineering, 2022</li></ul>'},
+voice:{t:'Phone agent for a US logistics company',s:'A caller asks. The line goes quiet for a moment. Then it answers.',n:'2.5 s to 350 ms',nl:'the silence before a reply, before and after',d:['It answers live calls about orders and warehouse status.','Callers can only ever reach their own data, whatever they say to it.']},
+notes:{t:'Things I wrote down',h:'<ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to replies in under 350 ms</b>Aug 2026</li></ul>'},
+end:{t:'That was the line. What are you working on?',h:'<a href="mailto:neerudisaivikas@gmail.com">Email me</a>'}},A=[],mark=(id,f)=>A.push([id,P.length-1,x+f[0],y+f[1],f[2]]);let CELL;
+let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,ra=(a,b)=>a+(b-a)*rnd(),{sin,cos,PI,hypot,min,max,abs,floor}=Math;
+const P=[],H=[];let x=0,y=0;const STEP=7;
+// add a stroke; f(t) gives points relative to where the pen is. who = what the camera should hold: [centre x, centre y, zoom, how firmly]
+const go=(f,n,who)=>{const ox=x,oy=y;let l=null;for(let i=1;i<=n;i++){const[q,r]=f(i/n),a=ox+q,b=oy+r;if(l&&hypot(a-x,b-y)<STEP&&i<n)continue;l=1;x=a;y=b;const[cx,cy,z,k]=who?[ox+who[0],oy+who[1],who[2],who[3]]:[x,y,1.25,0];P.push([x,y,cx*k+x*(1-k),cy*k+y*(1-k),z])}};
+const hatch=(a,b,c,d,w=1.1,al=.45)=>H.push([P.length,a,b,c,d,w,al]);
+const ease=t=>t*t*(3-2*t);
+const calm=(w,z=1.3)=>go(t=>[w*t,5*sin(t*w*.011)*sin(t*PI)+2*sin(t*w*.05)],w/2,[w/2,0,z,.1]);
+calm(1300,1.5);
+// a thought
+{const R=230;go(t=>{const a=t*PI*2*19,e=min(1,t*5)*min(1,(1-t)*7),r=R*e*(.55+.45*sin(a*.37+1));return[R*2.1*ease(t)+r*cos(a+sin(a*.21)*2),r*sin(a*1.13+cos(a*.17))]},9000,[R*1.05,0,1.05,.9])}
+go(t=>{const e=1-t,a=PI+t*PI*2*8;return[760*t+90*e*cos(a)+90*e**.5*(t>0?1:0)*0+90*(1-e),150*e*sin(a)]},1800,[380,0,1.15,.85]);mark('slm',[-380,0,.8]);calm(420);
+// stairs
+for(let i=0;i<17;i++){const a=x,b=y;go(t=>[74*t,ra(-1,1)],16);go(t=>[ra(-1,1),58*t],12);for(let j=0;j<9;j++)hatch(a+j*8+ra(0,5),b+7,a+j*8-34-ra(0,30),b+60+ra(0,90)+i*3,1,.34)}
+mark('course',[-330,-270,.72]);calm(420);
+// the well
+{const R=430,D=1250,cx=R,T=15;go(t=>{const e=1-Math.pow(t,.62),a=PI+t*PI*2*T,r=R*max(.012,e);return[cx+r*cos(a)+7*sin(a*3.3)*e,D*Math.pow(t,1.5)*.55+r*.40*sin(a)]},9000,[cx,250,.92,.86]);const bx=x-cx,by=y;
+ for(let i=0;i<150;i++){const a=ra(0,PI*2),k=ra(.12,.95),r1=430*k,r2=r1*ra(.72,.9),h=q=>1250*.55*Math.pow(max(0,1-q/430),2.4);hatch(x+r1*cos(a),y-687+h(r1)+r1*.4*sin(a),x+r2*cos(a),y-687+h(r2)+r2*.4*sin(a),1,.3)}
+ go(t=>[8*sin(t*9),900*t],400);{const a=x-190,b=y;for(let i=0;i<=5;i++)hatch(a,b+i*44,a+380,b+i*44,1.5,.6);for(let i=0;i<=4;i++)hatch(a+i*95,b,a+i*95,b+220,1.5,.6);const sx=x;go(t=>[47*t,110*t],60,[0,110,1.5,1]);CELL=[a+190,b+88,95,44,P.length];go(t=>[8*sin(t*PI*4),10*sin(t*PI*2)],200,[-40,0,1.6,1]);mark('res',[-20,-20,1.35]);go(t=>[(sx-x)*0-47*t,700*t],300)}}
+// the eye
+{const W=1000,U=300,ex=W/2;const o=[x,y+260];go(t=>[-80*sin(t*PI)-0*t,260*t],80);const who=[ex,0,.98,.9],w2=[-ex,0,.98,.9];
+ go(t=>[W*t,-U*Math.pow(sin(t*PI),.82)],600,who);go(t=>[-W*t,U*.72*Math.pow(sin(t*PI),.9)],600,w2);
+ const L=x,M=y;go(t=>[W*t,-U*1.02*Math.pow(sin(t*PI),.8)-46*sin(t*PI)],600,who);
+ for(let i=0;i<46;i++){const t=ra(.06,.95),a=L+W*t,b=M-U*1.06*Math.pow(sin(t*PI),.8)-44*sin(t*PI);hatch(a,b,a+(t-.5)*150+ra(-9,9),b-ra(46,112)*sin(t*PI),1.7,.8)}
+ for(let i=0;i<90;i++){const t=ra(.03,.97),s=rnd()<.5,a=L+W*t,b=s?M-U*.95*Math.pow(sin(t*PI),.82):M+U*.69*Math.pow(sin(t*PI),.9);if(abs(t-.5)<.2&&!s)continue;hatch(a,b,a+ra(-14,14),b+(s?ra(16,60):-ra(8,26)),1,.35)}
+ const I=205,py=-30;go(t=>[(-W/2+I)*ease(t),py*t-U*.35*sin(t*PI)],160,[-ex,0,.98,.9]);const w3=[-I,0,1.15,.95];
+ go(t=>{const a=t*PI*6;return[-I+I*cos(a)+3*sin(a*2.3),I*sin(a)]},900,w3);
+ window.Z=[P.length];go(t=>{const n=74,a=t*PI*2,k=abs((t*n%1)*2-1),r=I*(.42+.56*k);return[-I+r*cos(a)+0,r*sin(a)]},5200,w3);
+ go(t=>{const a=t*PI*2*13,r=84*(1-t*.96);return[-I+0*t+(x-x)+r*cos(a),r*sin(a)]},4200,[-I,0,2.1,.95]);Z.push(P.length);
+mark('me',[0,0,.62])}
+go(t=>[t*1100,300*sin(t*PI*.5)*t],420);
+// a voice
+Z.push(P.length);
+go(t=>{const e=Math.pow(abs(sin(t*PI*3.02)),1.4)*(.4+.6*abs(sin(t*17)));return[1900*t,(190*e)*sin(t*560)]},9000,[0,0,1.15,.0]);
+Z.push(P.length);mark('voice',[-470,0,.8]);calm(300);
+{const D0=[];for(let i=0;i<3;i++){D0.push([x+150+i*230,y,150+i*70]);}window.BIG=D0;calm(900,1.05);mark('notes',[-500,130,.85]);calm(500)}
+// morning
+{const w=1500,R=170;go(t=>[w*.4*t,3*sin(t*30)],300,[w*.5,-90,1,.7]);go(t=>{const a=PI+t*PI*5;return[R+R*cos(a),-abs(R*sin(a))*(1)]},1300,[R,-70,1.05,.8]);const sx=x-R,sy=y;for(let i=0;i<54;i++){const a=PI+PI*(i+.5)/54,r=R*1.14,l=R*(1.35+(i%3)*.22+ra(0,.2));hatch(sx+r*cos(a),sy+r*sin(a),sx+l*cos(a),sy+l*sin(a),1.4,.65)}
+ for(let i=0;i<60;i++){const q=ra(-520,520),r=ra(14,190);hatch(sx+q,sy+r,sx+q+ra(20,120),sy+r,1,.42*(1-r/230))}go(t=>[1500*t,4*sin(t*24)*(1-t)],700,[60,-60,1.05,.75]);mark('end',[-1670,-50,.95])}
+// smooth camera
+const N=P.length,C=[2,3,4].map(k=>{let a=P.map(p=>k===4?Math.log(p[4]):p[k]);for(let r=0;r<3;r++){const s=[0];a.forEach((v,i)=>s.push(s[i]+v));const w=k===4?170:85;a=a.map((_,i)=>{const l=max(0,i-w),h=min(N,i+w+1);return(s[h]-s[l])/(h-l)})}return a});
+const J=P.map(()=>[ra(-1,1),ra(-1,1),ra(.5,1)]),c=document.querySelector('canvas'),g=c.getContext('2d'),c2=document.getElementById('q'),l=c2.getContext('2d',{alpha:false}),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let D=1,tip=0,W,Hh,side=0,foc=null;const PLT=900;
+const where=u=>{let v=u*(N-1+A.length*PLT),k=0;for(const[,i]of A){if(v<i+k)break;if(v<i+k+PLT)return i;k+=PLT}return min(N-1,v-k)};
+const DR=[];{let li=0;for(let i=30;i<N-30;i++){const b=P[i][1],sag=b>=P[i-14][1]&&b>=P[i+14][1],flat=abs(P[i+8][1]-P[i-8][1])<9&&abs(P[i+8][0]-P[i-8][0])>30;if((sag||flat)&&!(i>Z[0]&&i<Z[1])&&i-li>(i>Z[2]&&i<Z[3]?170:0)&&i-li>ra(46,150)){li=i;DR.push({i,o:ra(0,30),T:ra(5,11),R:ra(4.2,8.6),L:ra(26,64)})}}}
+const mouse={x:-1e4,y:-1e4,vx:0,vy:0,px:0,py:0};onpointermove=v=>{mouse.px=v.clientX;mouse.py=v.clientY;if(mouse.x<-9e3){mouse.x=v.clientX;mouse.y=v.clientY}};let vel=0,then=0,tipR=0,tipV=0;
+const mn=document.querySelector('main'),dl=document.querySelector('dialog');for(const[id]of A){const f=INFO[id],q=document.createElement('section');q.className='c';q.id=id;q.innerHTML=`<h2>${f.t}</h2>${f.h||`<p>${f.s}</p><button type="button">Open it</button>`}`;mn.append(q);const o=q.querySelector('button');if(o)o.onclick=()=>{dl.firstChild.innerHTML=`<h2 id="dt">${f.t}</h2><p><strong>${f.n}</strong>${f.nl}</p><section>${f.d.map(p=>`<p>${p}</p>`).join('')}</section><button type="button">Back to the line</button>`;dl.querySelector('button').onclick=()=>dl.close();dl.showModal()}}dl.onclick=v=>v.target===dl&&dl.close();
+const size=()=>{D=min(devicePixelRatio||1,1.75);W=innerWidth;Hh=innerHeight;c.width=W*D;c.height=Hh*D;c2.width=W*D;c2.height=Hh*D};onresize=size;size();
+const grain=document.createElement('canvas');grain.width=grain.height=256;{const q=grain.getContext('2d'),d=q.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=rnd();d.data[i]=11;d.data[i+1]=11;d.data[i+2]=12;d.data[i+3]=v>.62?170*rnd():0}q.putImageData(d,0,0)}const pat=g.createPattern(grain,'repeat');
+const draw=now=>{requestAnimationFrame(draw);const goal=max(60,where(scrollY/(document.documentElement.scrollHeight-Hh)));const dt=min(.034,(now-then)/1000||.016);then=now;vel+=((goal-tip)*26-vel*10.5)*dt;tip=max(40,min(N-1,tip+vel*dt));const e=min(N-1,floor(tip)),b=still?0:floor(now/125);
+ const wide=W>Hh,F=foc||A[0],k3=side*side*(3-2*side),fit=wide?min(1.4,W/1280):W/900,z=Math.exp(C[2][e])*min(1.15,max(.5,W/1250))*(1-k3)+F[4]*fit*k3,cx=C[0][e]*(1-k3)+F[2]*k3,cy=C[1][e]*(1-k3)+F[3]*k3;g.setTransform(D,0,0,D,0,0);g.fillStyle='#000';g.fillRect(0,0,W,Hh);g.translate(W/2+(W>Hh?W*.185*k3:0),Hh/2-(W>Hh?0:Hh*.2*k3));g.scale(z,z);g.translate(-cx,-cy);g.lineCap=g.lineJoin='round';
+ const X=W/2/z+60,Y=Hh/2/z+60,see=p=>abs(p[0]-cx)<X&&abs(p[1]-cy)<Y;g.strokeStyle='#f6f9fb';
+ for(const h of H){if(h[0]>e||!(abs(h[1]-cx)<X+90&&abs(h[2]-cy)<Y+90))continue;const k=min(1,(e-h[0])/26),j=J[(floor(h[1]*7+b*13)%N+N)%N];g.globalAlpha=h[6];g.lineWidth=h[5];g.beginPath();g.moveTo(h[1]+j[0],h[2]+j[1]);g.lineTo(h[1]+(h[3]-h[1])*k+j[1]*1.4,h[2]+(h[4]-h[2])*k+j[0]*1.4);g.stroke()}
+ const T=still?3:now/1000;l.setTransform(D,0,0,D,0,0);l.globalAlpha=1;l.fillStyle='#000';l.fillRect(0,0,W,Hh);l.translate(W/2+(W>Hh?W*.185*k3:0),Hh/2-(W>Hh?0:Hh*.2*k3));l.scale(z,z);l.translate(-cx,-cy);l.lineCap=l.lineJoin='round';l.strokeStyle=l.fillStyle='#f6f9fb';
+ mouse.vx+=((mouse.px-mouse.x)*70-mouse.vx*9)*dt;mouse.vy+=((mouse.py-mouse.y)*70-mouse.vy*9)*dt;mouse.x+=mouse.vx*dt;mouse.y+=mouse.vy*dt;
+ const mxw=(mouse.x-W/2-(W>Hh?W*.185*k3:0))/z+cx,myw=(mouse.y-Hh/2+(W>Hh?0:Hh*.2*k3))/z+cy,mr=80/z,pull=min(26,hypot(mouse.vx,mouse.vy)*.03)/z+9/z;
+ const at_=i=>{const p=P[i],a=i*.013;let X1=p[0]+(1.5*sin(a*2.1+T*.8)+1.1*sin(a*5.3-T*1.1))/z,Y1=p[1]+(1.9*sin(a*1.7-T*.7)+1.2*sin(a*4.1+T*1.3))/z;const dx=X1-mxw,dy=Y1-myw,d=hypot(dx,dy);if(d<mr*2.4){const f=Math.exp(-d*d/(mr*mr))*pull*1.6/(d+4/z);X1+=dx*f;Y1+=dy*f}return[X1,Y1]};
+ // mass flows along the line in slow beads
+ const u1=1/Math.pow(z,.72),bump=(i,sp,gap,w)=>{const q=(((i-T*sp)%gap)+gap)%gap-gap/2;return Math.exp(-q*q/(w*w))},fine=i=>i>Z[0]&&i<Z[1]?.42:i>Z[2]&&i<Z[3]?.66:1,wd=i=>fine(i)*(2.75+2.5*bump(i,16,310,13)+3.6*bump(i+90,9,730,19)+.5*sin(i*.045-T*.6))*u1;
+ let lp=null;for(let i=0;i<e;i+=3){if(!see(P[i])){lp=null;continue}const a=lp||at_(i),b=at_(min(e,i+3)),n=at_(min(e,i+6)),mx=(b[0]+n[0])/2,my=(b[1]+n[1])/2,st=lp?lp:a;const near=e-i<46?(46-e+i)/46:0;l.lineWidth=wd(i)+near*near*3.2*u1;l.beginPath();l.moveTo(st[0],st[1]);l.quadraticCurveTo(b[0],b[1],mx,my);l.stroke();g.globalAlpha=1;g.lineWidth=max(1.15/z,2.1*u1*fine(i));g.beginPath();g.moveTo(st[0],st[1]);g.quadraticCurveTo(b[0],b[1],mx,my);g.stroke();lp=[mx,my]}
+ const dot=(a,b,R,sx=1)=>{l.beginPath();l.ellipse(a,b,R*sx,R/sx,0,0,7);l.fill()},neck=(a,b,c1,w0,w1)=>{const h=c1-b;l.beginPath();l.moveTo(a-w0*2.6,b);l.bezierCurveTo(a-w0*.7,b+h*.10,a-w1,b+h*.35,a-w1,c1);l.lineTo(a+w1,c1);l.bezierCurveTo(a+w1,b+h*.35,a+w0*.7,b+h*.10,a+w0*2.6,b);l.fill()};
+ for(const d of DR){if(d.i>e-24||!see(P[d.i]))continue;const p=at_(d.i),R=d.R*u1,L=d.L*u1,u=((T+d.o)%d.T)/d.T*d.T,g0=d.T-1.9;
+  if(u<g0){const v=u/g0,m=Math.pow(v,1.6),sag=R*(.2+1.0*m)+L*.22*m*m+sin(T*2.3+d.o)*.5*u1;neck(p[0],p[1],p[1]+sag,R*(.35+.75*m),R*(.25+.62*m));dot(p[0],p[1]+sag,R*(.28+.72*m))}
+  else{const w=u-g0;if(w<.55){const v=w/.55,s1=v*v,y1=p[1]+R*1.2+L*.22+L*1.05*s1;neck(p[0],p[1],y1,R*(1.1-.65*v),max(.55*u1,R*.87*(1-v)*(1-v)));dot(p[0],y1,R*(1-.04*v),1-.10*v)}
+   else{const v=w-.55,y0=p[1]+R*1.2+L*1.27,fall=y0+150*u1*v+640*u1*v*v,wob=1+.22*Math.exp(-v*3.2)*sin(v*24);dot(p[0],fall,R*.96,wob*max(.80,1-v*.18));const back=Math.exp(-v*6.5)*Math.cos(v*17);if(v<.8)neck(p[0],p[1],p[1]+max(1*u1,(L*.75)*back+2*u1),R*.45,R*.12);if(v<.35)dot(p[0],y0-L*.30+v*120*u1,R*.2*(1-v/.35))}}}
+ for(const d of BIG){const n=min(1,max(0,(P[e][0]-d[0])/220));if(!n||!see([d[0],d[1]+90])||e<A[4][1])continue;const q=ease(n),Lg=d[2]*q*(1+(still?0:.035*sin(T*1.5+d[0])))+(still?0:sin(T*.9+d[0]*2)*3),sw=still?0:sin(T*.8+d[0])*4*q,R=25*q;l.save();l.translate(d[0],d[1]);l.rotate(sw*.006);neck(0,0,Lg,9*q,3.2*q+1);l.beginPath();l.moveTo(0,Lg-R*2.5);l.bezierCurveTo(R*.3,Lg-R*1.4,R,Lg-R*.7,R,Lg);l.arc(0,Lg,R,0,PI);l.bezierCurveTo(-R,Lg-R*.7,-R*.3,Lg-R*1.4,0,Lg-R*2.5);l.fill();l.restore()}
+ if(CELL&&e>CELL[4]-20){g.shadowColor='#fff';g.shadowBlur=30;g.globalAlpha=1;g.fillStyle='#f6f9fb';g.fillRect(CELL[0],CELL[1],CELL[2],CELL[3]);g.shadowBlur=0}
+ {const t=at_(e),pv=at_(max(0,e-5)),sp=min(1,abs(vel)/2600),want=1-sp*.42;tipV+=((want-tipR)*160-tipV*9)*dt;tipR+=tipV*dt;const R=7.4*u1*max(.4,tipR);l.save();l.translate(t[0],t[1]);l.rotate(Math.atan2(t[1]-pv[1],t[0]-pv[0]));l.beginPath();l.ellipse(0,0,R*(1+sp*.9),R*(1-sp*.25),0,0,7);l.fill();l.restore();
+  g.globalAlpha=1;const rg=g.createRadialGradient(t[0],t[1],0,t[0],t[1],58/z);rg.addColorStop(0,'rgba(225,238,248,.13)');rg.addColorStop(1,'rgba(225,238,248,0)');g.fillStyle=rg;g.beginPath();g.arc(t[0],t[1],58/z,0,7);g.fill()}
+ const at=A.find(a=>abs(a[1]-tip)<PLT*.055);document.querySelectorAll('.c').forEach(q=>q.classList.toggle('on',!!at&&q.id===at[0]));if(at)foc=at;side+=((at?1:0)-side)*.055;if(k3>.01){g.setTransform(D,0,0,D,0,0);const q=wide?g.createLinearGradient(W*.27,0,W*.43,0):g.createLinearGradient(0,Hh*.68,0,Hh*.52);q.addColorStop(0,`rgba(0,0,0,${k3})`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,Hh);l.setTransform(D,0,0,D,0,0);l.globalAlpha=1;l.fillStyle=q;l.fillRect(0,0,W,Hh)}window.info=[e,N,at&&at[0]]};requestAnimationFrame(draw);
+</script></html>

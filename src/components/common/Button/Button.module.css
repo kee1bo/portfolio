@@ -2,14 +2,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  padding: 0.72rem 1.3rem;
-  font-size: var(--text-sm);
+  gap: 0.55rem;
+  padding: 0.86rem 1.55rem;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
   font-weight: var(--font-medium);
-  letter-spacing: -0.005em;
+  letter-spacing: 0.02em;
   line-height: 1.1;
-  border-radius: 3px;
-  transition: all var(--transition-base);
+  border-radius: var(--radius-control);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-fast),
+    box-shadow var(--transition-base);
   cursor: pointer;
   border: 1px solid transparent;
   text-decoration: none;
@@ -18,8 +24,8 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid #0b1120;
-  outline-offset: 2px;
+  outline: 1.5px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .button:disabled {
@@ -28,65 +34,66 @@
   pointer-events: none;
 }
 
-/* Primary: Crisp Editorial Ink Button */
 .primary {
-  background: #0b1120;
-  color: #ffffff;
-  border-color: #0b1120;
+  background: #f5f5f5;
+  color: #050505;
+  border-color: #f5f5f5;
 }
 
 .primary:hover:not(:disabled) {
-  background: #1e293b;
-  color: #ffffff;
-  border-color: #1e293b;
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.14);
 }
 
 .primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
-/* Secondary: Architectural Hairline White Button */
 .secondary {
-  background: #ffffff;
-  color: #0b1120;
-  border-color: #cbd5e1;
+  background: rgba(10, 10, 10, 0.55);
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .secondary:hover:not(:disabled) {
-  background: #f8fafc;
-  color: #0b1120;
-  border-color: #0b1120;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
 }
 
-/* Ghost: Subtle Editorial Link Button */
+.secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .ghost {
-  background: rgba(255, 255, 255, 0.6);
-  color: #334155;
-  border-color: #d8e0ea;
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: var(--border-hairline);
 }
 
 .ghost:hover:not(:disabled) {
-  background: #ffffff;
-  color: #0b1120;
-  border-color: #0b1120;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
-/* Sizes */
 .small {
-  padding: 0.48rem 0.9rem;
+  padding: 0.52rem 1rem;
   font-size: var(--text-xs);
 }
 
 .medium {
-  padding: 0.68rem 1.2rem;
-  font-size: var(--text-sm);
+  padding: 0.86rem 1.55rem;
+  font-size: 0.85rem;
 }
 
 .large {
-  padding: 0.85rem 1.5rem;
+  padding: 0.96rem 1.75rem;
   font-size: 0.92rem;
 }

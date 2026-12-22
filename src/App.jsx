@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { SeasonProvider } from './context/SeasonContext';
 import Navigation from './components/common/Navigation/Navigation';
 import Footer from './components/common/Footer/Footer';
 import HomePage from './components/pages/HomePage';
@@ -13,10 +14,15 @@ import profileData from './data/profile.json';
 
 function App() {
   return (
-    <>
+    <SeasonProvider>
       <PageMeta />
       <Navigation sections={configData.sections} />
       <main>
+        <div
+          id="scroll-sentinel"
+          aria-hidden="true"
+          style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 24, pointerEvents: 'none' }}
+        />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<AllProjectsPage />} />
@@ -30,7 +36,7 @@ function App() {
         </Routes>
       </main>
       <Footer social={profileData.social} />
-    </>
+    </SeasonProvider>
   );
 }
 

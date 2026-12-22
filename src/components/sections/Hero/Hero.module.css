@@ -1,75 +1,170 @@
 .hero {
-  padding: calc(72px + var(--space-24)) 0 var(--space-20);
-  background: var(--color-bg-deep);
+  position: relative;
+  width: 100%;
+  min-height: clamp(660px, 100dvh, 1020px);
+  padding-top: 5.5rem;
+  padding-bottom: 7rem;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  background-color: #050505;
+  isolation: isolate;
 }
 
-.inner {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
+.shaderStage {
+  z-index: 0;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 24% 38%,
+      rgba(5, 5, 5, 0.56) 0%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.45) 0%,
+      transparent 18%,
+      transparent 82%,
+      #050505 100%
+    );
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--rail-max);
+  margin: auto;
+  padding: 0 var(--gutter);
+}
+
+.copyBlock {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 4vh;
 }
 
 .eyebrow {
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-6);
-}
-
-.headline {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: var(--space-6);
-  text-wrap: balance;
-}
-
-.intro {
-  font-size: var(--text-xl);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-  max-width: 62ch;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-normal);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #a8a8a8;
   margin-bottom: var(--space-4);
 }
 
-.meta {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-10);
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 4.75vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.022em;
+  color: #ffffff;
+  margin-bottom: var(--space-5);
+  max-width: 19ch;
+}
+
+.subtext {
+  font-family: var(--font-primary);
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.66;
+  color: #b5b5b5;
+  max-width: 46ch;
+  margin-bottom: var(--space-8);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-4);
 }
 
-
-.textLink {
-  font-size: var(--text-sm);
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.86rem 1.6rem;
+  border-radius: var(--radius-control);
+  background: #f5f5f5;
+  border: 1px solid #f5f5f5;
+  color: #050505;
+  font-size: 0.85rem;
   font-weight: var(--font-medium);
-  color: var(--color-text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--color-gray-300);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.textLink:hover {
-  color: var(--color-text-primary);
-  text-decoration-color: currentColor;
+.primaryBtn:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(255, 255, 255, 0.16);
+}
+
+.primaryBtn:active {
+  transform: scale(0.98);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.86rem 1.6rem;
+  border-radius: var(--radius-control);
+  background: rgba(10, 10, 10, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f5f5f5;
+  font-size: 0.85rem;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.secondaryBtn:active {
+  transform: scale(0.98);
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: calc(64px + var(--space-12)) 0 var(--space-12);
+    padding-top: 5.5rem;
+    padding-bottom: 5rem;
   }
 
-  .inner {
-    padding: 0 var(--space-4);
+  .actions {
+    width: 100%;
   }
 
-  .intro {
-    font-size: var(--text-lg);
+  .actions > * {
+    flex: 1;
   }
 }

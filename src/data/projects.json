@@ -558,7 +558,7 @@
       "featured": true,
       "isLive": false,
       "plainTitle": "A language model, built from scratch",
-      "plainMeta": "Research · 2024 – now",
+      "plainMeta": "Research · 2024 - now",
       "plainSummary": "Wrote and trained a 21M-parameter GPT-style model in PyTorch, tokenizer included. Now using it to test ways to make small models cheaper to run.",
       "pinned": true
     },
@@ -669,7 +669,7 @@
       "featured": true,
       "isLive": false,
       "plainTitle": "A trading engine that adapts to the market",
-      "plainMeta": "Research · 2024 – 2025",
+      "plainMeta": "Research · 2024 - 2025",
       "plainSummary": "First works out which of three market regimes it is in, then lets a reinforcement-learning agent decide what to do in that regime. Tested on historical data with no look-ahead."
     }
   ],

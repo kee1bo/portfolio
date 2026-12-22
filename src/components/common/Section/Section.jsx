@@ -1,13 +1,20 @@
 import PropTypes from 'prop-types';
 import styles from './Section.module.css';
 
-const Section = ({ id, title, children }) => {
+const Section = ({ id, title, subtitle, children }) => {
   return (
-    <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
+    <section
+      id={id}
+      className={styles.section}
+      aria-labelledby={`${id}-title`}
+    >
       <div className={styles.inner}>
-        <h2 id={`${id}-title`} className={styles.title}>
-          {title}
-        </h2>
+        <div className={styles.header}>
+          <h2 id={`${id}-title`} className={styles.title}>
+            {title}
+          </h2>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        </div>
         {children}
       </div>
     </section>
@@ -17,6 +24,7 @@ const Section = ({ id, title, children }) => {
 Section.propTypes = {
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
+  subtitle: PropTypes.string,
   children: PropTypes.node.isRequired,
 };
 

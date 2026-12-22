@@ -1,38 +1,25 @@
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import Button from '../common/Button/Button';
 import styles from './NotFound.module.css';
 
 const NotFound = () => {
-  const navigate = useNavigate();
-
   return (
-    <div className={styles.notFound}>
-      <motion.div
-        className={styles.content}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <span className={styles.codeTag}>HTTP 404 // ROUTE_NOT_RESOLVED</span>
-        <h1 className={styles.title}>404</h1>
-        <h2 className={styles.subtitle}>Endpoint or Case Study Not Found</h2>
-        <p className={styles.description}>
-          The requested route or deployment slug does not exist in <code>src/config/deployments.ts</code>.
+    <div className={styles.page}>
+      <div className={styles.container}>
+        <p className={styles.code}>404</p>
+        <h1 className={styles.title}>This page doesn&apos;t exist.</h1>
+        <p className={styles.text}>
+          It may have moved. The homepage and the project list are good places
+          to start.
         </p>
         <div className={styles.actions}>
-          <Button variant="primary" size="large" onClick={() => navigate('/')}>
-            ← Return to Portfolio Overview
+          <Button variant="primary" href="/">
+            Home
           </Button>
-          <Button
-            variant="secondary"
-            size="large"
-            onClick={() => navigate('/projects')}
-          >
-            Open Deployment Registry
+          <Button variant="secondary" href="/projects">
+            Projects
           </Button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

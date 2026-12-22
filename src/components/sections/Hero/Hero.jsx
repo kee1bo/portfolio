@@ -1,80 +1,61 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, EnvelopeSimple } from '@phosphor-icons/react';
 import PropTypes from 'prop-types';
-import Button from '../../common/Button/Button';
+import RiverCanvas from '../../common/RiverCanvas/RiverCanvas';
 import styles from './Hero.module.css';
 
 const Hero = ({ profile }) => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className={styles.hero} id="home" aria-label="Introduction">
-      <motion.div
-        className={styles.inner}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <p className={styles.eyebrow}>
-          {profile.name} · {profile.title}
-        </p>
+      {/* Full-Viewport Live WebGL "Reverse Flow" Ocean Surge & Parting Foam Shader */}
+      <RiverCanvas variant="hero" className={styles.shaderStage} />
 
-        <h1 className={styles.headline}>{profile.headline}</h1>
+      {/* Subtle Darkroom Readability Veil */}
+      <div className={styles.vignette} aria-hidden="true" />
 
-        <p className={styles.intro}>{profile.tagline}</p>
+      {/* High-Contrast Platinum-White Typography in the Abyssal Upper-Left */}
+      <div className={styles.container}>
+        <motion.div
+          className={styles.copyBlock}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className={styles.eyebrow}>{profile.title}</p>
 
-        <p className={styles.meta}>
-          {profile.credential} · {profile.location}
-        </p>
+          <h1 className={styles.headline}>
+            Ambiguous problems, turned into production AI.
+          </h1>
 
-        <div className={styles.actions}>
-          <Button variant="primary" href={`mailto:${profile.email}`}>
-            Email me
-          </Button>
-          <Button
-            variant="secondary"
-            href="/assets/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Resume
-          </Button>
-          {profile.social.github && (
-            <a
-              href={profile.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.textLink}
-            >
-              GitHub
+          <p className={styles.subtext}>
+            From first client call to production: sub-second voice agents,
+            hybrid search, and bitemporal financial engines where every number
+            reconciles.
+          </p>
+
+          <div className={styles.actions}>
+            <a href={`mailto:${profile.email}`} className={styles.primaryBtn}>
+              <EnvelopeSimple size={17} weight="regular" />
+              <span>Email me</span>
             </a>
-          )}
-          {profile.social.linkedin && (
-            <a
-              href={profile.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.textLink}
-            >
-              LinkedIn
-            </a>
-          )}
-        </div>
-      </motion.div>
+            <Link to="/projects" className={styles.secondaryBtn}>
+              <span>Explore all work</span>
+              <ArrowRight size={16} weight="regular" />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };
 
 Hero.propTypes = {
   profile: PropTypes.shape({
-    name: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
-    headline: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-    credential: PropTypes.string,
-    location: PropTypes.string,
     email: PropTypes.string.isRequired,
-    social: PropTypes.shape({
-      github: PropTypes.string,
-      linkedin: PropTypes.string,
-    }).isRequired,
   }).isRequired,
 };
 

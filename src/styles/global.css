@@ -1,4 +1,4 @@
-/* CSS Reset & DeepMind Institute Editorial Global Canvas */
+/* CSS Reset & Reverse-Flow Monochrome Global Canvas */
 
 *,
 *::before,
@@ -11,8 +11,9 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  color-scheme: light;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -moz-osx-font-smoothing: grayscale;
 }
 
@@ -21,49 +22,46 @@ body {
   font-size: var(--text-base);
   font-weight: var(--font-normal);
   line-height: var(--leading-normal);
-  color: var(--color-text-primary);
-  background-color: #ffffff;
-  min-height: 100vh;
+  color: var(--ink-primary);
+  background-color: var(--surface-canvas);
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 
-/* Custom Selection & Scrollbar */
 ::selection {
-  background: rgba(147, 197, 253, 0.45);
-  color: #0b1120;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+  background: #262626;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #525252;
 }
 
-/* Editorial Typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   line-height: var(--leading-tight);
   margin-bottom: var(--space-4);
   letter-spacing: -0.02em;
-  color: var(--color-text-primary);
+  color: var(--ink-primary);
 }
 
 h1 {
@@ -75,19 +73,7 @@ h2 {
 }
 
 h3 {
-  font-size: var(--text-3xl);
-}
-
-h4 {
   font-size: var(--text-2xl);
-}
-
-h5 {
-  font-size: var(--text-xl);
-}
-
-h6 {
-  font-size: var(--text-lg);
 }
 
 p {
@@ -95,19 +81,19 @@ p {
 }
 
 a {
-  color: var(--color-text-primary);
+  color: var(--ink-primary);
   text-decoration: none;
-  transition: color var(--transition-base);
+  transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--color-accent-cyan);
+  color: #ffffff;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
+  outline: 1.5px solid #ffffff;
+  outline-offset: 3px;
 }
 
 ul,
@@ -167,50 +153,13 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1320px;
+  max-width: var(--rail-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-6);
-  padding-right: var(--space-6);
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding-left: var(--space-8);
-    padding-right: var(--space-8);
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    padding-left: var(--space-12);
-    padding-right: var(--space-12);
-  }
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 section {
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
   position: relative;
-}
-
-@media (min-width: 768px) {
-  section {
-    padding-top: var(--space-24);
-    padding-bottom: var(--space-24);
-  }
-}
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: var(--text-4xl);
-  }
-
-  h2 {
-    font-size: var(--text-3xl);
-  }
-
-  h3 {
-    font-size: var(--text-2xl);
-  }
 }

@@ -5,7 +5,7 @@
 .container {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding: 0 var(--gutter);
 }
 
 .back {
@@ -131,15 +131,11 @@
   color: var(--color-text-muted);
 }
 
-/* Architecture diagram on blueprint grid */
+/* Architecture diagram on subtle surface */
 .diagram {
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(to right, rgba(203, 213, 225, 0.32) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(203, 213, 225, 0.32) 1px, transparent 1px);
-  background-size: 16px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background-color: var(--surface-elevated);
   padding: var(--space-6);
   overflow-x: auto;
 }
@@ -325,11 +321,103 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: calc(64px + var(--space-10)) 0 var(--space-12);
+    padding: calc(60px + var(--space-10)) 0 var(--space-12);
   }
 
-  .container {
-    padding: 0 var(--space-4);
+  .back {
+    margin-bottom: var(--space-6);
+  }
+
+  .header {
+    margin-bottom: var(--space-10);
+  }
+
+  .meta {
+    font-size: 0.8125rem;
+  }
+
+  .title {
+    font-size: 2.125rem;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    margin-bottom: var(--space-6);
+  }
+
+  .figure {
+    min-height: 210px;
+  }
+
+  .header {
+    gap: var(--space-6);
+  }
+
+  .facts {
+    margin-bottom: 0;
+  }
+
+  .actions {
+    margin-top: var(--space-6);
+  }
+
+  .block {
+    padding-top: var(--space-8);
+    margin-bottom: var(--space-10);
+  }
+
+  .label {
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .results {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .resultValue {
+    font-size: var(--text-2xl);
+  }
+
+  .diagram {
+    padding: var(--space-4);
+  }
+
+  .diagram pre {
+    font-size: 0.68rem;
+  }
+
+  .decisions {
+    gap: var(--space-6);
+  }
+
+  .decision {
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: var(--space-2);
+  }
+
+  .decisionTitle {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+  }
+
+  .traceStep {
+    padding: var(--space-4);
+  }
+
+  .footerNav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+
+  .next {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .facts {

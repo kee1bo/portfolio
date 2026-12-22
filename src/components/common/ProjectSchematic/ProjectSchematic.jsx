@@ -1,725 +1,325 @@
-import React from 'react';
+import { useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import styles from './ProjectSchematic.module.css';
 
-const SCHEMATIC_META = {
-  'autonomous-course-engine': {
-    fig: 'FIG. 01 // DAG-SCORM',
-    spec: 'TENANT_ISO · RAGAS',
-    accentBg: 'rgba(219, 234, 254, 0.22)'
-  },
-  'realtime-voice-cx-agent': {
-    fig: 'FIG. 02 // VOICE-CX',
-    spec: 'TTFT < 350MS · ZERO-TRUST',
-    accentBg: 'rgba(209, 250, 229, 0.22)'
-  },
-  'reservoir-evergreen-analytics': {
-    fig: 'FIG. 03 // RESERVOIR',
-    spec: 'AS_KNOWN_AT · BITEMPORAL',
-    accentBg: 'rgba(252, 231, 243, 0.22)'
-  },
-  'altium-evergreen-funds': {
-    fig: 'FIG. 04 // ALTIUM-FUND',
-    spec: '2,000 MC TRIALS · WATERFALL',
-    accentBg: 'rgba(207, 250, 254, 0.24)'
-  },
-  'first-principles-slm-compression': {
-    fig: 'FIG. 05 // SLM-CSA2',
-    spec: '21M BPE · H(X_T) PATCH',
-    accentBg: 'rgba(224, 231, 255, 0.24)'
-  },
-  'hierarchical-rl-quant-engine': {
-    fig: 'FIG. 06 // HMM-PPO',
-    spec: '3-REGIME · CVAR GUARD',
-    accentBg: 'rgba(254, 243, 199, 0.24)'
-  },
-  'scholar-hybrid-rag': {
-    fig: 'FIG. 07 // HYBRID-RRF',
-    spec: 'HNSW + BM25 · K=60',
-    accentBg: 'rgba(224, 242, 254, 0.22)'
-  },
-  'cairn-private-credit-monitor': {
-    fig: 'FIG. 08 // CAIRN-CREDIT',
-    spec: '9-DIM COVENANT · EDGAR',
-    accentBg: 'rgba(209, 250, 229, 0.22)'
-  },
-  'voiceops-call-intelligence': {
-    fig: 'FIG. 09 // VOICEOPS-QA',
-    spec: 'DIARIZED RUBRIC · SSE',
-    accentBg: 'rgba(255, 237, 213, 0.24)'
-  },
-  'invoice-layout-clustering-cv': {
-    fig: 'FIG. 10 // LAYOUT-HDBSCAN',
-    spec: '89% ACC · HUNGARIAN',
-    accentBg: 'rgba(243, 232, 255, 0.24)'
-  },
-  'commercial-truck-parking-cv': {
-    fig: 'FIG. 11 // YARD-VISION',
-    spec: 'STALL FSM · AUTO-LEDGER',
-    accentBg: 'rgba(204, 251, 241, 0.22)'
-  },
-  'enterprise-doc-forensics': {
-    fig: 'FIG. 12 // DOC-FORENSICS',
-    spec: 'ELA + EXIF · XREF TREE',
-    accentBg: 'rgba(255, 228, 230, 0.22)'
-  },
-  'island-wayland-voice-runtime': {
-    fig: 'FIG. 13 // WAYLAND-ISLAND',
-    spec: '60FPS · 6-WORKER POOL',
-    accentBg: 'rgba(219, 234, 254, 0.24)'
+const VERTEX_SHADER = `
+attribute vec2 a_pos;
+varying vec2 v_uv;
+void main() {
+  v_uv = a_pos * 0.5 + 0.5;
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+/**
+ * Bespoke Procedural "Reverse Flow" Fluid & Sea-Foam Shader Plates for each system.
+ * Uses the exact same organic Voronoi sea-foam lace, ridged spray streaks, and
+ * abyssal black water as the Hero, bounded by a fractal-warped non-rectangular
+ * organic mask so every plate emerges naturally out of the dark void without
+ * stiff geometric shapes or boxy borders.
+ */
+const FRAGMENT_SHADER = `
+precision highp float;
+varying vec2 v_uv;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_pattern;
+uniform float u_seed;
+
+vec2 hash2(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return fract(sin(p) * 43758.5453123);
+}
+
+float hash1(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash1(i + vec2(0.0, 0.0)), hash1(i + vec2(1.0, 0.0)), u.x),
+    mix(hash1(i + vec2(0.0, 1.0)), hash1(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 5; i++) {
+    v += a * vnoise(p);
+    p = rot * p * 2.04;
+    a *= 0.5;
   }
+  return v;
+}
+
+float ridgedFbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  float weight = 1.0;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 5; i++) {
+    float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
+    n = n * n * weight;
+    weight = clamp(n * 1.8, 0.0, 1.0);
+    v += n * a;
+    p = rot * p * 2.12;
+    a *= 0.5;
+  }
+  return v;
+}
+
+float foamLace(vec2 p) {
+  vec2 n = floor(p);
+  vec2 f = fract(p);
+  float f1 = 8.0;
+  float f2 = 8.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j));
+      vec2 o = hash2(n + g);
+      vec2 r = g + o - f;
+      float d = dot(r, r);
+      if (d < f1) {
+        f2 = f1;
+        f1 = d;
+      } else if (d < f2) {
+        f2 = d;
+      }
+    }
+  }
+  return 1.0 - smoothstep(0.02, 0.24, sqrt(f2) - sqrt(f1));
+}
+
+void main() {
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  vec2 uv = v_uv;
+  vec2 c = (uv - 0.5) * vec2(aspect, 1.0);
+  float t = u_time * 0.2 + u_seed;
+
+  vec2 warp = vec2(fbm(c * 4.5 + t * 0.4), fbm(c * 4.5 - t * 0.35 + 5.2));
+  float lace = clamp(
+    foamLace(c * 18.0 + warp * 2.6 - t * 0.5) * 0.72 +
+    foamLace(c * 42.0 + warp * 3.4 + t * 0.7) * 0.52,
+    0.0,
+    1.0
+  );
+
+  float lum = 0.0;
+
+  // PATTERN 0: Bitemporal Colliding Shear Currents (Reservoir / Altium)
+  if (u_pattern < 0.5) {
+    float shear = c.y + 0.22 * sin(c.x * 3.2 + warp.x * 2.2) + (warp.y - 0.5) * 0.26;
+    float eyeDist = length(c + (warp - 0.5) * 0.14);
+    float crest = exp(-pow(shear / 0.055, 2.0)) * (0.65 + 0.55 * lace);
+    float streaksA = pow(ridgedFbm(vec2(c.x * 3.0 - t * 0.9, shear * 18.0)), 3.0) * exp(-abs(shear) * 4.5);
+    float eyeHalo = exp(-pow((eyeDist - 0.14) / 0.032, 2.0)) * (0.7 + 0.4 * lace);
+    float eyeVoid = 1.0 - 0.85 * smoothstep(0.13, 0.04, eyeDist);
+    lum = (crest + streaksA * 0.75 + eyeHalo) * eyeVoid;
+  }
+  // PATTERN 1: Ragged Acoustic Surge & Parting Wake (Voice CX / VoiceOps)
+  else if (u_pattern < 1.5) {
+    vec2 src = vec2(-0.18 * aspect, 0.0) + (warp - 0.5) * 0.09;
+    vec2 rel = c - src;
+    float r = length(rel) + (warp.x - 0.5) * 0.16;
+    float ang = atan(rel.y, rel.x);
+    float arcMask = smoothstep(2.2, 0.3, abs(ang));
+    float waves = sin(r * 26.0 - t * 3.4 + warp.y * 2.5) * 0.5 + 0.5;
+    waves = pow(waves, 4.5) * exp(-r * 1.45) * arcMask;
+    float leadFront = exp(-pow((r - 0.38) / 0.045, 2.0)) * arcMask;
+    float spray = pow(ridgedFbm(vec2(ang * 7.0, r * 4.0 - t * 1.2)), 3.2) * exp(-r * 1.6) * 0.55;
+    lum = (waves * (0.55 + 0.65 * lace) + leadFront * (0.75 + 0.4 * lace) + spray);
+  }
+  // PATTERN 2: Braided Tributary Rapids & Confluence (Course Engine / RAG)
+  else if (u_pattern < 2.5) {
+    float b1 = c.y - 0.18 * exp(-c.x * 1.8) + (warp.x - 0.5) * 0.22;
+    float b2 = c.y + 0.18 * exp(-c.x * 1.8) + (warp.y - 0.5) * 0.22;
+    float b3 = c.y + (warp.x - warp.y) * 0.16;
+    float s1 = exp(-pow(b1 / 0.042, 2.0));
+    float s2 = exp(-pow(b2 / 0.042, 2.0));
+    float s3 = exp(-pow(b3 / 0.036, 2.0)) * smoothstep(-0.15, 0.35, c.x);
+    float spray = pow(ridgedFbm(vec2(c.x * 2.6 - t * 1.1, c.y * 16.0 + warp.x * 3.0)), 2.8) * 0.5;
+    lum = (s1 + s2 + s3) * (0.58 + 0.58 * lace) + spray * clamp(s1 + s2 + s3 + 0.2, 0.0, 1.0);
+  }
+  // PATTERN 3: Spiraling Singularity Vortex (21M SLM / RL Quant)
+  else {
+    vec2 vc = c + (warp - 0.5) * 0.08;
+    float r = length(vc);
+    float a = atan(vc.y, vc.x) + 1.45 / (r + 0.16) - t * 0.55;
+    vec2 spiralUV = vec2(cos(a), sin(a)) * r * 12.0;
+    float arms = pow(ridgedFbm(vec2(a * 2.8, log(r + 0.08) * 3.5 - t * 0.8)), 2.8);
+    float rim = exp(-pow((r - 0.13) / 0.03, 2.0)) * (0.8 + 0.4 * lace);
+    float coreVoid = smoothstep(0.05, 0.125, r);
+    lum = (arms * exp(-r * 1.8) * (0.6 + 0.6 * lace) + rim) * coreVoid;
+  }
+
+  // Irregular, non-perfect fractal-feathered outer boundary so zero boxy edges appear
+  float edgeNoise = (fbm(uv * 5.2 + u_seed) - 0.5) * 0.28;
+  float radialDist = length((uv - 0.5) * vec2(1.05, 1.12)) + edgeNoise;
+  float organicShapeMask = 1.0 - smoothstep(0.28, 0.54, radialDist);
+
+  lum = clamp(lum * organicShapeMask, 0.0, 1.0);
+  lum = lum * lum * (3.0 - 2.0 * lum) * 0.3 + lum * 0.7;
+  vec3 col = mix(vec3(0.031), vec3(0.97), lum);
+
+  gl_FragColor = vec4(col, lum);
+}
+`;
+
+const PATTERN_BY_SLUG = {
+  'reservoir-evergreen-analytics': { pattern: 0.0, seed: 1.4 },
+  'altium-evergreen-funds': { pattern: 0.0, seed: 8.7 },
+  'realtime-voice-cx-agent': { pattern: 1.0, seed: 3.1 },
+  'voiceops-call-intelligence': { pattern: 1.0, seed: 11.2 },
+  'island-wayland-voice-runtime': { pattern: 1.0, seed: 19.4 },
+  'autonomous-course-engine': { pattern: 2.0, seed: 5.6 },
+  'scholar-hybrid-rag': { pattern: 2.0, seed: 14.3 },
+  'cairn-private-credit-monitor': { pattern: 2.0, seed: 22.8 },
+  'first-principles-slm-compression': { pattern: 3.0, seed: 7.9 },
+  'hierarchical-rl-quant-engine': { pattern: 3.0, seed: 16.5 },
+  'invoice-layout-clustering-cv': { pattern: 2.0, seed: 27.1 },
+  'commercial-truck-parking-cv': { pattern: 0.0, seed: 31.4 },
+  'enterprise-doc-forensics': { pattern: 3.0, seed: 36.2 },
 };
 
-const renderSchematicGeometry = (slug) => {
-  switch (slug) {
-    /* 1. Autonomous Course Generation & Pedagogical Eval Engine:
-       Isometric Multi-Stage DAG planes + Ragas Pedagogical Eval Rings (Soft Sky Blue) */
-    case 'autonomous-course-engine':
-      return (
-        <g>
-          {/* Outer dashed pedagogical rubric orbit */}
-          <circle
-            cx="120"
-            cy="100"
-            r="72"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* Translucent Sky-Blue Isometric Curriculum Plane */}
-          <polygon
-            points="52,112 120,74 188,112 120,150"
-            fill="rgba(147, 197, 253, 0.52)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Upper Stage Plane (Outline -> Slides -> SCORM) */}
-          <polygon
-            points="64,86 120,54 176,86 120,118"
-            fill="rgba(186, 230, 253, 0.42)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Vertical Tenant Isolation Pillar Axis */}
-          <line x1="120" y1="22" x2="120" y2="178" stroke="#0f172a" strokeWidth="1.1" />
-          <line x1="52" y1="112" x2="52" y2="62" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="188" y1="112" x2="188" y2="62" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Inner Ragas Verification Ring */}
-          <ellipse
-            cx="120"
-            cy="86"
-            rx="34"
-            ry="18"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1.15"
-          />
-          {/* DAG Checkpoint Nodes */}
-          <circle cx="120" cy="54" r="3.5" fill="#0f172a" />
-          <circle cx="64" cy="86" r="3.2" fill="#0f172a" />
-          <circle cx="176" cy="86" r="3.2" fill="#0f172a" />
-          <circle cx="120" cy="118" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="150" r="3.5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.4" />
-          <circle cx="120" cy="86" r="4" fill="#0284c7" />
-        </g>
-      );
-
-    /* 2. Low-Latency Cascaded Telephony CX Agent:
-       Inspired by Screenshot 1 Top-Right: Concentric acoustic wave rings + Mint Green Zero-Trust Qdrant Filter Lens */
-    case 'realtime-voice-cx-agent':
-      return (
-        <g>
-          {/* Concentric Acoustic Propagation Rings */}
-          <circle
-            cx="120"
-            cy="100"
-            r="74"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-            className={styles.orbitLine}
-          />
-          <circle
-            cx="120"
-            cy="100"
-            r="54"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1.1"
-          />
-          {/* Mint Green Zero-Trust Qdrant Retrieval Core */}
-          <circle
-            cx="120"
-            cy="100"
-            r="34"
-            fill="rgba(167, 243, 208, 0.62)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Horizontal & Vertical Streaming Axes */}
-          <line x1="28" y1="100" x2="212" y2="100" stroke="#0f172a" strokeWidth="1" />
-          <line x1="120" y1="18" x2="120" y2="182" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Acoustic Harmonic Wave Curve */}
-          <path
-            d="M 46 100 Q 65 66, 84 100 T 120 100 T 156 100 T 194 100"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1.35"
-          />
-          {/* Cascaded Stage Anchor Nodes (STT -> RAG -> LLM -> TTS) */}
-          <circle cx="46" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="86" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="100" r="4" fill="#059669" />
-          <circle cx="154" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="194" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="46" r="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.3" />
-          <circle cx="120" cy="154" r="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.3" />
-        </g>
-      );
-
-    /* 3. Reservoir — Institutional Evergreen Fund Performance & Bitemporal Reconciliation:
-       Inspired directly by Screenshot 2 Top Card: Rose-Pink Bitemporal Cylinder + Equilibrium Axis + Orbit */
-    case 'reservoir-evergreen-analytics':
-      return (
-        <g>
-          {/* Outer Bitemporal Audit Orbit */}
-          <circle
-            cx="120"
-            cy="100"
-            r="68"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* Bitemporal Ledger Cylinder Body (Rose Pastel) */}
-          <path
-            d="M 78 78 L 78 124 A 42 15 0 0 0 162 124 L 162 78 Z"
-            fill="rgba(251, 207, 232, 0.62)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Cylinder Top Ellipse (as_known_at Cutoff Plane) */}
-          <ellipse
-            cx="120"
-            cy="78"
-            rx="42"
-            ry="15"
-            fill="rgba(252, 231, 243, 0.85)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Cylinder Bottom Dashed Hidden Arc */}
-          <ellipse
-            cx="120"
-            cy="124"
-            rx="42"
-            ry="15"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-          {/* Vertical Reconciliation Equilibrium Axis */}
-          <line x1="120" y1="22" x2="120" y2="178" stroke="#0f172a" strokeWidth="1.2" />
-          {/* Horizontal Tolerance Chord */}
-          <line x1="42" y1="102" x2="198" y2="102" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Anchor Nodes */}
-          <circle cx="120" cy="32" r="4" fill="#0f172a" />
-          <circle cx="120" cy="78" r="3.5" fill="#e11d48" />
-          <circle cx="120" cy="139" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="168" r="3.5" fill="#0f172a" />
-          <circle cx="78" cy="102" r="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.3" />
-          <circle cx="162" cy="102" r="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.3" />
-        </g>
-      );
-
-    /* 4. Altium — Dual-Workspace Evergreen Fund Pacing & Monte Carlo Liquidity Engine:
-       Inspired directly by Screenshot 2 Second Card: Isometric Cube inside Hexagonal Liquidity Boundary (Ice Cyan/Blue) */
-    case 'altium-evergreen-funds':
-      return (
-        <g>
-          {/* Outer Monte Carlo Confidence Ring */}
-          <circle
-            cx="120"
-            cy="100"
-            r="72"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* Translucent Ice-Blue Isometric Liquidity Cube Top & Left/Right Faces */}
-          <polygon
-            points="120,44 168,72 120,100 72,72"
-            fill="rgba(165, 243, 252, 0.65)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          <polygon
-            points="72,72 120,100 120,156 72,128"
-            fill="rgba(147, 197, 253, 0.42)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          <polygon
-            points="168,72 120,100 120,156 168,128"
-            fill="rgba(224, 242, 254, 0.55)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Internal Dashed Dual-Workspace Diagonal Vectors */}
-          <line x1="72" y1="128" x2="168" y2="72" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="72" y1="72" x2="168" y2="128" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="120" y1="24" x2="120" y2="176" stroke="#0f172a" strokeWidth="1" />
-          {/* Vertex Anchor Nodes */}
-          <circle cx="120" cy="44" r="3.5" fill="#0f172a" />
-          <circle cx="168" cy="72" r="3.5" fill="#0f172a" />
-          <circle cx="72" cy="72" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="100" r="4" fill="#0284c7" />
-          <circle cx="72" cy="128" r="3.5" fill="#0f172a" />
-          <circle cx="168" cy="128" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="156" r="3.5" fill="#0f172a" />
-        </g>
-      );
-
-    /* 5. First-Principles 21M PyTorch Transformer & SLM Compression (BPE vs Entropy Patching + CSA2):
-       Inspired by Screenshot 1 Left Featured Card: Cascaded CSA2 KV-Sharing Planes (Full -> Reindex -> Reuse) in Lavender */
-    case 'first-principles-slm-compression':
-      return (
-        <g>
-          {/* Outer Attention Context Ring */}
-          <circle
-            cx="120"
-            cy="100"
-            r="74"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* Layer 1: Full KV Producer Plane (Lavender Fill) */}
-          <polygon
-            points="54,74 114,44 154,68 94,98"
-            fill="rgba(199, 210, 254, 0.68)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Layer 2: Reindex Projection Plane */}
-          <polygon
-            points="68,102 128,72 168,96 108,126"
-            fill="rgba(224, 231, 255, 0.55)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Layer 3: Direct KV-Reuse Plane */}
-          <polygon
-            points="82,130 142,100 182,124 122,154"
-            fill="rgba(165, 180, 252, 0.38)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Cross-Layer KV Pointer Vectors */}
-          <line x1="104" y1="71" x2="132" y2="127" stroke="#0f172a" strokeWidth="1.2" />
-          <line x1="54" y1="74" x2="82" y2="130" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="154" y1="68" x2="182" y2="124" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Entropy Spike Nodes */}
-          <circle cx="104" cy="71" r="4" fill="#4f46e5" />
-          <circle cx="118" cy="99" r="3.5" fill="#0f172a" />
-          <circle cx="132" cy="127" r="3.5" fill="#0f172a" />
-          <circle cx="54" cy="74" r="3" fill="#0f172a" />
-          <circle cx="182" cy="124" r="3" fill="#0f172a" />
-        </g>
-      );
-
-    /* 6. Hierarchical Regime-Switching RL Quantitative Engine (HMM + PPO):
-       3-State Markov Regime Simplex Triangle + PPO Policy Trajectory & Warm Amber Fill */
-    case 'hierarchical-rl-quant-engine':
-      return (
-        <g>
-          {/* Outer Markov State-Space Circle */}
-          <circle
-            cx="120"
-            cy="102"
-            r="70"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* 3-Regime Probability Simplex (Warm Amber Fill) */}
-          <polygon
-            points="120,36 180,140 60,140"
-            fill="rgba(253, 230, 138, 0.56)"
-            stroke="#0f172a"
-            strokeWidth="1.25"
-            className={styles.accentShape}
-          />
-          {/* Inner Equilibrium Inscribed Circle */}
-          <circle
-            cx="120"
-            cy="105"
-            r="34"
-            fill="rgba(254, 243, 199, 0.5)"
-            stroke="#0f172a"
-            strokeWidth="1.1"
-          />
-          {/* Centroid & Regime Transition Lines */}
-          <line x1="120" y1="36" x2="120" y2="140" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="60" y1="140" x2="150" y2="88" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="180" y1="140" x2="90" y2="88" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* PPO Policy Trajectory Curve */}
-          <path
-            d="M 48 124 C 88 124, 102 72, 120 105 C 138 138, 158 68, 192 68"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1.4"
-          />
-          {/* Regime Vertex Nodes (Bull, Bear, Sideways) */}
-          <circle cx="120" cy="36" r="4" fill="#0f172a" />
-          <circle cx="180" cy="140" r="4" fill="#0f172a" />
-          <circle cx="60" cy="140" r="4" fill="#0f172a" />
-          <circle cx="120" cy="105" r="4" fill="#d97706" />
-        </g>
-      );
-
-    /* 7. Scholar: Hybrid Dense-Sparse RAG (Qdrant HNSW + BM25 + RRF):
-       Dual Intersecting Retrieval Spheres + Central Reciprocal Rank Fusion Lens */
-    case 'scholar-hybrid-rag':
-      return (
-        <g>
-          {/* Dense HNSW Sphere */}
-          <circle
-            cx="96"
-            cy="100"
-            r="48"
-            fill="rgba(186, 230, 253, 0.48)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Sparse BM25 Sphere */}
-          <circle
-            cx="144"
-            cy="100"
-            r="48"
-            fill="rgba(199, 210, 254, 0.45)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          {/* Outer Bounding Synthesis Orbit */}
-          <circle
-            cx="120"
-            cy="100"
-            r="74"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-          {/* RRF Convergence Axis */}
-          <line x1="120" y1="26" x2="120" y2="174" stroke="#0f172a" strokeWidth="1.15" />
-          <line x1="36" y1="100" x2="204" y2="100" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Nodes */}
-          <circle cx="96" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="144" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="60" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="140" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="100" r="4.5" fill="#0284c7" />
-        </g>
-      );
-
-    /* 8. Cairn — Private Credit Portfolio Monitoring & SEC EDGAR Covenant Risk Engine:
-       Multi-Axis Covenant Radar Polygon & Concentric Threshold Rings (Mint Emerald) */
-    case 'cairn-private-credit-monitor':
-      return (
-        <g>
-          <circle
-            cx="120"
-            cy="100"
-            r="70"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          <circle
-            cx="120"
-            cy="100"
-            r="46"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-          />
-          {/* Covenant Risk Polygon */}
-          <polygon
-            points="120,38 168,66 158,128 120,154 74,124 78,68"
-            fill="rgba(167, 243, 208, 0.55)"
-            stroke="#0f172a"
-            strokeWidth="1.25"
-            className={styles.accentShape}
-          />
-          {/* Radial Stress Axes */}
-          <line x1="120" y1="30" x2="120" y2="170" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="58" y1="64" x2="182" y2="136" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="182" y1="64" x2="58" y2="136" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          {/* Covenant Breach / Safe Nodes */}
-          <circle cx="120" cy="38" r="3.5" fill="#0f172a" />
-          <circle cx="168" cy="66" r="3.5" fill="#0f172a" />
-          <circle cx="158" cy="128" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="154" r="3.5" fill="#0f172a" />
-          <circle cx="74" cy="124" r="3.5" fill="#0f172a" />
-          <circle cx="78" cy="68" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="100" r="4" fill="#059669" />
-        </g>
-      );
-
-    /* 9. VoiceOps — Post-Call QA & Coaching Intelligence:
-       Dual Speaker Diarization Planes + Evaluation Rubric Diamond (Soft Peach/Amber) */
-    case 'voiceops-call-intelligence':
-      return (
-        <g>
-          <circle
-            cx="120"
-            cy="100"
-            r="68"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-          />
-          <polygon
-            points="120,40 180,100 120,160 60,100"
-            fill="rgba(254, 215, 170, 0.58)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          <rect
-            x="88"
-            y="68"
-            width="64"
-            height="64"
-            fill="rgba(255, 255, 255, 0.65)"
-            stroke="#0f172a"
-            strokeWidth="1.15"
-          />
-          <line x1="40" y1="100" x2="200" y2="100" stroke="#0f172a" strokeWidth="1" />
-          <line x1="120" y1="30" x2="120" y2="170" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <circle cx="120" cy="40" r="3.5" fill="#0f172a" />
-          <circle cx="180" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="160" r="3.5" fill="#0f172a" />
-          <circle cx="60" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="100" r="4" fill="#ea580c" />
-        </g>
-      );
-
-    /* 10. Unsupervised Invoice Layout Clustering & Multi-Modal Extraction:
-       Document Spatial Bounding Boxes + HDBSCAN Density Manifold (Soft Violet) */
-    case 'invoice-layout-clustering-cv':
-      return (
-        <g>
-          {/* Document Page Frame */}
-          <rect
-            x="64"
-            y="36"
-            width="112"
-            height="128"
-            fill="rgba(233, 213, 255, 0.45)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Structural Layout Regions */}
-          <rect x="76" y="48" width="48" height="22" fill="#ffffff" stroke="#0f172a" strokeWidth="1.1" />
-          <rect x="76" y="80" width="88" height="36" fill="rgba(199, 210, 254, 0.55)" stroke="#0f172a" strokeWidth="1.1" />
-          <rect x="116" y="126" width="48" height="24" fill="#ffffff" stroke="#0f172a" strokeWidth="1.1" />
-          {/* HDBSCAN Centroid Projection Orbit */}
-          <circle
-            cx="120"
-            cy="100"
-            r="72"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-          />
-          {/* Bipartite Graph Edges */}
-          <line x1="100" y1="59" x2="120" y2="98" stroke="#0f172a" strokeWidth="1.1" />
-          <line x1="120" y1="98" x2="140" y2="138" stroke="#0f172a" strokeWidth="1.1" />
-          <circle cx="100" cy="59" r="3.5" fill="#0f172a" />
-          <circle cx="120" cy="98" r="4" fill="#7c3aed" />
-          <circle cx="140" cy="138" r="3.5" fill="#0f172a" />
-        </g>
-      );
-
-    /* 11. Commercial Truck Parking CV & Automated Yard Billing:
-       Isometric Yard Stall Grid + Camera Frustum Projection Cone (Teal Cyan) */
-    case 'commercial-truck-parking-cv':
-      return (
-        <g>
-          {/* Isometric Yard Plane */}
-          <polygon
-            points="44,126 120,86 196,126 120,166"
-            fill="rgba(153, 246, 228, 0.55)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          {/* Stall Partition Lines */}
-          <line x1="70" y1="112" x2="146" y2="152" stroke="#0f172a" strokeWidth="1" />
-          <line x1="96" y1="99" x2="172" y2="139" stroke="#0f172a" strokeWidth="1" />
-          {/* Camera Frustum Projection Rays from Top Sensor Node */}
-          <line x1="120" y1="34" x2="44" y2="126" stroke="#0f172a" strokeWidth="1" strokeDasharray="3.5 3.5" />
-          <line x1="120" y1="34" x2="196" y2="126" stroke="#0f172a" strokeWidth="1" strokeDasharray="3.5 3.5" />
-          <line x1="120" y1="34" x2="120" y2="166" stroke="#0f172a" strokeWidth="1.1" />
-          <circle cx="120" cy="34" r="4.5" fill="#0f172a" />
-          <circle cx="120" cy="126" r="4" fill="#0d9488" />
-          <circle cx="82" cy="126" r="3" fill="#0f172a" />
-          <circle cx="158" cy="126" r="3" fill="#0f172a" />
-        </g>
-      );
-
-    /* 12. Enterprise Document Forensics & Tamper-Detection Pipeline:
-       Error Level Analysis (ELA) Inspection Lens + PDF XRef Tree (Soft Rose) */
-    case 'enterprise-doc-forensics':
-      return (
-        <g>
-          <circle
-            cx="120"
-            cy="100"
-            r="68"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          <rect
-            x="72"
-            y="52"
-            width="96"
-            height="96"
-            fill="rgba(254, 205, 211, 0.52)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-            className={styles.accentShape}
-          />
-          <circle
-            cx="120"
-            cy="100"
-            r="34"
-            fill="rgba(255, 255, 255, 0.78)"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          <line x1="72" y1="52" x2="168" y2="148" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="168" y1="52" x2="72" y2="148" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="120" y1="24" x2="120" y2="176" stroke="#0f172a" strokeWidth="1" />
-          <circle cx="120" cy="100" r="4" fill="#e11d48" />
-          <circle cx="72" cy="52" r="3" fill="#0f172a" />
-          <circle cx="168" cy="52" r="3" fill="#0f172a" />
-          <circle cx="72" cy="148" r="3" fill="#0f172a" />
-          <circle cx="168" cy="148" r="3" fill="#0f172a" />
-        </g>
-      );
-
-    /* 13. Island — GNOME Wayland Compositor HUD & Concurrent Voice-AI Runtime:
-       Dynamic Island Capsule Geometry + 6-Worker Radial Audio Ring (Soft Sky-Slate) */
-    case 'island-wayland-voice-runtime':
-    default:
-      return (
-        <g>
-          <circle
-            cx="120"
-            cy="100"
-            r="70"
-            fill="none"
-            stroke="#0f172a"
-            strokeWidth="1"
-            strokeDasharray="3.5 3.5"
-            className={styles.orbitLine}
-          />
-          {/* Dynamic Island Pill Capsule */}
-          <rect
-            x="56"
-            y="76"
-            width="128"
-            height="48"
-            rx="24"
-            ry="24"
-            fill="rgba(191, 219, 254, 0.62)"
-            stroke="#0f172a"
-            strokeWidth="1.25"
-            className={styles.accentShape}
-          />
-          <circle
-            cx="84"
-            cy="100"
-            r="12"
-            fill="#ffffff"
-            stroke="#0f172a"
-            strokeWidth="1.2"
-          />
-          <line x1="112" y1="100" x2="164" y2="100" stroke="#0f172a" strokeWidth="1.2" />
-          <line x1="120" y1="24" x2="120" y2="176" stroke="#0f172a" strokeWidth="1" strokeDasharray="3 3" />
-          <circle cx="84" cy="100" r="4" fill="#0284c7" />
-          <circle cx="138" cy="100" r="3.5" fill="#0f172a" />
-          <circle cx="164" cy="100" r="3.5" fill="#0f172a" />
-        </g>
-      );
+const compileShader = (gl, type, source) => {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
   }
+  return shader;
 };
 
 const ProjectSchematic = ({ slug, variant = 'default', className = '' }) => {
-  const meta = SCHEMATIC_META[slug] || {
-    fig: 'FIG. 00 // ARCH-SPEC',
-    spec: 'PRODUCTION SYSTEM',
-    accentBg: 'rgba(219, 234, 254, 0.2)'
-  };
+  const canvasRef = useRef(null);
+  const spec = PATTERN_BY_SLUG[slug] || { pattern: 0.0, seed: 2.2 };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const gl =
+      canvas.getContext('webgl', { alpha: true, antialias: false }) ||
+      canvas.getContext('experimental-webgl', { alpha: true });
+
+    if (!gl) return;
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+    if (!vs || !fs) return;
+
+    const program = gl.createProgram();
+    if (!program) return;
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW
+    );
+
+    const posLoc = gl.getAttribLocation(program, 'a_pos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(program, 'u_res');
+    const uTime = gl.getUniformLocation(program, 'u_time');
+    const uPattern = gl.getUniformLocation(program, 'u_pattern');
+    const uSeed = gl.getUniformLocation(program, 'u_seed');
+
+    let rafId = null;
+    let isVisible = true;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 1.35);
+      canvas.width = Math.max(1, Math.floor(rect.width * scale));
+      canvas.height = Math.max(1, Math.floor(rect.height * scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const draw = timeMs => {
+      if (isVisible) {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, timeMs * 0.001 + 8.0);
+        gl.uniform1f(uPattern, spec.pattern);
+        gl.uniform1f(uSeed, spec.seed);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      if (!reduceMotion) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    let io = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+        },
+        { threshold: 0.01 }
+      );
+      io.observe(canvas);
+    }
+
+    rafId = window.requestAnimationFrame(draw);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (io) io.disconnect();
+      window.removeEventListener('resize', resize);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
+  }, [spec.pattern, spec.seed]);
 
   const frameClass = [
     styles.schematicFrame,
     variant === 'large' ? styles.schematicFrameLarge : '',
     variant === 'hero' ? styles.schematicFrameHero : '',
-    className
+    className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div
-      className={frameClass}
-      style={{
-        backgroundColor: '#ffffff'
-      }}
-      aria-hidden="true"
-    >
-      <span className={styles.metaTopLeft}>{meta.fig}</span>
-      <span className={`${styles.cornerTick} ${styles.tickTR}`}>+</span>
-      <span className={`${styles.cornerTick} ${styles.tickBL}`}>+</span>
-      <svg
-        viewBox="0 0 240 200"
-        className={styles.svgCanvas}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {renderSchematicGeometry(slug)}
-      </svg>
-      <span className={styles.metaBottomRight}>{meta.spec}</span>
+    <div className={frameClass} aria-hidden="true">
+      <canvas ref={canvasRef} className={styles.fluidCanvas} />
     </div>
   );
+};
+
+ProjectSchematic.propTypes = {
+  slug: PropTypes.string.isRequired,
+  variant: PropTypes.string,
+  className: PropTypes.string,
 };
 
 export default ProjectSchematic;

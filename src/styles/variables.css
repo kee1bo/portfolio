@@ -1,91 +1,77 @@
+/* Strict Monochrome Reverse-Flow Design System (Obsidian, Silver Mist & Ivory) */
+
 :root {
-  /* DeepMind Institute Editorial & Architectural Blueprint Palette */
-  --color-bg-deep: #ffffff;
-  --color-bg-elevated: #f8fafc;
-  --color-bg-sky-wash: linear-gradient(
-    180deg,
-    #d6ecff 0%,
-    #e8f4ff 48%,
-    #f6faff 78%,
-    #ffffff 100%
-  );
-  --color-bg-surface: #ffffff;
-  --color-bg-surface-subtle: #f8fafc;
-  --color-bg-surface-hover: #f1f5f9;
-  --color-bg-blueprint: #fafcff;
+  color-scheme: dark;
 
-  /* Editorial & Technical Accents */
-  --color-accent-cyan: #0284c7;
-  --color-accent-indigo: #4f46e5;
-  --color-accent-violet: #7c3aed;
-  --color-accent-emerald: #059669;
-  --color-accent-amber: #d97706;
-  --color-accent-rose: #e11d48;
+  /* Abyssal Black & Smoked Carbon Scale */
+  --surface-canvas: #050505;
+  --river-body-bg: #050505;
 
-  /* Bespoke Schematic Pastel Fills (DeepMind Institute Vector Style) */
-  --fill-pastel-sky: rgba(147, 197, 253, 0.48);
-  --fill-pastel-mint: rgba(167, 243, 208, 0.52);
-  --fill-pastel-rose: rgba(251, 207, 232, 0.55);
-  --fill-pastel-lavender: rgba(199, 210, 254, 0.52);
-  --fill-pastel-amber: rgba(253, 230, 138, 0.52);
-  --fill-pastel-cyan: rgba(165, 243, 252, 0.48);
+  --surface-elevated: rgba(14, 14, 14, 0.72);
+  --surface-subtle: rgba(20, 20, 20, 0.52);
+  --surface-hover: rgba(30, 30, 30, 0.78);
+  --surface-solid: #0b0b0b;
+  --nav-glass: rgba(5, 5, 5, 0.78);
 
-  /* Text Hierarchy (Crisp Editorial Ink on Paper) */
-  --color-white: #ffffff;
-  --color-black: #0b1120;
-  --color-text-primary: #0b1120;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-text-accent: #0284c7;
+  /* High-Contrast Monochrome Typography (WCAG AA / AAA Verified) */
+  --ink-primary: #f5f5f5; /* 18.6:1 AAA */
+  --ink-secondary: #a8a8a8; /* 8.6:1 AAA */
+  --ink-muted: #767676; /* 4.6:1 AA */
+  --ink-inverse: #050505;
 
-  /* Legacy Variable Mappings (for full compatibility across all modules) */
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0b1120;
+  /* Pure Specular Accents */
+  --accent-primary: #ffffff;
+  --accent-secondary: #d4d4d4;
+  --accent-tint: rgba(255, 255, 255, 0.05);
+  --accent-warm-tint: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.22);
 
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-border: #d8e0ea;
-  --color-border-strong: #0b1120;
-  --color-border-subtle: #e8eef5;
-  --color-hover: #f1f5f9;
+  /* Fading Mist Hairlines */
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.38);
 
-  /* Font Families */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  /* Shadows */
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.6);
+  --shadow-base: 0 18px 44px -10px rgba(0, 0, 0, 0.78);
+  --shadow-md: 0 24px 58px -12px rgba(0, 0, 0, 0.86);
+  --shadow-lg: 0 32px 76px -14px rgba(0, 0, 0, 0.94);
 
-  /* Font Sizes */
-  --text-xs: 0.75rem; /* 12px */
-  --text-sm: 0.875rem; /* 14px */
-  --text-base: 1rem; /* 16px */
-  --text-lg: 1.125rem; /* 18px */
-  --text-xl: 1.25rem; /* 20px */
-  --text-2xl: 1.5rem; /* 24px */
-  --text-3xl: 1.95rem; /* 31.2px */
-  --text-4xl: 2.5rem; /* 40px */
-  --text-5xl: 3.5rem; /* 56px */
+  /* Full-Stage Spatial Grid */
+  --rail-max: 1380px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
 
-  /* Font Weights */
+  /* Matching Typography: Cormorant Garamond Display + Geist Body + JetBrains Mono */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-display);
+  --font-heading: var(--font-display);
+  --font-primary: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4.25rem;
+
+  /* Weights */
   --font-normal: 400;
   --font-medium: 500;
   --font-semibold: 600;
-  --font-bold: 700;
+  --font-bold: 600;
 
   /* Line Heights */
-  --leading-tight: 1.15;
-  --leading-normal: 1.58;
-  --leading-relaxed: 1.72;
+  --leading-tight: 1.06;
+  --leading-normal: 1.64;
+  --leading-relaxed: 1.76;
 
-  /* Spacing System */
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -101,27 +87,23 @@
   --space-32: 8rem;
 
   /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Architectural Shadows */
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.03);
-  --shadow-base: 0 6px 20px -4px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.1);
-  --shadow-xl: 0 28px 60px -12px rgba(15, 23, 42, 0.14);
-
-  /* Crisp Architectural Border Radius */
+  /* Shape Consistency Lock: Crisp 2px Chiseled Cut Across All Interactive Controls */
+  --radius-tag: 2px;
+  --radius-control: 2px;
+  --radius-panel: 2px;
   --radius-sm: 2px;
-  --radius-base: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-full: 9999px;
+  --radius-base: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-full: 2px;
 
-  /* Z-index */
+  /* Z-index Scale */
   --z-base: 1;
   --z-dropdown: 10;
   --z-sticky: 20;
@@ -129,4 +111,43 @@
   --z-modal: 40;
   --z-popover: 50;
   --z-tooltip: 60;
+
+  /* Secondary Route Compatibility Aliases */
+  --color-bg-deep: var(--surface-canvas);
+  --color-bg-elevated: var(--surface-solid);
+  --color-bg-surface: var(--surface-solid);
+  --color-bg-surface-subtle: var(--surface-subtle);
+  --color-bg-surface-hover: var(--surface-hover);
+  --color-bg-blueprint: var(--surface-subtle);
+  --color-background: var(--surface-canvas);
+  --color-surface: var(--surface-solid);
+  --color-hover: var(--surface-hover);
+
+  --color-white: var(--surface-solid);
+  --color-black: var(--ink-primary);
+  --color-text-primary: var(--ink-primary);
+  --color-text-secondary: var(--ink-secondary);
+  --color-text-muted: var(--ink-muted);
+  --color-text-accent: var(--accent-primary);
+
+  --color-accent-cyan: var(--accent-primary);
+  --color-accent-emerald: var(--accent-secondary);
+  --color-accent-indigo: var(--accent-primary);
+  --color-accent-amber: var(--accent-primary);
+  --color-accent-rose: var(--accent-primary);
+  --color-accent-violet: var(--accent-primary);
+
+  --color-border: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-gray-100: var(--surface-subtle);
+  --color-gray-200: var(--border-subtle);
+  --color-gray-300: var(--border-hairline);
+  --color-gray-400: var(--ink-muted);
+  --color-gray-500: var(--ink-muted);
+  --color-gray-600: var(--ink-secondary);
+  --color-gray-700: var(--ink-secondary);
+  --color-gray-800: var(--ink-primary);
+  --color-gray-900: var(--ink-primary);
 }

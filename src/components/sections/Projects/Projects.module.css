@@ -1,50 +1,200 @@
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-  margin-bottom: var(--space-10);
+/* Borderless Open-Abyss Asymmetric Showcase (Zero boxy rounded-rectangle frames) */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-10);
 }
 
-.head {
+.tile {
+  position: relative;
+  padding-top: var(--space-6);
+  transition: transform var(--transition-base);
+}
+
+/* Fading specular mist hairline across the top of each open vessel */
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 75%,
+    transparent 100%
+  );
+  transition: background var(--transition-base);
+}
+
+.tile:hover::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.14) 80%,
+    transparent 100%
+  );
+}
+
+.tileWide {
+  grid-column: span 7;
+}
+
+.tileCompact {
+  grid-column: span 5;
+}
+
+.tileSeasonal,
+.tileElevated,
+.tileSubtle {
+  background: transparent;
+}
+
+.wideInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-8);
+  height: 100%;
+  align-items: center;
+  color: inherit;
+}
+
+.compactInner {
   display: flex;
-  align-items: baseline;
+  flex-direction: column-reverse;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-5);
+  height: 100%;
+  color: inherit;
+}
+
+.copyBlock {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
   margin-bottom: var(--space-2);
 }
 
 .title {
-  font-size: var(--text-2xl);
-  margin-bottom: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  margin-bottom: var(--space-3);
+  transition: color var(--transition-fast);
 }
 
-.meta {
-  flex-shrink: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+.tileWide .title {
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+}
+
+.tile:hover .title {
+  color: #ffffff;
 }
 
 .summary {
-  color: var(--color-text-secondary);
-  max-width: 62ch;
-  margin-bottom: var(--space-3);
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-6);
 }
 
-.link,
-.allLink {
-  font-size: var(--text-sm);
+.tileFooter {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.inlineMetric {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #d4d4d4;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-tag);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
   font-weight: var(--font-medium);
-  color: var(--color-text-primary);
+  color: var(--ink-primary);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
-.link:hover,
+.tile:hover .cardAction {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.visualBlock {
+  display: flex;
+  min-height: 230px;
+}
+
+.schematicBox {
+  width: 100%;
+  min-height: 230px;
+}
+
+.sectionFooter {
+  margin-top: var(--space-12);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  padding: 0.84rem 1.5rem;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 12, 12, 0.55);
+  white-space: nowrap;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
 .allLink:hover {
-  color: var(--color-accent-cyan);
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
 }
 
-@media (max-width: 640px) {
-  .head {
-    flex-direction: column;
-    gap: var(--space-1);
+@media (max-width: 960px) {
+  .tileWide,
+  .tileCompact {
+    grid-column: span 12;
+  }
+
+  .wideInner {
+    display: flex;
+    flex-direction: column-reverse;
   }
 }

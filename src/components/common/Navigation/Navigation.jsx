@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { ArrowUpRight, List, X } from '@phosphor-icons/react';
 import PropTypes from 'prop-types';
 import styles from './Navigation.module.css';
 
@@ -11,34 +12,53 @@ const Navigation = ({ sections }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-      if (location.pathname !== '/') return;
+    const sentinel = document.getElementById('scroll-sentinel');
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
 
-      const scrollPosition = window.scrollY + 120;
-      if (window.scrollY < 60) {
-        setActiveSection('home');
-        return;
-      }
+    const sentinelObserver = new IntersectionObserver(
+      ([entry]) => {
+        setScrolled(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
 
-      const reversedSections = [...sections].reverse();
-      for (const section of reversedSections) {
-        if (section.id === 'home') continue;
-        const element = document.getElementById(section.id);
-        if (element) {
-          const { offsetTop } = element;
-          if (scrollPosition >= offsetTop) {
-            setActiveSection(section.id);
-            return;
-          }
+    sentinelObserver.observe(sentinel);
+    return () => sentinelObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (location.pathname !== '/' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const targets = ['home', ...sections.map(s => s.id)]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    if (targets.length === 0) return;
+
+    const sectionObserver = new IntersectionObserver(
+      entries => {
+        if (window.scrollY < 80) {
+          setActiveSection('home');
+          return;
         }
-      }
-      setActiveSection('home');
-    };
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: [0.05, 0.25, 0.5],
+      }
+    );
+
+    targets.forEach(el => sectionObserver.observe(el));
+    return () => sectionObserver.disconnect();
   }, [sections, location.pathname]);
 
   const scrollToElement = sectionId => {
@@ -48,7 +68,7 @@ const Navigation = ({ sections }) => {
     }
     const element = document.getElementById(sectionId);
     if (element) {
-      const offset = 84;
+      const offset = 80;
       const elementPosition = element.offsetTop - offset;
       window.scrollTo({ top: elementPosition, behavior: 'smooth' });
     }
@@ -105,18 +125,22 @@ const Navigation = ({ sections }) => {
             rel="noopener noreferrer"
             className={styles.resumeLink}
           >
-            Resume ↗
+            <span>Resume</span>
+            <ArrowUpRight size={14} weight="regular" />
           </a>
 
           <button
+            type="button"
             className={styles.hamburger}
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
-            <span className={isOpen ? styles.open : ''}></span>
-            <span className={isOpen ? styles.open : ''}></span>
-            <span className={isOpen ? styles.open : ''}></span>
+            {isOpen ? (
+              <X size={20} weight="regular" />
+            ) : (
+              <List size={20} weight="regular" />
+            )}
           </button>
         </div>
       </div>

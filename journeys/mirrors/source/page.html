@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<title>The Mirror Hall. Neerudi Sai Vikas</title>
+<meta name="description" content="Neerudi Sai Vikas, Backend & AI Systems Engineer. A walk down a hall of mirrors that do not quite agree with the room.">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#f1f4f6;--soft:#b9c1c7;--bg:#050607}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:'Geist Variable',Geist,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+html.hall{scrollbar-width:none}
+html.hall::-webkit-scrollbar{display:none}
+body{margin:0}
+h1,h2{margin:0;font-weight:500;letter-spacing:-.022em;line-height:1.14;text-wrap:balance}
+p,li{line-height:1.55;text-wrap:pretty}
+ul{list-style:none;margin:0;padding:0}
+li b{display:block;font-weight:500}
+button,a{all:unset;box-sizing:border-box;cursor:pointer;font-weight:500;color:inherit;-webkit-tap-highlight-color:transparent}
+.act{display:inline-block;padding:.7rem 0 .35rem;border-bottom:1.5px solid currentColor;transition:padding .25s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.act:hover{padding-right:.9rem}}
+:is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:6px}
+
+/* the hall */
+#gl{position:fixed;inset:0;width:100%;height:100%;display:none}
+.hall #gl{display:block}
+#caps{display:none}
+.hall #caps{display:block}
+.cap{position:fixed;z-index:2;top:50%;left:7vw;width:min(25rem,33vw);transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.cap.on{opacity:1;visibility:visible;transition:opacity .9s .1s,visibility .9s}
+.cap.r{left:auto;right:7vw;width:min(21rem,29vw)}
+.cap.mid{left:50%;width:min(15rem,62vw);transform:translate(-50%,-50%);text-align:center}
+.cap.lt{color:#0b0d0f}
+.cap h1{font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.035em}
+.cap h2{font-size:clamp(1.6rem,2.35vw,2.25rem)}
+.cap.line h2{font-weight:400}
+.cap.mid h2{font-size:clamp(1.35rem,1.9vw,1.75rem);font-weight:400}
+.cap p{margin:.9rem 0 0;font-size:1.06rem;color:var(--soft)}
+.cap .act{margin-top:1.1rem}
+.cap ul{margin-top:1.3rem}
+.cap li{margin-top:.95rem;font-size:1rem;color:var(--soft)}
+.cap li b{color:var(--ink);font-size:1.06rem}
+.cap.lt :is(p,li){color:#363d42}
+.cap.lt li b{color:#0b0d0f}
+nav{position:fixed;z-index:3;top:max(1.4rem,env(safe-area-inset-top));right:max(7vw,1.2rem);display:none;gap:1.8rem;font-size:.95rem;color:var(--soft);transition:color .6s}
+.hall nav{display:flex}
+nav button{padding:.4rem 0;font-weight:400}
+nav button:hover{color:var(--ink)}
+.lit nav{color:#363d42}
+.lit nav button:hover{color:#000}
+
+/* what is behind a mirror */
+dialog{border:0;margin:0;padding:0;position:fixed;inset:0 auto 0 0;width:min(46rem,52vw);max-width:none;height:100%;max-height:none;background:#070809;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:transparent}
+dialog[open]{animation:in .7s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateX(-5%)}}
+dialog>div{min-height:100%;padding:clamp(4.5rem,13vh,9rem) 5vw 3rem 7vw;display:flex;flex-direction:column;align-items:flex-start}
+dialog h2{font-size:clamp(1.9rem,3.2vw,3rem);letter-spacing:-.032em;line-height:1.08}
+dialog p{margin:1.1rem 0 0;font-size:1.1rem;color:#c6cdd2;max-width:34rem}
+dialog .num{margin:2.2rem 0 1rem;color:var(--soft)}
+dialog .num strong{display:block;font-weight:500;font-size:clamp(2.1rem,3.6vw,3.3rem);letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+dialog .act{margin-top:2.4rem}
+
+/* the same words, without the hall */
+#text{max-width:44rem;margin:0 auto;padding:clamp(3rem,10vh,7rem) 6vw 6rem}
+.hall #text{display:none}
+#text h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.035em}
+#text h2{font-size:1.6rem;margin-top:3.6rem}
+#text :is(p,li){color:#c6cdd2;font-size:1.08rem;margin:.9rem 0 0}
+#text :is(li b,strong){color:var(--ink);font-weight:500}
+#text .num strong{font-size:1.5rem;margin-right:.5rem}
+#back{margin-top:1.6rem}
+#back[hidden]{display:none}
+
+@media(max-aspect-ratio:1/1){
+ .cap,.cap.r{left:7vw;right:7vw;width:auto;top:auto;bottom:max(6.5vh,env(safe-area-inset-bottom));transform:none}
+ .cap h2{font-size:1.6rem}.cap p{font-size:1.02rem;margin-top:.7rem}.cap .act{margin-top:.7rem}
+ .cap ul{margin-top:.6rem}.cap li{margin-top:.65rem;font-size:.95rem;line-height:1.4}
+ .cap.mid{top:50%;bottom:auto;right:auto;left:50%;width:min(12rem,46vw);transform:translate(-50%,-50%)}
+ .cap.mid h2{font-size:1.25rem}
+ dialog{inset:auto 0 0 0;width:100%;height:66%}
+ dialog>div{padding:2rem 7vw 2rem}
+ dialog .num{margin:1.4rem 0 .4rem}dialog p{font-size:1.02rem}dialog .act{margin-top:1.5rem}
+ @keyframes in{from{opacity:0;transform:translateY(8%)}}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.cap h2{font-size:1.35rem}.cap :is(p,li){font-size:.92rem;margin-top:.5rem}.cap .act{margin-top:.4rem}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.act{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="A dark hall of round mirrors. You carry the only light. The mirrors do not quite agree with the room."></canvas>
+<nav aria-label="Shortcuts"><button type="button" id="asText">Read as text</button><button type="button" id="toEnd">Contact</button></nav>
+<main id="caps"></main>
+
+<article id="text">
+<section data-id="intro"><h1>Neerudi Sai Vikas</h1><p>Backend &amp; AI Systems Engineer</p><button type="button" class="act" id="back" hidden>Back to the hall</button></section>
+<section data-id="slm"><h2>A language model, built from scratch</h2><p class="s">It starts as noise and learns to find the pattern.</p><div class="more"><p class="num"><strong>21M</strong> parameters, tokenizer included</p><p>Wrote and trained a GPT-style model in PyTorch, starting from nothing.</p><p>Now I use it to test ways to make small models cheaper: spend compute only where text is hard to predict, and let layers share memory instead of each keeping their own.</p></div></section>
+<section data-id="course"><h2>Course builder for an EdTech platform</h2><p class="s">Turns raw documents into lessons, one step at a time.</p><div class="more"><p class="num"><strong>70%</strong> less manual authoring time, roughly</p><p>It takes a company's raw documents and makes complete training courses: lessons, slides, quizzes and voiceovers.</p><p>Each client's data stays fully separate.</p></div></section>
+<section data-id="res"><h2>Reservoir: fund reconciliation you can audit</h2><p class="s">Every number leads down to the exact cell it came from.</p><div class="more"><p class="num"><strong>43 / 43</strong> audit checks passed, on a synthetic quarter of fund data</p><p>The AI reads messy fund reports. Plain code does all the math.</p><p>Ask any number where it came from, and it can show you.</p></div></section>
+<section data-id="voice"><h2>Phone agent for a US logistics company</h2><p class="s">A caller asks. The line goes quiet for a moment. Then it answers.</p><div class="more"><p class="num"><strong>2.5 s to 350 ms</strong> the silence before a reply, before and after</p><p>It answers live calls about orders and warehouse status.</p><p>Callers can only ever reach their own data, whatever they say to it.</p></div></section>
+<section data-id="me"><h2>Neerudi Sai Vikas</h2><ul><li><b>TechRAQ</b>Backend &amp; AI Systems Engineer, Apr 2026 to now</li><li><b>Independent work</b>AI systems and applied ML, Jul 2022 to Apr 2026</li><li><b>IIT Indore</b>Computer Science &amp; Engineering, 2022</li></ul></section>
+<section data-id="notes"><h2>Things I wrote down</h2><ul><li><b>Let the model read. Let code do the math.</b>Oct 2026</li><li><b>Two ways to make small language models cheaper</b>Sep 2026</li><li><b>From 2.5 seconds of silence to replies in under 350 ms</b>Aug 2026</li></ul></section>
+<section data-id="end"><h2>What are you working on?</h2><a class="act" href="mailto:neerudisaivikas@gmail.com">Email me</a></section>
+</article>
+<dialog aria-labelledby="dt"><div></div></dialog>
+<!--script-->
+</body>
+</html>

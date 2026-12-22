@@ -20,7 +20,8 @@ const Projects = () => {
       const narrow = window.innerWidth <= 860, stage = document.querySelector('.index-stage').getBoundingClientRect();
       el.style.setProperty('--cut', `${narrow ? Math.max(0, stage.bottom - el.getBoundingClientRect().top) : 0}px`);
       if (performance.now() - pointed < 400) return;
-      const at = narrow ? stage.bottom + 70 : window.innerHeight * (0.22 + 0.5 * (window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+      const far = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const at = narrow ? stage.bottom + 70 + Math.max(0, far - 0.85) / 0.15 * (window.innerHeight * 0.3) : window.innerHeight * (0.22 + 0.5 * far);
       let best = null, d = 1e9;
       for (const li of el.querySelectorAll('li')) {
         const r = li.getBoundingClientRect(), q = Math.abs((r.top + r.bottom) / 2 - at);

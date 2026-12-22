@@ -63,8 +63,8 @@ const Silence = () => {
           const u = k / 8;
           put(mid, y + 3 + L * u, mix(3.4, R, smooth(0.25, 1, u)) * (1 - 0.35 * g * sin(u * PI)));
         }
-      } else if (over < 0.75) {
-        const L = 6 + 46 * g * g + 40 * over + 420 * over * over, s = 1 - smooth(0.4, 0.75, over);
+      } else if (over < 0.5) {
+        const L = 6 + 46 * g * g + 40 * over + 420 * over * over, s = 1 - smooth(0.2, 0.5, over);
         put.lift();
         put(mid, y + L - R * 0.4 * s, R * 0.8 * s);
         put(mid, y + L, R * s);

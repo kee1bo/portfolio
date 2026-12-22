@@ -57,7 +57,7 @@ const Regime = () => {
       result={`Day ${day}: the last ${LOOK} days look ${now.name}, so it takes ${now.risk > 0.8 ? 'more' : now.risk < 0.3 ? 'very little' : 'some'} risk.`}
       note="Made-up prices and a much simpler rule than the real model. It judges each day only from the days before it."
       controls={
-        <label className="slide">
+        <label className="slide across">
           <span>Day</span>
           <input type="range" min={LOOK} max={DAYS - 1} value={day} onChange={e => { setDay(+e.target.value); wake(); }} />
           <span className="val">{day}</span>

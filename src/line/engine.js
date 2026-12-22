@@ -111,6 +111,8 @@ export class LineEngine {
     this.dpr = min(devicePixelRatio || 1, this.dprCap);
     this.r.resize(this.w, this.h, this.dpr);
     this.wide = this.w > this.h * 0.95 && this.w > 760;
+    this.thin = this.wide ? 1 : 0.74; // small drawings need finer strokes
+    this.split = this.h < 700 ? 0.44 : 0.5; // phones: drawing above, words below
     this.measure();
     this.wake();
   }
@@ -124,7 +126,7 @@ export class LineEngine {
   stage(side) {
     const { w, h } = this;
     if (!side) return [w * 0.06, h * 0.1, w * 0.94, h * 0.9];
-    return this.wide ? [w * 0.40, h * 0.13, w * 0.965, h * 0.88] : [w * 0.05, h * 0.10, w * 0.95, h * 0.50];
+    return this.wide ? [w * 0.40, h * 0.13, w * 0.965, h * 0.88] : [w * 0.05, h * 0.10, w * 0.95, h * this.split];
   }
 
   fit(box, rect) {
@@ -186,7 +188,7 @@ export class LineEngine {
     const rect = [r.left, r.top + y0, r.right, r.bottom + y0], b = d.box;
     const z = min((rect[2] - rect[0]) / (b[2] - b[0]), (rect[3] - rect[1]) / (b[3] - b[1]), 1.45);
     const ox = (rect[0] + rect[2]) / 2 - (b[0] + b[2]) / 2 * z, oy = (rect[1] + rect[3]) / 2 - (b[1] + b[3]) / 2 * z;
-    const place = p => [ox + p[0] * z, oy + p[1] * z, p[2] * z, pxWidth(p[3], z), p[4], p[5], p[6]];
+    const place = p => [ox + p[0] * z, oy + p[1] * z, p[2] * z, pxWidth(p[3], z) * this.thin, p[4], p[5], p[6]];
     const W = this.w, first = place(d.p[0]);
     const pts = [];
     // enter from the edge of the screen: straight in, or above or below the words
@@ -208,7 +210,7 @@ export class LineEngine {
     const tailed = !!document.querySelector('[data-line="next"]');
     for (let j = j0; j < d.p.length; j++) {
       const q = place(d.p[j]);
-      if (tailed && q[0] > margin - 90 && j > d.p.length * 0.9) break;
+      if (tailed && d.p[j][0] > b[2] && q[0] > margin - 90) break;
       pts.push(q);
     }
     s.j0 = j0;
@@ -289,7 +291,10 @@ export class LineEngine {
       if (!s.world.anchors) {
         const pts = [], { pos, aux, count } = s.world;
         for (let i = 0; i < count; i++) pts.push([pos[i * 4], pos[i * 4 + 1], pos[i * 4 + 2], pos[i * 4 + 3], aux[i * 4], aux[i * 4 + 2], aux[i * 4 + 3]]);
-        s.world.anchors = this.findAnchors(pts, s.world.stations.top.end - 170, count - 40);
+        const { top, about, writing, contact } = s.world.stations;
+        // liquid gathers under open strokes, not inside the heap, the iris, the drops or the sun
+        s.world.anchors = [[top.end - 170, about.start], [about.end, writing.start], [writing.end, contact.start + 60]]
+          .flatMap(([a, b]) => this.findAnchors(pts, a, b));
       }
       s.anchors = s.world.anchors;
       this.measureLanding(s);
@@ -318,7 +323,7 @@ export class LineEngine {
     const d = getDrawing(s.drawing), k = pack(d.p);
     Object.assign(s, { d, pts: d.p, pos: k.pos, aux: k.aux, count: k.count, start: 0, drawn: k.count - 1, cam: null });
     this.main.set(k.pos, k.aux, k.count);
-    s.anchors = this.findAnchors(d.p, 0, k.count - 1);
+    s.anchors = [];
   }
 
   /** On the project index one drawing melts into another. */
@@ -328,7 +333,10 @@ export class LineEngine {
     this.loadIndex(s);
     s.tip = s.count - 1;
     if (this.still.matches) this.fadeIn = 0;
-    else if (snap) this.begin(snap, true, 0.95);
+    else if (snap) {
+      this.begin(snap, true, 0.95);
+      this.trans.swap = true;
+    }
     this.wake();
   }
 
@@ -374,7 +382,7 @@ export class LineEngine {
     return [
       (lerpArr(pos, i, 0) - cam[0] + par[0] * z) * cam[2] * k + mid[0],
       (lerpArr(pos, i, 1) - cam[1] + par[1] * z) * cam[2] * k + mid[1],
-      0, pxWidth(w, cam[2]) * mix(1, k, 0.8), lerpArr(aux, i, 0), lerpArr(aux, i, 2), lerpArr(aux, i, 3), lerpArr(aux, i, 1),
+      0, pxWidth(w, cam[2]) * mix(1, k, 0.8) * (this.scene.kind === 'page' ? 1 : this.thin), lerpArr(aux, i, 0), lerpArr(aux, i, 2), lerpArr(aux, i, 3), lerpArr(aux, i, 1),
     ];
   }
 
@@ -408,7 +416,9 @@ export class LineEngine {
     const lim = p => [clamp(p[0], -260, this.w + 260), clamp(p[1], -260, this.h + 260)];
     const from = lim(e), to = lim(b);
     const pen = new Pen(from[0], from[1], 0, e[3], e[4]);
-    pen.flow(to[0], to[1], (c[0] - b[0]) / lb, (c[1] - b[1]) / lb, { k: 0.5, w: max(2.4, b[3]), b: 1, out: [(e[0] - q[0]) / la, (e[1] - q[1]) / la] });
+    // crossing the whole screen? go round below it, not through the words
+    if (from[0] > this.w * 0.75 && to[0] < this.w * 0.25) pen.flow(this.w * 0.5, this.h + 160, -1, 0, { k: 0.5, w: 2.4, out: [1, 0.2] });
+    pen.flow(to[0], to[1], (c[0] - b[0]) / lb, (c[1] - b[1]) / lb, { k: 0.5, w: max(2.4, b[3]), b: 1, out: pen.p.length > 1 ? undefined : [(e[0] - q[0]) / la, (e[1] - q[1]) / la] });
     const join = pen.finish(6, 0).p;
     const all = [...a, ...join, ...into], k = pack(all);
     this.path.set(k.pos, k.aux, k.count);
@@ -488,16 +498,22 @@ export class LineEngine {
     if (still && (this.fadeIn ?? 1) < 1) this.raf = requestAnimationFrame(this.frame);
   }
 
-  /** Trade resolution for smoothness on slow machines. */
+  /** Trade resolution for smoothness on slow machines, and take it back later. */
   adapt(raw, now) {
-    if (now - this.awake > 4500 || raw > 0.2) return;
-    this.cost = mix(this.cost || 0.016, raw, 0.03);
+    if (now - this.awake > 4500 || raw > 0.12) return; // idle, or a one-off stall
+    this.cost = mix(this.cost || 0.016, raw, 0.02);
     this.warm = (this.warm || 0) + 1;
-    if (this.warm > 150 && this.cost > 0.0225 && this.dpr > 0.8) {
-      this.dprCap = max(0.75, this.dpr - 0.25);
+    const set = d => {
+      this.dprCap = d;
+      this.dpr = min(devicePixelRatio || 1, d);
       this.warm = 0;
-      this.dpr = this.dprCap;
       this.r.resize(this.w, this.h, this.dpr);
+    };
+    if (this.warm > 180 && this.cost > 0.0235 && this.dpr > 0.8) {
+      this.drops = (this.drops || 0) + 1;
+      set(max(0.75, this.dpr - 0.25));
+    } else if (this.warm > 900 && this.cost < 0.0185 && this.dprCap < min(devicePixelRatio || 1, 1.5) && this.drops < 3) {
+      set(min(1.5, this.dprCap + 0.25));
     }
   }
 
@@ -562,7 +578,7 @@ export class LineEngine {
   }
 
   draw(dt, still) {
-    const { r, trans: t } = this, live = still ? 0 : 1, view = this.sceneView();
+    const { r, trans: t } = this, live = still ? 0 : this.wide ? 1 : 0.65, view = this.sceneView();
     if (still) this.fadeIn = min(1, (this.fadeIn ?? 1) + 0.06);
     r.begin(still ? 30 : this.time, this.trail);
     const common = { live, flow: still ? 0.4 : 1, head: 1.6 };
@@ -570,19 +586,19 @@ export class LineEngine {
       const dy = t.page ? scrollY - t.scroll : 0, n = this.ghost.count - 1;
       r.stroke(this.ghost, { ...common, from: 0, to: n, cam: [0, 0, 1, F], mid: [0, 0], head: 0, morph: t.t, next: { slot: this.path, from: 0, to: n, cam: [0, dy, 1, F], mid: [0, 0] } });
     } else if (t?.kind === 'pour') {
-      const head = ease(clamp(t.t * 1.12)), tail = ease(clamp((t.t - 0.10) / 0.90));
+      const head = ease(clamp(t.t * 1.12)), tail = ease(clamp((t.t + 0.06) / 0.72));
       const a = t.old * 0.985, b = t.count - 1;
       const dy = t.page ? scrollY - t.scroll : 0;
-      r.stroke(this.path, { ...common, from: tail * (t.old + t.join - 1), to: mix(a, b, head), cam: [0, dy, 1, F], mid: [0, 0], head: 3 });
+      r.stroke(this.path, { ...common, from: min(tail * (t.old + t.join - 1), mix(a, b, head) - 12), to: mix(a, b, head), cam: [0, dy, 1, F], mid: [0, 0], head: 3 });
     } else {
-      r.stroke(view.slot, { ...common, from: view.from, to: view.to, cam: view.cam, mid: view.mid, par: view.par });
+      r.stroke(view.slot, { ...common, from: view.from, to: view.to, cam: view.cam, mid: view.mid, par: view.par, width: this.scene.kind === 'page' ? 1 : this.thin });
       if (!still) this.drips(view);
     }
     for (const w of this.widgets.values()) this.drawWidget(w, dt, live);
     // keep the line off the words: fade it out over the caption side
-    const shown = t ? smooth(0.2, 0.8, t.t) : 1, q = view.side * shown, { kind, edge } = this.scene;
+    const shown = !t || t.swap ? 1 : smooth(0, 0.4, t.t), q = view.side * shown, { kind, edge } = this.scene;
     let quiet = [0, 0, 0, 0];
-    if (kind === 'landing') quiet = this.wide ? [0.33, 0.43, 0, q] : [0.455, 0.53, 1, q];
+    if (kind === 'landing') quiet = this.wide ? [0.33, 0.43, 0, q] : [this.split - 0.045, this.split + 0.03, 1, q];
     else if (kind === 'index' && edge > 0.2) quiet = [edge - 0.03, edge + 0.06, 0, shown];
     r.end({
       quiet,
